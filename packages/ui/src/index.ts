@@ -3,16 +3,31 @@ export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from '.
 export { Chip, type ChipProps, type ChipTone } from './chip';
 export { type DayState, DayStrip, type DayStripDay, type DayStripProps } from './day-strip';
 export { EmptyState, type EmptyStateProps } from './empty-state';
+export {
+  BARBELL_INCREMENT_KG,
+  DEFAULT_PAIR_KG,
+  DEFAULT_PIN_KG,
+  formatKg,
+  formatRest,
+  formatRpe,
+  incrementFor,
+  type StepMode,
+} from './format';
+export { Gate, type GateProps } from './gate';
 export { ICONS, Icon, type IconName, type IconProps } from './icon';
 export { Input, type InputProps } from './input';
 export { ListRow, type ListRowProps } from './list-row';
 export { OptionRow, type OptionRowProps } from './option-row';
+export { Prescription, type PrescriptionProps } from './prescription';
 export { ProgressBar, type ProgressBarProps, StepChip } from './progress';
+export { RpePicker, type RpePickerProps } from './rpe-picker';
 export { SectionHeader, type SectionHeaderProps } from './section-header';
 export { Segmented, type SegmentedProps } from './segmented';
+export { SetRow, type SetRowProps, type SetState, type SetValues } from './set-row';
 export { Sheet, type SheetProps } from './sheet';
 export { Skeleton, type SkeletonProps, SkeletonRow } from './skeleton';
 export { StatTile, type StatTileProps } from './stat-tile';
 export { Text, type TextProps, type TextVariant } from './text';
 export { Toggle, type ToggleProps } from './toggle';
 export { TopNav, type TopNavProps } from './top-nav';
+export { WeightStepper, type WeightStepperProps } from './weight-stepper';

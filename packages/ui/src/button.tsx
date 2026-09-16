@@ -26,15 +26,15 @@ const VARIANTS: Record<ButtonVariant, { box: string; text: string }> = {
   danger: { box: 'bg-danger active:opacity-85', text: 'text-accent-fg' },
 };
 
-export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
+export interface ButtonProps extends Omit<PressableProps, 'children' | 'style' | 'className'> {
   label: string;
-  variant?: ButtonVariant;
-  size?: ButtonSize;
+  variant?: ButtonVariant | undefined;
+  size?: ButtonSize | undefined;
   /** Icon shown after the label, from the system's own set. */
-  icon?: IconName;
-  loading?: boolean;
-  fullWidth?: boolean;
-  className?: string;
+  icon?: IconName | undefined;
+  loading?: boolean | undefined;
+  fullWidth?: boolean | undefined;
+  className?: string | undefined;
 }
 
 export function Button({
