@@ -13,7 +13,7 @@ import { colorScheme, useColorScheme } from 'nativewind';
 import { useEffect } from 'react';
 import { useColorScheme as useSystemScheme } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import '../global.css';
+import '@complete-athlete/ui/global.css';
 import '../src/i18n';
 
 /**

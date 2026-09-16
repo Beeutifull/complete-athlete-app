@@ -1,0 +1,13 @@
+/* The canvas must take the theme too, or a dark story sits on a white page. */
+html,
+body,
+#storybook-root {
+  height: 100%;
+  margin: 0;
+}
+html {
+  background: #ffffff;
+}
+html.dark {
+  background: #111214;
+}

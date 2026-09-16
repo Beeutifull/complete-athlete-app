@@ -6,14 +6,14 @@ export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'dan
 export type ButtonSize = 'lg' | 'md' | 'sm';
 
 /**
- * The kit's button: a pill, full width where it is the one thing to do, label in SemiBold with an
- * arrow when it moves you forward. One accent only — a screen with two orange buttons has no
- * primary action.
+ * The kit's button, measured off its own screens: 56 pt tall, 14 pt corner, full width where it is
+ * the one thing to do, label in SemiBold with an arrow when it moves you forward. Not a pill — the
+ * kit never rounds a control to its own half-height.
  *
- * `lg` is 56 px tall because it is pressed with a thumb, mid-set, with chalk on it.
+ * One accent only: a screen with two orange buttons has no primary action.
  */
 const SIZES: Record<ButtonSize, { box: string; label: 'body' | 'bodySm'; icon: number }> = {
-  lg: { box: 'h-14 px-6', label: 'body', icon: 20 },
+  lg: { box: 'h-control px-6', label: 'body', icon: 20 },
   md: { box: 'h-12 px-5', label: 'body', icon: 18 },
   sm: { box: 'h-9 px-4', label: 'bodySm', icon: 16 },
 };
@@ -59,7 +59,7 @@ export function Button({
       disabled={off}
       className={`${s.box} ${v.box} ${fullWidth ? 'w-full' : 'self-start'} ${
         off ? 'opacity-40' : ''
-      } flex-row items-center justify-center rounded-pill ${className ?? ''}`}
+      } flex-row items-center justify-center rounded-control ${className ?? ''}`}
       {...rest}
     >
       {loading ? (

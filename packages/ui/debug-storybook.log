@@ -1,0 +1,48 @@
+[22:34:08.847] [INFO] storybook v10.6.0
+[22:34:09.238] [INFO] Loading main config failed as the file does not seem to be valid ESM. Trying a temporary fix, please ensure the main config is valid ESM.
+[22:34:10.047] [INFO] Loading main config failed as the file does not seem to be valid ESM. Trying a temporary fix, please ensure the main config is valid ESM.
+[22:34:10.382] [DEBUG] Getting package.json info for /Users/nemanjacvetojevic/Desktop/complete-athlete-app/packages/ui/package.json...
+[22:34:11.055] [ERROR] [38;2;241;97;97mSB_CORE-SERVER_0002 (CriticalPresetLoadError): Storybook failed to load the following preset: ./.storybook/main.ts.
+
+Please check whether your setup is correct, the Storybook dependencies (and their peer dependencies) are installed correctly and there are no package version clashes.
+
+If you believe this is a bug, please open an issue on Github.
+
+ReferenceError: __dirname is not defined in ES module scope
+    at file://./.storybook/main.ts:2:32
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:655:26)
+    at async importModule (file:///Users/nemanjacvetojevic/Desktop/complete-athlete-app/node_modules/storybook/dist/_node-chunks/chunk-5G6TGQDE.js:740:11)
+    at async loadMainConfig (file:///Users/nemanjacvetojevic/Desktop/complete-athlete-app/node_modules/storybook/dist/_node-chunks/chunk-IQHYYTFR.js:14275:12)
+    at async resolveTelemetryState (file:///Users/nemanjacvetojevic/Desktop/complete-athlete-app/node_modules/storybook/dist/_node-chunks/chunk-FTP3QZ7O.js:117:18)
+    at async withTelemetry (file:///Users/nemanjacvetojevic/Desktop/complete-athlete-app/node_modules/storybook/dist/_node-chunks/chunk-FTP3QZ7O.js:132:33)
+    at async dev (file:///Users/nemanjacvetojevic/Desktop/complete-athlete-app/node_modules/storybook/dist/bin/core.js:4906:3)
+    at async _Command.<anonymous> (file:///Users/nemanjacvetojevic/Desktop/complete-athlete-app/node_modules/storybook/dist/bin/core.js:5014:3)
+
+More info: 
+[39m
+    at loadPreset (file:///Users/nemanjacvetojevic/Desktop/complete-athlete-app/node_modules/storybook/dist/_node-chunks/chunk-IQHYYTFR.js:13257:13)
+    at async Promise.all (index 1)
+    at async loadPresets (file:///Users/nemanjacvetojevic/Desktop/complete-athlete-app/node_modules/storybook/dist/_node-chunks/chunk-IQHYYTFR.js:13266:73)
+    at async getPresets (file:///Users/nemanjacvetojevic/Desktop/complete-athlete-app/node_modules/storybook/dist/_node-chunks/chunk-IQHYYTFR.js:13297:23)
+    at async buildDevStandalone (file:///Users/nemanjacvetojevic/Desktop/complete-athlete-app/node_modules/storybook/dist/core-server/index.js:9254:52)
+    at async withTelemetry (file:///Users/nemanjacvetojevic/Desktop/complete-athlete-app/node_modules/storybook/dist/_node-chunks/chunk-FTP3QZ7O.js:142:12)
+    at async dev (file:///Users/nemanjacvetojevic/Desktop/complete-athlete-app/node_modules/storybook/dist/bin/core.js:4906:3)
+    at async _Command.<anonymous> (file:///Users/nemanjacvetojevic/Desktop/complete-athlete-app/node_modules/storybook/dist/bin/core.js:5014:3)
+[22:34:11.058] [WARN] Broken build, fix the error above.
+You may need to refresh the browser.
+[22:34:11.059] [WARN]   Failed to load preset: "/Users/nemanjacvetojevic/Desktop/complete-athlete-app/packages/ui/.storybook/main.ts"
+[22:34:11.059] [ERROR] [38;2;241;97;97mReferenceError: __dirname is not defined in ES module scope[39m
+    at file://./.storybook/main.ts:2:32
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:655:26)
+    at async importModule (file:///Users/nemanjacvetojevic/Desktop/complete-athlete-app/node_modules/storybook/dist/_node-chunks/chunk-5G6TGQDE.js:740:11)
+    at async loadMainConfig (file:///Users/nemanjacvetojevic/Desktop/complete-athlete-app/node_modules/storybook/dist/_node-chunks/chunk-IQHYYTFR.js:14275:12)
+    at async resolveTelemetryState (file:///Users/nemanjacvetojevic/Desktop/complete-athlete-app/node_modules/storybook/dist/_node-chunks/chunk-FTP3QZ7O.js:117:18)
+    at async withTelemetry (file:///Users/nemanjacvetojevic/Desktop/complete-athlete-app/node_modules/storybook/dist/_node-chunks/chunk-FTP3QZ7O.js:132:33)
+    at async dev (file:///Users/nemanjacvetojevic/Desktop/complete-athlete-app/node_modules/storybook/dist/bin/core.js:4906:3)
+    at async _Command.<anonymous> (file:///Users/nemanjacvetojevic/Desktop/complete-athlete-app/node_modules/storybook/dist/bin/core.js:5014:3)
+[22:34:11.061] [INFO] Storybook collects completely anonymous usage telemetry. We use it to shape Storybook's roadmap and prioritize features. You can learn more, including how to opt out, at https://storybook.js.org/telemetry
+[22:34:11.062] [INFO] Loading main config failed as the file does not seem to be valid ESM. Trying a temporary fix, please ensure the main config is valid ESM.
+[22:34:11.206] [INFO] Loading main config failed as the file does not seem to be valid ESM. Trying a temporary fix, please ensure the main config is valid ESM.
+[22:34:11.212] [INFO] Loading main config failed as the file does not seem to be valid ESM. Trying a temporary fix, please ensure the main config is valid ESM.

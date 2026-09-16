@@ -1,9 +1,7 @@
+import { Banner, Button, Text } from '@complete-athlete/ui';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Banner } from '../../src/components/ui/banner';
-import { Button } from '../../src/components/ui/button';
-import { Text } from '../../src/components/ui/text';
 
 /** Danas — still a shell: the real screen arrives with `GET /athletes/:id/workouts/today`. */
 export default function TodayScreen() {

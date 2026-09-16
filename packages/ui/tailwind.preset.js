@@ -8,9 +8,8 @@
  * `global.css`, so the same class carries the light and the dark value.
  */
 
-/** @type {import('tailwindcss').Config} */
+/** @type {Omit<import('tailwindcss').Config, 'content'>} */
 module.exports = {
-  content: ['./app/**/*.{ts,tsx}', './src/**/*.{ts,tsx}'],
   presets: [require('nativewind/preset')],
   darkMode: 'class',
   theme: {
@@ -156,19 +155,29 @@ module.exports = {
       },
 
       /** Kit spacing: 2 · 4 · 6 · 8 · 16 · 32 · 64 · 128, which Tailwind's default scale carries. */
+      /**
+       * Measured off the kit's own screens, not guessed: a button, an input and an option row are
+       * all 56 pt tall with a 14 pt corner. They are rounded rectangles, not pills — a pill on a
+       * 56 pt control would need 28, and the screens do not do that.
+       */
       borderRadius: {
-        sm: '8px',
-        DEFAULT: '12px',
-        md: '12px',
-        lg: '16px',
+        xs: '6px',
+        sm: '10px',
+        DEFAULT: '14px',
+        control: '14px',
+        lg: '14px',
         xl: '20px',
         '2xl': '28px',
         pill: '9999px',
       },
 
-      /** 375 × 812 with 16 px gutters (kit, Mobile Grid). */
+      /** 375 × 812 with 16 px gutters (kit, Mobile Grid); 56 pt is every tappable control. */
       spacing: {
         gutter: '16px',
+        control: '56px',
+      },
+      height: {
+        control: '56px',
       },
     },
   },
