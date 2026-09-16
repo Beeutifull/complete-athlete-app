@@ -1,0 +1,42 @@
+{
+  "nav": {
+    "today": "Today",
+    "progress": "Progress",
+    "me": "Me"
+  },
+  "common": {
+    "continue": "Continue",
+    "back": "Back",
+    "cancel": "Cancel",
+    "save": "Save",
+    "skip": "Skip",
+    "yes": "Yes",
+    "no": "No",
+    "retry": "Try again",
+    "loading": "Loading…"
+  },
+  "units": {
+    "kg": "kg",
+    "reps": "reps",
+    "repsShort": "×",
+    "perSide": "per leg",
+    "min": "min",
+    "sec": "s",
+    "bpm": "bpm",
+    "rpe": "RPE"
+  },
+  "today": {
+    "startWorkout": "Start workout",
+    "continueWorkout": "Continue",
+    "restDay": "No training today",
+    "nextSession": "Next session: {{day}}",
+    "week": "Week {{index}}",
+    "painHurts": "It hurts"
+  },
+  "session": {
+    "logSet": "Log set",
+    "setOf": "Set {{index}} of {{total}}",
+    "lastTime": "Last time: {{weight}} kg × {{reps}} at RPE {{rpe}}",
+    "rest": "Rest"
+  }
+}

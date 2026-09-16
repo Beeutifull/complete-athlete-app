@@ -1,0 +1,42 @@
+{
+  "nav": {
+    "today": "Danas",
+    "progress": "Napredak",
+    "me": "Ja"
+  },
+  "common": {
+    "continue": "Dalje",
+    "back": "Nazad",
+    "cancel": "Otkaži",
+    "save": "Sačuvaj",
+    "skip": "Preskoči",
+    "yes": "Da",
+    "no": "Ne",
+    "retry": "Pokušaj ponovo",
+    "loading": "Učitavanje…"
+  },
+  "units": {
+    "kg": "kg",
+    "reps": "ponavljanja",
+    "repsShort": "×",
+    "perSide": "po nozi",
+    "min": "min",
+    "sec": "s",
+    "bpm": "otk/min",
+    "rpe": "RPE"
+  },
+  "today": {
+    "startWorkout": "Počni trening",
+    "continueWorkout": "Nastavi",
+    "restDay": "Danas nema treninga",
+    "nextSession": "Sledeća sesija: {{day}}",
+    "week": "Nedelja {{index}}",
+    "painHurts": "Boli me"
+  },
+  "session": {
+    "logSet": "Upiši seriju",
+    "setOf": "Serija {{index}} od {{total}}",
+    "lastTime": "Prošli put: {{weight}} kg × {{reps}} na RPE {{rpe}}",
+    "rest": "Odmor"
+  }
+}

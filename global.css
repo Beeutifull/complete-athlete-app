@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * The two themes. The kit documents its components on light, the app screens run dark; the same
+ * element is the same element, only the surfaces swap. Values are `r g b` triples so Tailwind can
+ * apply opacity through `<alpha-value>`.
+ *
+ * The accent does not change between themes: orange is the action in both, and an action that
+ * shifts colour with the theme stops reading as one thing.
+ */
+@layer base {
+  :root {
+    --bg: 255 255 255;
+    --surface: 243 243 244; /* gray 10 */
+    --raised: 255 255 255;
+    --line: 215 216 217; /* gray 20 */
+    --ink: 17 18 20; /* gray 100 */
+    --muted: 103 108 117; /* gray 60 */
+    --subtle: 158 160 165; /* gray 40 */
+
+    --accent: 249 115 22; /* orange 50 */
+    --accent-press: 234 88 12; /* orange 60 */
+    --accent-fg: 255 255 255;
+    --accent-soft: 255 237 213; /* orange 10 */
+
+    --info: 59 130 246; /* blue 50 */
+    --info-soft: 219 234 254; /* blue 10 */
+    --success: 132 204 22; /* green 50 */
+    --success-soft: 236 252 203; /* green 10 */
+    --warning: 234 179 8; /* yellow 50 */
+    --warning-soft: 254 249 195; /* yellow 10 */
+    --danger: 239 68 68; /* red 50 */
+    --danger-soft: 254 226 226; /* red 10 */
+  }
+
+  .dark:root {
+    --bg: 17 18 20; /* gray 100 */
+    --surface: 36 38 43; /* gray 90 */
+    --raised: 57 60 67; /* gray 80 */
+    --line: 57 60 67; /* gray 80 */
+    --ink: 243 243 244; /* gray 10 */
+    --muted: 158 160 165; /* gray 40 */
+    --subtle: 103 108 117; /* gray 60 */
+
+    --accent: 249 115 22;
+    --accent-press: 234 88 12;
+    --accent-fg: 255 255 255;
+    --accent-soft: 67 20 7; /* orange 100 — soft means "quiet", not "pale" */
+
+    --info: 96 165 250; /* blue 40, lifted for a dark ground */
+    --info-soft: 23 37 84; /* blue 100 */
+    --success: 163 230 53; /* green 40 */
+    --success-soft: 26 46 5; /* green 100 */
+    --warning: 250 204 21; /* yellow 40 */
+    --warning-soft: 66 32 6; /* yellow 100 */
+    --danger: 248 113 113; /* red 40 */
+    --danger-soft: 69 10 10; /* red 100 */
+  }
+}
