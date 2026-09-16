@@ -1,5 +1,5 @@
-import { Feather } from '@expo/vector-icons';
 import { ActivityIndicator, Pressable, type PressableProps, View } from 'react-native';
+import { Icon, type IconName } from './icon';
 import { Text } from './text';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
@@ -30,8 +30,8 @@ export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> 
   label: string;
   variant?: ButtonVariant;
   size?: ButtonSize;
-  /** Feather icon name shown after the label, e.g. `arrow-right`. */
-  icon?: keyof typeof Feather.glyphMap;
+  /** Icon shown after the label, from the system's own set. */
+  icon?: IconName;
   loading?: boolean;
   fullWidth?: boolean;
   className?: string;
@@ -72,7 +72,7 @@ export function Button({
             {label}
           </Text>
           {icon ? (
-            <Feather
+            <Icon
               name={icon}
               size={s.icon}
               color={variant === 'primary' || variant === 'danger' ? '#FFFFFF' : '#F97316'}

@@ -1,6 +1,7 @@
 export { Banner, type BannerProps, type BannerTone } from './banner';
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './button';
 export { Chip, type ChipProps, type ChipTone } from './chip';
+export { ICONS, Icon, type IconName, type IconProps } from './icon';
 export { Input, type InputProps } from './input';
 export { ListRow, type ListRowProps } from './list-row';
 export { OptionRow, type OptionRowProps } from './option-row';

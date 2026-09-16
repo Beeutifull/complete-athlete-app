@@ -1,5 +1,5 @@
-import { Feather } from '@expo/vector-icons';
 import { Pressable, View } from 'react-native';
+import { Icon, type IconName } from './icon';
 import { Text } from './text';
 
 /**
@@ -14,7 +14,7 @@ export interface OptionRowProps {
   label: string;
   selected?: boolean;
   mode?: 'single' | 'multi';
-  icon?: keyof typeof Feather.glyphMap;
+  icon?: IconName;
   /** A second line for what the choice means — kept to one line on purpose. */
   detail?: string;
   disabled?: boolean;
@@ -41,7 +41,7 @@ export function OptionRow({
         selected ? 'border-accent bg-raised' : 'border-transparent bg-surface'
       } ${disabled ? 'opacity-40' : 'active:opacity-80'}`}
     >
-      {icon ? <Feather name={icon} size={20} color={selected ? '#F97316' : '#81858D'} /> : null}
+      {icon ? <Icon name={icon} size={20} color={selected ? '#F97316' : '#81858D'} /> : null}
 
       <View className="flex-1">
         <Text variant="body" className="font-semibold">
@@ -59,7 +59,7 @@ export function OptionRow({
           mode === 'single' ? (
             <View className="h-2 w-2 rounded-pill bg-accent-fg" />
           ) : (
-            <Feather name="check" size={14} color="#FFFFFF" />
+            <Icon name="done" size={14} color="#FFFFFF" />
           )
         ) : null}
       </View>

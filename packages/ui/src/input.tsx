@@ -1,6 +1,6 @@
-import { Feather } from '@expo/vector-icons';
 import { useState } from 'react';
 import { Pressable, TextInput, type TextInputProps, View } from 'react-native';
+import { Icon, type IconName } from './icon';
 import { Text } from './text';
 
 /**
@@ -10,7 +10,7 @@ import { Text } from './text';
  */
 export interface InputProps extends Omit<TextInputProps, 'className' | 'style'> {
   label?: string;
-  icon?: keyof typeof Feather.glyphMap;
+  icon?: IconName;
   /** Shown under the field, in danger colour. Its presence is what puts the field in the error state. */
   error?: string;
   /** Quiet help under the field, replaced by `error` when there is one. */
@@ -44,7 +44,7 @@ export function Input({
           editable ? '' : 'opacity-40'
         }`}
       >
-        {icon ? <Feather name={icon} size={20} color="#81858D" /> : null}
+        {icon ? <Icon name={icon} size={20} color="#81858D" /> : null}
 
         <TextInput
           className="flex-1 font-sans text-base text-ink"
@@ -71,14 +71,14 @@ export function Input({
             onPress={() => setHidden((h) => !h)}
             hitSlop={8}
           >
-            <Feather name={hidden ? 'eye' : 'eye-off'} size={18} color="#81858D" />
+            <Icon name={hidden ? 'show' : 'hide'} size={18} color="#81858D" />
           </Pressable>
         ) : null}
       </View>
 
       {error ? (
         <View className="flex-row items-center gap-2">
-          <Feather name="alert-circle" size={14} color="#EF4444" />
+          <Icon name="caution" size={14} color="#EF4444" />
           <Text variant="bodySm" className="text-danger">
             {error}
           </Text>

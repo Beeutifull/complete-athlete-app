@@ -21,17 +21,28 @@ const config: StorybookConfig = {
     // and a bare specifier there points at nothing.
     cfg.resolve.alias = {
       ...(cfg.resolve.alias as Record<string, string>),
+      // NativeWind's jsx runtime re-exports react-native-css-interop through a dynamic require,
+      // which Vite cannot follow. Pointing straight at the file it wants skips that hop.
+      'nativewind/jsx-dev-runtime': mod('react-native-css-interop/dist/runtime/jsx-dev-runtime.js'),
+      'nativewind/jsx-runtime': mod('react-native-css-interop/dist/runtime/jsx-runtime.js'),
+      'react-native-css-interop/jsx-dev-runtime': mod(
+        'react-native-css-interop/dist/runtime/jsx-dev-runtime.js',
+      ),
+      'react-native-css-interop/jsx-runtime': mod(
+        'react-native-css-interop/dist/runtime/jsx-runtime.js',
+      ),
       'react-native': mod('react-native-web'),
       react: mod('react'),
       'react-dom': mod('react-dom'),
       nativewind: mod('nativewind'),
     };
     cfg.optimizeDeps ??= {};
-    cfg.optimizeDeps.exclude = [
-      ...(cfg.optimizeDeps.exclude ?? []),
-      'nativewind',
-      'react-native-css-interop',
-      '@expo/vector-icons',
+    // Pre-bundle these: NativeWind's runtime is CommonJS with dynamic requires, and Lucide ships
+    // hundreds of small modules that would otherwise be requested one by one.
+    cfg.optimizeDeps.include = [
+      ...(cfg.optimizeDeps.include ?? []),
+      'lucide-react-native',
+      'react-native-svg',
     ];
     return cfg;
   },

@@ -1,5 +1,5 @@
-import { Feather } from '@expo/vector-icons';
 import { Pressable, View } from 'react-native';
+import { Icon, type IconName } from './icon';
 import { Text } from './text';
 
 /**
@@ -11,7 +11,7 @@ export interface ListRowProps {
   title: string;
   /** Short facts separated by a dot: "50 ponavljanja · 25 min". */
   meta?: string;
-  icon?: keyof typeof Feather.glyphMap;
+  icon?: IconName;
   /** Tile background. Defaults to the raised surface; a colour marks a kind, never a state. */
   tileClassName?: string;
   value?: string;
@@ -23,7 +23,7 @@ export interface ListRowProps {
 export function ListRow({
   title,
   meta,
-  icon = 'circle',
+  icon = 'pending',
   tileClassName = 'bg-raised',
   value,
   trailing = 'chevron',
@@ -39,7 +39,7 @@ export function ListRow({
       }`}
     >
       <View className={`h-12 w-12 items-center justify-center rounded-sm ${tileClassName}`}>
-        <Feather name={icon} size={20} color="#F3F3F4" />
+        <Icon name={icon} size={20} color="#F3F3F4" />
       </View>
 
       <View className="flex-1 gap-0.5">
@@ -54,8 +54,8 @@ export function ListRow({
           {value}
         </Text>
       ) : null}
-      {trailing === 'chevron' ? <Feather name="chevron-right" size={20} color="#81858D" /> : null}
-      {trailing === 'check' ? <Feather name="check" size={20} color="#84CC16" /> : null}
+      {trailing === 'chevron' ? <Icon name="chevron" size={20} color="#81858D" /> : null}
+      {trailing === 'check' ? <Icon name="done" size={20} color="#84CC16" /> : null}
     </Wrapper>
   );
 }

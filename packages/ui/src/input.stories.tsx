@@ -19,18 +19,23 @@ export const Stanja: Story = {
     <View className="gap-5">
       <Input label="Email adresa" icon="mail" placeholder="ime@primer.com" />
       <Input label="Email adresa" icon="mail" defaultValue="nemanja@primer.com" />
-      <Input label="Lozinka" icon="lock" secure defaultValue="lozinka-koja-valja" />
+      <Input label="Lozinka" icon="password" secure defaultValue="lozinka-koja-valja" />
       <Input
         label="Potvrdi lozinku"
-        icon="lock"
+        icon="password"
         secure
         defaultValue="lozinka"
         error="Lozinke se ne poklapaju."
       />
-      <Input label="Vremenska zona" icon="globe" defaultValue="Europe/Belgrade" editable={false} />
+      <Input
+        label="Vremenska zona"
+        icon="timezone"
+        defaultValue="Europe/Belgrade"
+        editable={false}
+      />
       <Input
         label="Jutarnja težina"
-        icon="activity"
+        icon="strength"
         unit="kg"
         keyboardType="decimal-pad"
         defaultValue="99,8"

@@ -1,5 +1,5 @@
-import { Feather } from '@expo/vector-icons';
 import { Pressable, View } from 'react-native';
+import { Icon, type IconName } from './icon';
 import { Text } from './text';
 
 export type ChipTone = 'default' | 'accent' | 'info' | 'danger';
@@ -12,7 +12,7 @@ export interface ChipProps {
   label: string;
   tone?: ChipTone;
   selected?: boolean;
-  icon?: keyof typeof Feather.glyphMap;
+  icon?: IconName;
   onPress?: () => void;
   onRemove?: () => void;
 }
@@ -37,13 +37,13 @@ export function Chip({ label, tone = 'default', selected, icon, onPress, onRemov
         selected ? t.on : t.off
       } ${onPress ? 'active:opacity-80' : ''}`}
     >
-      {icon ? <Feather name={icon} size={13} color={selected ? '#FFFFFF' : t.tint} /> : null}
+      {icon ? <Icon name={icon} size={13} color={selected ? '#FFFFFF' : t.tint} /> : null}
       <Text variant="label" className={selected ? 'text-accent-fg' : t.text}>
         {label}
       </Text>
       {onRemove ? (
         <Pressable accessibilityRole="button" onPress={onRemove} hitSlop={8}>
-          <Feather name="x" size={13} color={selected ? '#FFFFFF' : t.tint} />
+          <Icon name="close" size={13} color={selected ? '#FFFFFF' : t.tint} />
         </Pressable>
       ) : null}
     </Wrapper>

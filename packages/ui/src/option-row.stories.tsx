@@ -13,18 +13,18 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Osnovno: Story = { args: { selected: true, icon: 'activity' } };
+export const Osnovno: Story = { args: { selected: true, icon: 'strength' } };
 
 /** Vrste bola iz dokumenta 09 — jedan izbor, ceo red je meta. */
 export const JedanIzbor: Story = {
   render: function Render() {
     const [v, setV] = useState('NELAGODNOST');
     const opts = [
-      { id: 'NORMALAN_NAPOR', label: 'Normalan napor', icon: 'activity' as const },
-      { id: 'DOMS', label: 'Upala mišića (DOMS)', icon: 'thermometer' as const },
-      { id: 'NELAGODNOST', label: 'Nelagodnost', icon: 'alert-circle' as const },
-      { id: 'BOL_U_ZGLOBU', label: 'Bol u zglobu', icon: 'crosshair' as const },
-      { id: 'OSTAR_ILI_NEOBICAN', label: 'Oštar ili neobičan', icon: 'zap' as const },
+      { id: 'NORMALAN_NAPOR', label: 'Normalan napor', icon: 'strength' as const },
+      { id: 'DOMS', label: 'Upala mišića (DOMS)', icon: 'soreness' as const },
+      { id: 'NELAGODNOST', label: 'Nelagodnost', icon: 'caution' as const },
+      { id: 'BOL_U_ZGLOBU', label: 'Bol u zglobu', icon: 'pain' as const },
+      { id: 'OSTAR_ILI_NEOBICAN', label: 'Oštar ili neobičan', icon: 'sharp' as const },
     ];
     return (
       <View className="gap-2">
@@ -72,7 +72,7 @@ export const SaObjasnjenjem: Story = {
         label="Prihvatam laku nedelju"
         detail="−10% težine, manje serija, bicikl lagano"
         selected
-        icon="check-circle"
+        icon="doneCircle"
       />
       <OptionRow
         label="Odloži tri dana"
@@ -83,7 +83,7 @@ export const SaObjasnjenjem: Story = {
         label="Zaključano — kapija za skok"
         detail="Nedostaje: procena fizioterapeuta"
         disabled
-        icon="lock"
+        icon="locked"
       />
     </View>
   ),

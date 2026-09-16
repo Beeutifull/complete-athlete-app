@@ -1,5 +1,6 @@
 import type { Preview } from '@storybook/react';
 import { View } from 'react-native';
+import '../fonts.css';
 import '../global.css';
 import './storybook.css';
 

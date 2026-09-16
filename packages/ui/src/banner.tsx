@@ -1,5 +1,5 @@
-import { Feather } from '@expo/vector-icons';
 import { Pressable, View } from 'react-native';
+import { Icon, type IconName } from './icon';
 import { Text } from './text';
 
 export type BannerTone = 'info' | 'success' | 'warning' | 'danger' | 'neutral';
@@ -12,15 +12,12 @@ export type BannerTone = 'info' | 'success' | 'warning' | 'danger' | 'neutral';
  * `warning` is the body asking for a lighter week. Nothing here is an alarm — document 09 §11 is
  * explicit that the app states the situation and leaves the decision to the athlete.
  */
-const TONES: Record<
-  BannerTone,
-  { box: string; icon: keyof typeof Feather.glyphMap; tint: string }
-> = {
+const TONES: Record<BannerTone, { box: string; icon: IconName; tint: string }> = {
   info: { box: 'bg-info-soft border-info', icon: 'info', tint: '#3B82F6' },
-  success: { box: 'bg-success-soft border-success', icon: 'check-circle', tint: '#84CC16' },
-  warning: { box: 'bg-warning-soft border-warning', icon: 'alert-triangle', tint: '#EAB308' },
-  danger: { box: 'bg-danger-soft border-danger', icon: 'alert-octagon', tint: '#EF4444' },
-  neutral: { box: 'bg-surface border-line', icon: 'circle', tint: '#81858D' },
+  success: { box: 'bg-success-soft border-success', icon: 'doneCircle', tint: '#84CC16' },
+  warning: { box: 'bg-warning-soft border-warning', icon: 'warning', tint: '#EAB308' },
+  danger: { box: 'bg-danger-soft border-danger', icon: 'redFlag', tint: '#EF4444' },
+  neutral: { box: 'bg-surface border-line', icon: 'pending', tint: '#81858D' },
 };
 
 export interface BannerProps {
@@ -37,7 +34,7 @@ export function Banner({ tone = 'neutral', title, detail, action, onDismiss }: B
 
   return (
     <View className={`${t.box} flex-row items-start gap-3 rounded-lg border px-4 py-3`}>
-      <Feather name={t.icon} size={18} color={t.tint} style={{ marginTop: 2 }} />
+      <Icon name={t.icon} size={18} color={t.tint} style={{ marginTop: 2 }} />
 
       <View className="flex-1 gap-0.5">
         <Text variant="label">{title}</Text>
@@ -58,7 +55,7 @@ export function Banner({ tone = 'neutral', title, detail, action, onDismiss }: B
 
       {onDismiss ? (
         <Pressable accessibilityRole="button" onPress={onDismiss} hitSlop={8} className="pt-0.5">
-          <Feather name="x" size={16} color={t.tint} />
+          <Icon name="close" size={16} color={t.tint} />
         </Pressable>
       ) : null}
     </View>
