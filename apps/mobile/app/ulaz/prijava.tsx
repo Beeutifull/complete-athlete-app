@@ -27,7 +27,16 @@ export default function SignInScreen() {
     try {
       await (mode === 'in' ? signIn(email.trim(), password) : register(email.trim(), password));
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : 'Nešto nije prošlo. Probaj ponovo.');
+      // Also to the Metro console: a failure that only exists on the phone is a failure nobody can read.
+      console.error('[prijava]', e);
+      // The real message, not a polite one: a generic sentence here hides the only clue there is.
+      setError(
+        e instanceof ApiError
+          ? e.message
+          : e instanceof Error
+            ? `${e.name}: ${e.message}`
+            : String(e),
+      );
     } finally {
       setBusy(false);
     }

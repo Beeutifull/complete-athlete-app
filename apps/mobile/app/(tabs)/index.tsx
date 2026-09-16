@@ -44,6 +44,9 @@ export default function TodayRoute() {
   const names = useQuery({
     queryKey: keys.exercises,
     queryFn: exerciseNames,
+    // The library needs a token like everything else; asking for it while signed out is a 401
+    // on every visit to the sign-in screen.
+    enabled: !!athleteId,
     staleTime: staleness.content,
   });
 

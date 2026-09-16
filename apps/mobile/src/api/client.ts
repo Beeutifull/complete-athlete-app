@@ -56,11 +56,23 @@ export async function loadTokens(): Promise<TokenPair | null> {
   return tokens;
 }
 
+/**
+ * The keychain can refuse — a locked device, a restore onto new hardware, a simulator with no
+ * keychain at all. That must not stop the athlete from training: the session lives in memory for
+ * this run either way, and only its survival across a restart is lost.
+ */
+export let tokenStorageError: string | null = null;
+
 export async function setTokens(pair: TokenPair | null): Promise<void> {
   tokens = pair;
   loaded = true;
-  if (pair) await writeTokens(pair);
-  else await clearTokens();
+  try {
+    if (pair) await writeTokens(pair);
+    else await clearTokens();
+    tokenStorageError = null;
+  } catch (e) {
+    tokenStorageError = e instanceof Error ? e.message : String(e);
+  }
 }
 
 /**
@@ -104,21 +116,24 @@ const auth: Middleware = {
     return request;
   },
 
+  /**
+   * `openapi-fetch` reads a returned value as "I replaced the response", and demands it be a new
+   * `Response`. Handing back the one we were given is not a no-op to it — it throws. So every path
+   * that changes nothing returns `undefined`, and only the retry returns a response of its own.
+   */
   async onResponse({ request, response }) {
-    if (response.status !== 401) return response;
+    if (response.status !== 401) return undefined;
     // `/auth/*` answering 401 means the credentials are wrong, not that the token is stale.
-    if (new URL(request.url).pathname.startsWith('/auth/')) return response;
+    if (new URL(request.url).pathname.startsWith('/auth/')) return undefined;
 
     const pair = await refresh();
     if (!pair) {
       await setTokens(null);
       onSignedOut?.();
-      return response;
+      return undefined;
     }
 
-    const retry = new Request(request, {
-      headers: new Headers(request.headers),
-    });
+    const retry = new Request(request, { headers: new Headers(request.headers) });
     retry.headers.set('authorization', `Bearer ${pair.accessToken}`);
     return fetch(retry);
   },
