@@ -1,6 +1,7 @@
 import { Pressable, View } from 'react-native';
 import { formatKg, incrementFor, type StepMode } from './format';
 import { Icon } from './icon';
+import { useLabels } from './labels';
 import { Text } from './text';
 
 /**
@@ -33,6 +34,7 @@ export function WeightStepper({
   perHand,
   disabled,
 }: WeightStepperProps) {
+  const L = useLabels();
   const step = incrementFor(mode, stepKg);
   const moved = planned !== undefined && Math.abs(planned - value) > 0.001;
 
@@ -40,7 +42,7 @@ export function WeightStepper({
     return (
       <View className="h-control items-center justify-center rounded-control bg-surface px-4">
         <Text variant="body" className="text-muted">
-          Sopstvena težina
+          {L.bodyweight}
         </Text>
       </View>
     );
@@ -88,12 +90,12 @@ export function WeightStepper({
 
       <View className="flex-row justify-center gap-2">
         <Text variant="caption" className="normal-case">
-          {`korak ${formatKg(step)} kg`}
-          {perHand ? ' · po ruci' : ''}
+          {`${L.step} ${formatKg(step)} kg`}
+          {perHand ? ` · ${L.perHand}` : ''}
         </Text>
         {moved ? (
           <Text variant="caption" className="normal-case text-accent">
-            {`plan: ${formatKg(planned)} kg`}
+            {`${L.plan}: ${formatKg(planned)} kg`}
           </Text>
         ) : null}
       </View>

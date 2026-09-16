@@ -1,4 +1,5 @@
 import { View } from 'react-native';
+import { useLabels } from './labels';
 import { Text } from './text';
 
 /**
@@ -40,10 +41,11 @@ export function ProgressBar({ value, count, label }: ProgressBarProps) {
 
 /** The step counter the kit puts in the top bar: „4 od 9". Blue, because it is a position, not an action. */
 export function StepChip({ step, total }: { step: number; total: number }) {
+  const L = useLabels();
   return (
     <View className="rounded-sm bg-info-soft px-3 py-1.5">
       <Text variant="label" tabular className="text-info">
-        {`${step} od ${total}`}
+        {`${step} ${L.of} ${total}`}
       </Text>
     </View>
   );

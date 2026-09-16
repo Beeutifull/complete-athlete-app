@@ -2,6 +2,7 @@ import { Pressable, View } from 'react-native';
 import { Button } from './button';
 import { formatKg, formatRpe, type StepMode } from './format';
 import { Icon } from './icon';
+import { useLabels } from './labels';
 import { RpePicker } from './rpe-picker';
 import { Text } from './text';
 import { WeightStepper } from './weight-stepper';
@@ -67,6 +68,7 @@ export function SetRow({
   onPain,
   saving,
 }: SetRowProps) {
+  const L = useLabels();
   const kg = values?.kg ?? planned.kg ?? 0;
   const reps = values?.reps ?? planned.reps ?? 0;
 
@@ -78,7 +80,7 @@ export function SetRow({
     return (
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`Serija ${index}, ${MARK[state].label}`}
+        accessibilityLabel={`${L.set} ${index}`}
         onPress={onOpen}
         disabled={!onOpen}
         className="min-h-[52px] flex-row items-center gap-3 rounded-control px-3 py-2 active:opacity-80"
@@ -95,7 +97,7 @@ export function SetRow({
           <Text variant="body" tabular className={dim ? 'text-muted' : 'font-semibold'}>
             {shownReps !== undefined ? String(shownReps) : '—'}
           </Text>
-          {perSide ? <Text variant="caption">po nozi</Text> : null}
+          {perSide ? <Text variant="caption">{L.perSide}</Text> : null}
           {values?.rpe !== undefined ? (
             <Text variant="bodySm" tabular>
               {`RPE ${formatRpe(values.rpe)}`}
@@ -115,7 +117,7 @@ export function SetRow({
   return (
     <View className="gap-3 rounded-control border border-accent bg-raised p-3">
       <View className="flex-row items-center justify-between">
-        <Text variant="caption">{`Serija ${index}`}</Text>
+        <Text variant="caption">{`${L.set} ${index}`}</Text>
         {onPain ? (
           <Pressable
             accessibilityRole="button"
@@ -125,7 +127,7 @@ export function SetRow({
           >
             <Icon name="pain" size={14} color="#EF4444" />
             <Text variant="label" className="text-danger">
-              Boli me
+              {L.painButton}
             </Text>
           </Pressable>
         ) : null}
@@ -153,7 +155,7 @@ export function SetRow({
           <Text variant="heading" tabular>
             {String(reps)}
           </Text>
-          <Text variant="bodySm">{perSide ? 'po nozi' : 'ponavljanja'}</Text>
+          <Text variant="bodySm">{perSide ? L.perSide : L.reps}</Text>
         </View>
         <Pressable
           accessibilityRole="button"
@@ -171,7 +173,7 @@ export function SetRow({
         {...(targetRpe ? { target: targetRpe } : {})}
       />
 
-      <Button label="Upiši seriju" icon="done" onPress={onConfirm} loading={saving} />
+      <Button label={L.logSet} icon="done" onPress={onConfirm} loading={saving} />
     </View>
   );
 }

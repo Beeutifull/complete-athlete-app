@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 import { formatKg, formatRest, formatRpe } from './format';
 import { Icon } from './icon';
+import { useLabels } from './labels';
 import { Text } from './text';
 
 /**
@@ -35,6 +36,7 @@ export function Prescription({
   why,
   note,
 }: PrescriptionProps) {
+  const L = useLabels();
   const dose = (() => {
     const repsPart = Array.isArray(reps)
       ? `${reps[0]}–${reps[1]}`
@@ -47,7 +49,7 @@ export function Prescription({
         : (repsPart ?? (sets !== undefined ? `${sets} serije` : undefined));
     const time = seconds !== undefined ? `${seconds} s` : undefined;
     const load = kg !== undefined && kg > 0 ? `@ ${formatKg(kg)} kg` : undefined;
-    return [head ?? time, load, perSide ? 'po nozi' : undefined].filter(Boolean).join(' ');
+    return [head ?? time, load, perSide ? L.perSide : undefined].filter(Boolean).join(' ');
   })();
 
   const rpePart =
@@ -57,7 +59,11 @@ export function Prescription({
         }${rpe.max !== undefined ? formatRpe(rpe.max) : ''}`
       : undefined;
 
-  const parts = [dose, rpePart, restSec !== undefined ? `odmor ${formatRest(restSec)}` : undefined]
+  const parts = [
+    dose,
+    rpePart,
+    restSec !== undefined ? `${L.rest} ${formatRest(restSec)}` : undefined,
+  ]
     .filter(Boolean)
     .join(' · ');
 

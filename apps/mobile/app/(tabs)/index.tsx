@@ -9,22 +9,6 @@ import { exerciseNames } from '../../src/content/exercises';
 import { todayIn } from '../../src/lib/dates';
 import { type TodayData, TodayScreen } from '../../src/screens/today';
 
-const MONTHS_SR = [
-  'januar',
-  'februar',
-  'mart',
-  'april',
-  'maj',
-  'jun',
-  'jul',
-  'avgust',
-  'septembar',
-  'oktobar',
-  'novembar',
-  'decembar',
-];
-const DAYS_SR = ['Nedelja', 'Ponedeljak', 'Utorak', 'Sreda', 'Četvrtak', 'Petak', 'Subota'];
-
 /** Danas: one call, one screen. Everything else on this tab hangs off it. */
 export default function TodayRoute() {
   const { athleteId, timezone } = useSession();
@@ -50,8 +34,11 @@ export default function TodayRoute() {
     staleTime: staleness.content,
   });
 
+  // The date in the app's language, from the platform rather than a hand-written month list:
+  // two lists that have to agree with `i18n.language` are two lists that will not.
+  const locale = i18n.language === 'en' ? 'en-GB' : 'sr-Latn-RS';
   const d = new Date(`${date}T12:00:00Z`);
-  const dayLabel = `${DAYS_SR[d.getUTCDay()]} · ${d.getUTCDate()}. ${MONTHS_SR[d.getUTCMonth()]}`;
+  const dayLabel = `${new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' }).format(d)} · ${new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(d)}`;
 
   // An athlete with no plan yet is not an error; onboarding (COM-74) picks it up from here.
   const missing = today.error instanceof ApiError && today.error.status === 404;
@@ -74,6 +61,7 @@ export default function TodayRoute() {
         if (workoutId) router.push(`/sesija/${workoutId}`);
       }}
       onRetry={() => void today.refetch()}
+      onOpenGates={() => router.push('/(tabs)/me')}
     />
   );
 }

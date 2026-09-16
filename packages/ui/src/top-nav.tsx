@@ -1,5 +1,6 @@
 import { Pressable, View } from 'react-native';
 import { Icon, type IconName } from './icon';
+import { useLabels } from './labels';
 import { ProgressBar, StepChip } from './progress';
 import { Text } from './text';
 
@@ -23,13 +24,14 @@ export interface TopNavProps {
 }
 
 export function TopNav({ title, onBack, step, progress, action, skip }: TopNavProps) {
+  const L = useLabels();
   return (
     <View className="gap-3 px-gutter py-2">
       <View className="h-12 flex-row items-center gap-3">
         {onBack ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Nazad"
+            accessibilityLabel={L.back}
             onPress={onBack}
             className="h-11 w-11 items-center justify-center rounded-sm bg-surface active:opacity-80"
           >

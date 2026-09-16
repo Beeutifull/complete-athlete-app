@@ -1,17 +1,19 @@
-import { Banner, Button, Input, Text } from '@complete-athlete/ui';
+import { Banner, Button, Input, Mark, Text } from '@complete-athlete/ui';
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ApiError } from '../../src/api/client';
 import { useSession } from '../../src/auth/session';
 
 /**
- * Sign in, or make an account. One screen for both: this app has exactly one user, and a separate
- * registration screen would be a second form asking for the same two things.
+ * The way in. One screen for signing in and signing up, because this app has one user and a second
+ * form asking for the same two things would be a screen that exists to be counted.
+ *
+ * The composition carries it, not the fields: a mark, a line that says what the app is for, and the
+ * form sitting on a raised surface. A form floating on the ground is what a form looks like when
+ * nobody decided anything.
  */
 export default function SignInScreen() {
-  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { signIn, register } = useSession();
 
@@ -27,7 +29,6 @@ export default function SignInScreen() {
     try {
       await (mode === 'in' ? signIn(email.trim(), password) : register(email.trim(), password));
     } catch (e) {
-      // Also to the Metro console: a failure that only exists on the phone is a failure nobody can read.
       console.error('[prijava]', e);
       // The real message, not a polite one: a generic sentence here hides the only clue there is.
       setError(
@@ -48,19 +49,27 @@ export default function SignInScreen() {
       className="flex-1 bg-bg"
     >
       <ScrollView
-        contentContainerStyle={{ paddingTop: insets.top + 48, paddingBottom: 32 }}
+        contentContainerStyle={{ paddingTop: insets.top + 56, paddingBottom: 40, flexGrow: 1 }}
         className="px-gutter"
         keyboardShouldPersistTaps="handled"
       >
-        <Text variant="caption">Complete Athlete</Text>
-        <Text variant="title" className="mt-1">
-          {mode === 'in' ? 'Prijavi se' : 'Napravi nalog'}
-        </Text>
-        <Text variant="bodySm" className="mt-2">
-          Plan koji se menja prema tome kako treniraš. Bezbednost kolena prvo, bez ocena.
-        </Text>
+        {/* The hero: a mark, the app's name set large, and what it is in one line. */}
+        <View className="gap-5">
+          <Mark size={56} />
+          <View className="gap-2">
+            <Text variant="display" className="leading-[44px]">
+              Complete{'\n'}Athlete
+            </Text>
+            <Text variant="body" className="max-w-[30ch] text-muted">
+              Plan koji se menja prema tome kako treniraš. Koleno prvo, bez ocena.
+            </Text>
+          </View>
+        </View>
 
-        <View className="mt-8 gap-4">
+        {/* The form sits on a raised surface, so it reads as one object on the ground. */}
+        <View className="mt-10 gap-4 rounded-xl bg-surface p-4">
+          <Text variant="caption">{mode === 'in' ? 'Prijava' : 'Nov nalog'}</Text>
+
           <Input
             label="Email adresa"
             icon="mail"
@@ -90,23 +99,24 @@ export default function SignInScreen() {
             disabled={email.length === 0 || password.length === 0}
             onPress={() => void submit()}
           />
-
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => {
-              setMode((m) => (m === 'in' ? 'up' : 'in'));
-              setError(null);
-            }}
-            className="items-center py-2"
-          >
-            <Text variant="bodySm" className="text-accent">
-              {mode === 'in' ? 'Nemam nalog — napravi ga' : 'Imam nalog — prijavi se'}
-            </Text>
-          </Pressable>
         </View>
 
-        <Text variant="caption" className="mt-10 normal-case">
-          {t('common.loading') === '' ? '' : ''}
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => {
+            setMode((m) => (m === 'in' ? 'up' : 'in'));
+            setError(null);
+          }}
+          className="mt-5 items-center py-2"
+        >
+          <Text variant="bodySm" className="text-accent">
+            {mode === 'in' ? 'Nemam nalog — napravi ga' : 'Imam nalog — prijavi se'}
+          </Text>
+        </Pressable>
+
+        <View className="flex-1" />
+
+        <Text variant="caption" className="mt-10 text-center normal-case">
           Aplikacija ne procenjuje uzrok bola i ne zamenjuje lekara.
         </Text>
       </ScrollView>

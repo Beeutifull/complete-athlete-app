@@ -23,20 +23,81 @@
     "min": "min",
     "sec": "s",
     "bpm": "bpm",
-    "rpe": "RPE"
+    "rpe": "RPE",
+    "rest": "rest"
   },
   "today": {
     "startWorkout": "Start workout",
-    "continueWorkout": "Continue",
+    "continueWorkout": "Continue workout",
     "restDay": "No training today",
     "nextSession": "Next session: {{day}}",
     "week": "Week {{index}}",
-    "painHurts": "It hurts"
+    "painHurts": "It hurts",
+    "sets": "{{count}} sets",
+    "restDayDetail": "Rest is part of the plan. Mobility and walking are always fine.",
+    "planDone": "The plan is done",
+    "planDoneDetail": "{{weeks}} weeks from {{from}}. Next comes a re-assessment.",
+    "noServer": "Cannot reach the server",
+    "retry": "Try again",
+    "weekRepeats": "This week repeats: the conditions for the next phase are not met yet.",
+    "gates": "Gates",
+    "gatesOpen": "{{open}} of {{total}} open",
+    "aerobic": "Aerobic this week",
+    "zone2Goal": "Zone 2 target",
+    "repeated": "repeats",
+    "setsLabel": "sets"
   },
   "session": {
     "logSet": "Log set",
     "setOf": "Set {{index}} of {{total}}",
     "lastTime": "Last time: {{weight}} kg × {{reps}} at RPE {{rpe}}",
-    "rest": "Rest"
+    "rest": "Rest",
+    "A": "Strength A",
+    "Z": "Zone 2",
+    "B": "Strength B",
+    "R": "Zone 2 and work",
+    "C": "Strength C",
+    "W": "Zone 2 extra",
+    "finish": "Finish session",
+    "loading": "Loading session…"
+  },
+  "gate": {
+    "structured_calisthenics": "Structured calisthenics",
+    "vo2_intervals": "VO2max intervals",
+    "jumping": "Jumping",
+    "running": "Running"
+  },
+  "section": {
+    "WARMUP": "Warm-up",
+    "SKILL": "Skill",
+    "POWER": "Power",
+    "MAIN_STRENGTH": "Main strength",
+    "ACCESSORY": "Accessory",
+    "CALISTHENICS": "Calisthenics",
+    "CORE": "Core",
+    "CONDITIONING": "Conditioning",
+    "ZONE_2": "Zone 2",
+    "MOBILITY": "Mobility",
+    "COOLDOWN": "Cooldown"
+  },
+  "ui": {
+    "painButton": "It hurts",
+    "set": "Set",
+    "reps": "reps",
+    "perSide": "per leg",
+    "logSet": "Log set",
+    "rest": "rest",
+    "step": "step",
+    "perHand": "per hand",
+    "plan": "plan",
+    "bodyweight": "Bodyweight",
+    "rpeTarget": "target",
+    "halfStep": "Half step",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "close": "Close",
+    "back": "Back",
+    "of": "of",
+    "skip": "Skip"
   }
 }

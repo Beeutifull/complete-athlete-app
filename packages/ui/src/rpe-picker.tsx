@@ -1,5 +1,6 @@
 import { Pressable, View } from 'react-native';
 import { formatRpe } from './format';
+import { useLabels } from './labels';
 import { Text } from './text';
 
 /**
@@ -21,6 +22,7 @@ export interface RpePickerProps {
 const WHOLE = [6, 7, 8, 9, 10] as const;
 
 export function RpePicker({ value, onChange, target, disabled }: RpePickerProps) {
+  const L = useLabels();
   const whole = value === undefined ? undefined : Math.floor(value);
   const half = value !== undefined && !Number.isInteger(value);
 
@@ -62,7 +64,7 @@ export function RpePicker({ value, onChange, target, disabled }: RpePickerProps)
         <Pressable
           accessibilityRole="switch"
           accessibilityState={{ checked: half, disabled: disabled || value === undefined }}
-          accessibilityLabel="Pola stepena"
+          accessibilityLabel={L.halfStep}
           disabled={disabled || value === undefined}
           onPress={() => whole !== undefined && onChange(half ? whole : whole + 0.5)}
           className={`h-control w-14 items-center justify-center rounded-control ${
@@ -80,7 +82,7 @@ export function RpePicker({ value, onChange, target, disabled }: RpePickerProps)
 
       {target?.min !== undefined || target?.max !== undefined ? (
         <Text variant="caption" className="normal-case">
-          {`cilj: RPE ${target.min !== undefined ? formatRpe(target.min) : ''}${
+          {`${L.rpeTarget}: RPE ${target.min !== undefined ? formatRpe(target.min) : ''}${
             target.min !== undefined && target.max !== undefined ? '–' : ''
           }${target.max !== undefined ? formatRpe(target.max) : ''}`}
         </Text>

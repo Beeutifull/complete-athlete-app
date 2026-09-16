@@ -23,20 +23,81 @@
     "min": "min",
     "sec": "s",
     "bpm": "otk/min",
-    "rpe": "RPE"
+    "rpe": "RPE",
+    "rest": "odmor"
   },
   "today": {
     "startWorkout": "Počni trening",
-    "continueWorkout": "Nastavi",
+    "continueWorkout": "Nastavi trening",
     "restDay": "Danas nema treninga",
     "nextSession": "Sledeća sesija: {{day}}",
     "week": "Nedelja {{index}}",
-    "painHurts": "Boli me"
+    "painHurts": "Boli me",
+    "sets": "{{count}} serija",
+    "restDayDetail": "Odmor je deo plana. Mobilnost i hodanje su uvek u redu.",
+    "planDone": "Plan je gotov",
+    "planDoneDetail": "{{weeks}} nedelja od {{from}}. Sledeći korak je ponovna procena.",
+    "noServer": "Ne mogu do servera",
+    "retry": "Pokušaj ponovo",
+    "weekRepeats": "Nedelja se ponavlja: uslovi za sledeću fazu još nisu ispunjeni.",
+    "gates": "Kapije",
+    "gatesOpen": "{{open}} od {{total}} otvoreno",
+    "aerobic": "Aerobno ove nedelje",
+    "zone2Goal": "Zone 2 cilj",
+    "repeated": "ponavlja se",
+    "setsLabel": "serija"
   },
   "session": {
     "logSet": "Upiši seriju",
     "setOf": "Serija {{index}} od {{total}}",
     "lastTime": "Prošli put: {{weight}} kg × {{reps}} na RPE {{rpe}}",
-    "rest": "Odmor"
+    "rest": "Odmor",
+    "A": "Snaga A",
+    "Z": "Zone 2",
+    "B": "Snaga B",
+    "R": "Zone 2 i rad",
+    "C": "Snaga C",
+    "W": "Zone 2 dodatno",
+    "finish": "Završi sesiju",
+    "loading": "Učitavanje sesije…"
+  },
+  "gate": {
+    "structured_calisthenics": "Struktuiran rad sa sopstvenom težinom",
+    "vo2_intervals": "VO2max intervali",
+    "jumping": "Skokovi",
+    "running": "Trčanje"
+  },
+  "section": {
+    "WARMUP": "Zagrevanje",
+    "SKILL": "Veština",
+    "POWER": "Eksplozivno",
+    "MAIN_STRENGTH": "Glavna snaga",
+    "ACCESSORY": "Pomoćno",
+    "CALISTHENICS": "Sopstvena težina",
+    "CORE": "Trup",
+    "CONDITIONING": "Kondicija",
+    "ZONE_2": "Zone 2",
+    "MOBILITY": "Mobilnost",
+    "COOLDOWN": "Hlađenje"
+  },
+  "ui": {
+    "painButton": "Boli me",
+    "set": "Serija",
+    "reps": "ponavljanja",
+    "perSide": "po nozi",
+    "logSet": "Upiši seriju",
+    "rest": "odmor",
+    "step": "korak",
+    "perHand": "po ruci",
+    "plan": "plan",
+    "bodyweight": "Sopstvena težina",
+    "rpeTarget": "cilj",
+    "halfStep": "Pola stepena",
+    "showPassword": "Prikaži lozinku",
+    "hidePassword": "Sakrij lozinku",
+    "close": "Zatvori",
+    "back": "Nazad",
+    "of": "od",
+    "skip": "Preskoči"
   }
 }

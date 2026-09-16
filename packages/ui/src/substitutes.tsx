@@ -1,32 +1,16 @@
 import { Pressable, View } from 'react-native';
 import { formatKg } from './format';
 import { Icon } from './icon';
+import { useLabels } from './labels';
 import { Text } from './text';
 
 /** How well a substitute stands in for the planned exercise (document 09 §7, §8). */
 export type SubstitutionGrade = 'full' | 'partial' | 'fallback';
 
-const GRADE: Record<
-  SubstitutionGrade,
-  { label: string; cost?: string; tint: string; box: string }
-> = {
-  full: {
-    label: 'Puna zamena',
-    tint: '#84CC16',
-    box: 'bg-success-soft',
-  },
-  partial: {
-    label: 'Delimična',
-    cost: 'Gubi se rad na veštini; nedelja se ne računa za izlaz.',
-    tint: '#EAB308',
-    box: 'bg-warning-soft',
-  },
-  fallback: {
-    label: 'Rezerva',
-    cost: 'Drži obrazac, ali ne nosi opterećenje kao original.',
-    tint: '#81858D',
-    box: 'bg-surface',
-  },
+const GRADE: Record<SubstitutionGrade, { tint: string; box: string }> = {
+  full: { tint: '#84CC16', box: 'bg-success-soft' },
+  partial: { tint: '#EAB308', box: 'bg-warning-soft' },
+  fallback: { tint: '#81858D', box: 'bg-surface' },
 };
 
 export interface SubstituteOption {
@@ -57,16 +41,19 @@ export interface SubstituteListProps {
 }
 
 export function SubstituteList({ reason, options, selected, onSelect }: SubstituteListProps) {
+  const L = useLabels();
+  const GRADE_TEXT: Record<SubstitutionGrade, { label: string; cost?: string }> = {
+    full: { label: L.gradeFull },
+    partial: { label: L.gradePartial, cost: L.costPartial },
+    fallback: { label: L.gradeFallback, cost: L.costFallback },
+  };
   if (options.length === 0) {
     return (
       <View className="gap-2 rounded-control bg-surface p-4">
         <Text variant="body" className="font-semibold">
-          Nema zamene za ovu vežbu
+          {L.noSubstitute}
         </Text>
-        <Text variant="bodySm">
-          Plan ne nudi nijednu alternativu koja ne opterećuje isti zglob. Preskoči vežbu; ostatak
-          sesije ide normalno.
-        </Text>
+        <Text variant="bodySm">{L.noSubstituteDetail}</Text>
       </View>
     );
   }
@@ -75,12 +62,13 @@ export function SubstituteList({ reason, options, selected, onSelect }: Substitu
     <View className="gap-2">
       {reason ? (
         <Text variant="caption">
-          {reason === 'pain' ? 'Zamena zbog bola' : 'Zamena jer sprave nema'}
+          {reason === 'pain' ? L.substituteForPain : L.substituteForEquipment}
         </Text>
       ) : null}
 
       {options.map((o) => {
         const g = GRADE[o.grade];
+        const gt = GRADE_TEXT[o.grade];
         const on = o.exerciseId === selected;
         const off = o.unavailable !== undefined;
 
@@ -89,7 +77,7 @@ export function SubstituteList({ reason, options, selected, onSelect }: Substitu
             key={o.exerciseId}
             accessibilityRole="radio"
             accessibilityState={{ selected: on, disabled: off }}
-            accessibilityLabel={`${o.name}, ${g.label}`}
+            accessibilityLabel={`${o.name}, ${gt.label}`}
             disabled={off}
             onPress={() => onSelect(o.exerciseId)}
             className={`gap-2 rounded-control border p-3 ${
@@ -103,14 +91,14 @@ export function SubstituteList({ reason, options, selected, onSelect }: Substitu
                 </Text>
                 {o.kg !== undefined ? (
                   <Text variant="bodySm" tabular>
-                    {`predlog: ${formatKg(o.kg)} kg`}
+                    {`${L.suggested}: ${formatKg(o.kg)} kg`}
                   </Text>
                 ) : null}
               </View>
 
               <View className={`rounded-sm px-2.5 py-1 ${g.box}`}>
                 <Text variant="caption" className="normal-case" style={{ color: g.tint }}>
-                  {g.label}
+                  {gt.label}
                 </Text>
               </View>
 
@@ -121,9 +109,9 @@ export function SubstituteList({ reason, options, selected, onSelect }: Substitu
               <Text variant="caption" className="normal-case text-muted">
                 {o.unavailable}
               </Text>
-            ) : g.cost ? (
+            ) : gt.cost ? (
               <Text variant="caption" className="normal-case text-muted">
-                {g.cost}
+                {gt.cost}
               </Text>
             ) : null}
           </Pressable>

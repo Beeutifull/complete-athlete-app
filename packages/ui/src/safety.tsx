@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 import { Icon } from './icon';
+import { useLabels } from './labels';
 import { Text } from './text';
 
 /** Where a pain flag stands (document 09 §3, §4). */
@@ -39,6 +40,7 @@ const PAIN: Record<PainStatus, { label: string; box: string; tint: string }> = {
 };
 
 export function PainFlagCard({ joint, status, since, count, covers, ceiling }: PainFlagCardProps) {
+  const L = useLabels();
   const s = PAIN[status];
   return (
     <View className={`gap-3 rounded-control border p-4 ${s.box}`}>
@@ -56,7 +58,7 @@ export function PainFlagCard({ joint, status, since, count, covers, ceiling }: P
 
       {covers?.length ? (
         <View className="gap-1 border-t border-line pt-3">
-          <Text variant="caption">Pokriva</Text>
+          <Text variant="caption">{L.covers}</Text>
           <Text variant="bodySm">{covers.join(' · ')}</Text>
         </View>
       ) : null}
@@ -87,12 +89,13 @@ export interface RedFlagCardProps {
 }
 
 export function RedFlagCard({ joint, since, answers, blocks }: RedFlagCardProps) {
+  const L = useLabels();
   return (
     <View className="gap-3 rounded-control border-2 border-danger bg-danger-soft p-4">
       <View className="flex-row items-start gap-3">
         <Icon name="redFlag" size={22} color="#EF4444" />
         <View className="flex-1 gap-0.5">
-          <Text variant="subheading">{`Crvena zastavica — ${joint}`}</Text>
+          <Text variant="subheading">{`${L.redFlag} — ${joint}`}</Text>
           <Text variant="bodySm">{since}</Text>
         </View>
       </View>
@@ -100,7 +103,7 @@ export function RedFlagCard({ joint, since, answers, blocks }: RedFlagCardProps)
       <Text variant="body">{blocks}</Text>
 
       <View className="gap-2 border-t border-danger/40 pt-3">
-        <Text variant="caption">Odgovoreno sa „da"</Text>
+        <Text variant="caption">{L.answeredYes}</Text>
         {answers.map((a) => (
           <View key={a} className="flex-row items-start gap-2">
             <Icon name="done" size={14} color="#EF4444" />
@@ -112,7 +115,7 @@ export function RedFlagCard({ joint, since, answers, blocks }: RedFlagCardProps)
       </View>
 
       <Text variant="caption" className="normal-case">
-        Skida je samo stručnjak — ne vreme i ne nov plan. Aplikacija ne procenjuje uzrok bola.
+        {L.clearedByClinicianOnly}
       </Text>
     </View>
   );

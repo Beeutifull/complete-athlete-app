@@ -12,7 +12,6 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { workouts } from '../../src/api/endpoints';
 import { keys, staleness } from '../../src/api/queries';
 import { useSession } from '../../src/auth/session';
@@ -32,25 +31,11 @@ interface Row {
   completed: boolean;
 }
 
-const SECTION_SR: Record<string, string> = {
-  WARMUP: 'Zagrevanje',
-  SKILL: 'Veština',
-  POWER: 'Snaga — eksplozivno',
-  MAIN_STRENGTH: 'Glavna snaga',
-  ACCESSORY: 'Pomoćno',
-  CALISTHENICS: 'Sopstvena težina',
-  CORE: 'Trup',
-  CONDITIONING: 'Kondicija',
-  ZONE_2: 'Zone 2',
-  MOBILITY: 'Mobilnost',
-  COOLDOWN: 'Hlađenje',
-};
-
 /** The session, in the gym. Sets open where they stand; the list never leaves the screen. */
 export default function SessionRoute() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { athleteId } = useSession();
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const queryClient = useQueryClient();
 
@@ -114,11 +99,13 @@ export default function SessionRoute() {
   }
 
   const done = rows.filter((r) => r.completed).length;
+  const sessionLetter =
+    (started.data as { workout?: { sessionId?: string } } | undefined)?.workout?.sessionId ?? '';
 
   return (
     <View className="flex-1 bg-bg">
       <TopNav
-        title="Sesija"
+        title={t(`session.${sessionLetter}`, { defaultValue: 'Sesija' })}
         onBack={() => router.back()}
         progress={rows.length > 0 ? done / rows.length : 0}
       />
@@ -130,12 +117,12 @@ export default function SessionRoute() {
           </View>
         ) : null}
 
-        {started.isPending ? <Text variant="bodySm">Učitavanje sesije…</Text> : null}
+        {started.isPending ? <Text variant="bodySm">{t('session.loading')}</Text> : null}
 
         {sections.map((section) => (
           <View key={`${section.type}-${section.exercises[0]?.exerciseId}`}>
             <SectionHeader
-              title={SECTION_SR[section.type] ?? section.type}
+              title={t(`section.${section.type}`, { defaultValue: section.type })}
               meta={`${section.exercises.reduce((n, e) => n + e.sets.length, 0)} serija`}
             />
             {section.exercises.map((exercise) => (
@@ -187,7 +174,7 @@ export default function SessionRoute() {
         {rows.length > 0 ? (
           <View className="mt-4">
             <Button
-              label="Završi sesiju"
+              label={t('session.finish')}
               icon="done"
               loading={finish.isPending}
               onPress={() => finish.mutate()}

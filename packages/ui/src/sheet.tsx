@@ -1,5 +1,6 @@
 import { Modal, Pressable, View } from 'react-native';
 import { Icon } from './icon';
+import { useLabels } from './labels';
 import { Text } from './text';
 
 /**
@@ -20,6 +21,7 @@ export interface SheetProps {
 }
 
 export function Sheet({ open, onClose, title, dismissible = true, children }: SheetProps) {
+  const L = useLabels();
   return (
     <Modal
       visible={open}
@@ -29,7 +31,7 @@ export function Sheet({ open, onClose, title, dismissible = true, children }: Sh
     >
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Zatvori"
+        accessibilityLabel={L.close}
         disabled={!dismissible}
         onPress={dismissible ? onClose : undefined}
         className="flex-1 justify-end bg-black/60"

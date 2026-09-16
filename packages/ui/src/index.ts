@@ -16,7 +16,9 @@ export {
 export { Gate, type GateProps } from './gate';
 export { ICONS, Icon, type IconName, type IconProps } from './icon';
 export { Input, type InputProps } from './input';
+export { DEFAULT_LABELS, type UiLabels, UiLabelsProvider, useLabels } from './labels';
 export { ListRow, type ListRowProps } from './list-row';
+export { Mark, type MarkProps } from './mark';
 export { OptionRow, type OptionRowProps } from './option-row';
 export { Prescription, type PrescriptionProps } from './prescription';
 export { ProgressBar, type ProgressBarProps, StepChip } from './progress';

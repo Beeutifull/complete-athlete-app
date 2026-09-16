@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pressable, TextInput, type TextInputProps, View } from 'react-native';
 import { Icon, type IconName } from './icon';
+import { useLabels } from './labels';
 import { Text } from './text';
 
 /**
@@ -30,6 +31,7 @@ export function Input({
   editable = true,
   ...rest
 }: InputProps) {
+  const L = useLabels();
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(!!secure);
 
@@ -67,7 +69,7 @@ export function Input({
         {secure ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={hidden ? 'Prikaži lozinku' : 'Sakrij lozinku'}
+            accessibilityLabel={hidden ? L.showPassword : L.hidePassword}
             onPress={() => setHidden((h) => !h)}
             hitSlop={8}
           >

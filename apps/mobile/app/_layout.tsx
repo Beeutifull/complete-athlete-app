@@ -7,12 +7,14 @@ import {
   WorkSans_800ExtraBold,
 } from '@expo-google-fonts/work-sans';
 import '@complete-athlete/ui/global.css';
+import { UiLabelsProvider } from '@complete-athlete/ui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { colorScheme, useColorScheme } from 'nativewind';
 import { useEffect } from 'react';
-import { useColorScheme as useSystemScheme, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import '../src/i18n';
 import { SessionProvider, useSession } from '../src/auth/session';
@@ -42,14 +44,51 @@ function Gate() {
   return <Stack screenOptions={{ headerShown: false }} />;
 }
 
+/** The design system carries no copy; the app feeds it the words for the language in use. */
+function Labelled({ children }: { children: React.ReactNode }) {
+  const { t } = useTranslation();
+  return (
+    <UiLabelsProvider
+      labels={{
+        painButton: t('ui.painButton'),
+        set: t('ui.set'),
+        reps: t('ui.reps'),
+        perSide: t('ui.perSide'),
+        logSet: t('ui.logSet'),
+        rest: t('ui.rest'),
+        step: t('ui.step'),
+        perHand: t('ui.perHand'),
+        plan: t('ui.plan'),
+        bodyweight: t('ui.bodyweight'),
+        rpeTarget: t('ui.rpeTarget'),
+        halfStep: t('ui.halfStep'),
+        showPassword: t('ui.showPassword'),
+        hidePassword: t('ui.hidePassword'),
+        close: t('ui.close'),
+        back: t('ui.back'),
+        of: t('ui.of'),
+        skip: t('ui.skip'),
+      }}
+    >
+      {children}
+    </UiLabelsProvider>
+  );
+}
+
 export default function RootLayout() {
-  const system = useSystemScheme();
   const { colorScheme: active } = useColorScheme();
 
-  // The theme follows the phone until the athlete overrides it in settings.
+  /**
+   * Dark, whatever the phone says.
+   *
+   * This is a product decision, not a default: the app is read in a gym at six in the morning and
+   * between sets under bad light, and the design it comes from is dark throughout. The light
+   * palette exists — the design system documents every component in both — but it is there for the
+   * day someone asks for it in settings, not for whoever happens to have the phone on light.
+   */
   useEffect(() => {
-    colorScheme.set(system === 'light' ? 'light' : 'dark');
-  }, [system]);
+    colorScheme.set('dark');
+  }, []);
 
   const [fontsLoaded] = useFonts({
     WorkSans_400Regular,
@@ -67,7 +106,9 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <StatusBar style={active === 'dark' ? 'light' : 'dark'} />
         <SessionProvider>
-          <Gate />
+          <Labelled>
+            <Gate />
+          </Labelled>
         </SessionProvider>
       </SafeAreaProvider>
     </QueryClientProvider>
