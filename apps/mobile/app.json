@@ -28,7 +28,7 @@
       "typedRoutes": true
     },
     "extra": {
-      "apiUrl": "http://localhost:3100"
+      "apiPort": 3100
     }
   }
 }

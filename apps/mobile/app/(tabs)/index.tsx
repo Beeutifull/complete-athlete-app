@@ -1,42 +1,76 @@
-import { Banner, Button, Text } from '@complete-athlete/ui';
+import { useQuery } from '@tanstack/react-query';
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ApiError } from '../../src/api/client';
+import { workouts } from '../../src/api/endpoints';
+import { keys, staleness } from '../../src/api/queries';
+import { useSession } from '../../src/auth/session';
+import { exerciseNames } from '../../src/content/exercises';
+import { todayIn } from '../../src/lib/dates';
+import { type TodayData, TodayScreen } from '../../src/screens/today';
 
-/** Danas — still a shell: the real screen arrives with `GET /athletes/:id/workouts/today`. */
-export default function TodayScreen() {
-  const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
+const MONTHS_SR = [
+  'januar',
+  'februar',
+  'mart',
+  'april',
+  'maj',
+  'jun',
+  'jul',
+  'avgust',
+  'septembar',
+  'oktobar',
+  'novembar',
+  'decembar',
+];
+const DAYS_SR = ['Nedelja', 'Ponedeljak', 'Utorak', 'Sreda', 'Četvrtak', 'Petak', 'Subota'];
+
+/** Danas: one call, one screen. Everything else on this tab hangs off it. */
+export default function TodayRoute() {
+  const { athleteId, timezone } = useSession();
+  const { i18n } = useTranslation();
+  const router = useRouter();
+
+  const date = todayIn(timezone);
+
+  const today = useQuery({
+    queryKey: keys.today(athleteId ?? ''),
+    queryFn: () => workouts.today(athleteId ?? ''),
+    enabled: !!athleteId,
+    staleTime: staleness.today,
+    refetchOnWindowFocus: true,
+  });
+
+  const names = useQuery({
+    queryKey: keys.exercises,
+    queryFn: exerciseNames,
+    staleTime: staleness.content,
+  });
+
+  const d = new Date(`${date}T12:00:00Z`);
+  const dayLabel = `${DAYS_SR[d.getUTCDay()]} · ${d.getUTCDate()}. ${MONTHS_SR[d.getUTCMonth()]}`;
+
+  // An athlete with no plan yet is not an error; onboarding (COM-74) picks it up from here.
+  const missing = today.error instanceof ApiError && today.error.status === 404;
 
   return (
-    <View className="flex-1 bg-bg">
-      <ScrollView
-        contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: 32 }}
-        className="px-gutter"
-      >
-        <Text variant="caption">Sreda · 16. septembar</Text>
-        <Text variant="title" className="mt-1">
-          {t('today.week', { index: 4 })}
-        </Text>
-
-        <View className="mt-6 gap-3">
-          <Banner
-            tone="warning"
-            title="Koleno levo — od utorka"
-            detail="Prošao, slabiji, isti ili gori?"
-            action={{ label: 'Odgovori', onPress: () => {} }}
-          />
-          <Banner
-            tone="info"
-            title="Gate za skok traži procenu fizioterapeuta"
-            detail="Tvoji rezultati iz sale su spremni da ih poneseš."
-          />
-        </View>
-
-        <View className="mt-8">
-          <Button label={t('today.startWorkout')} icon="forward" />
-        </View>
-      </ScrollView>
-    </View>
+    <TodayScreen
+      data={(today.data as TodayData | undefined) ?? null}
+      loading={today.isPending && !!athleteId}
+      error={
+        today.error && !missing
+          ? today.error instanceof ApiError
+            ? today.error.message
+            : 'Nema veze sa serverom.'
+          : null
+      }
+      dayLabel={dayLabel}
+      exerciseName={(id) => names.data?.[id]?.[i18n.language === 'en' ? 'en' : 'sr'] ?? id}
+      onStart={() => {
+        const workoutId = (today.data as TodayData | undefined)?.workout?.id;
+        if (workoutId) router.push(`/sesija/${workoutId}`);
+      }}
+      onRetry={() => void today.refetch()}
+    />
   );
 }

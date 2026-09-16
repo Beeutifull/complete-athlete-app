@@ -4,11 +4,25 @@ import type { paths } from './schema';
 import { clearTokens, readTokens, type TokenPair, writeTokens } from './tokens';
 
 /**
- * Where the backend is. An address baked into the code is the kind of thing that ships to a phone
- * and then cannot be changed, so it comes from the build's config with a local default.
+ * Where the backend is.
+ *
+ * In development the phone is not the Mac: `localhost` on an iPhone is the iPhone. Expo already
+ * knows which machine served the bundle (`hostUri`), so the API is looked up on that same host —
+ * which means the address keeps working when the network changes, without editing anything.
+ *
+ * A build for the phone sets `extra.apiUrl` through its EAS profile and that wins.
  */
-export const API_URL: string =
-  (Constants.expoConfig?.extra?.apiUrl as string | undefined) ?? 'http://localhost:3000';
+function resolveApiUrl(): string {
+  const configured = Constants.expoConfig?.extra?.apiUrl as string | undefined;
+  const port = (Constants.expoConfig?.extra?.apiPort as number | undefined) ?? 3100;
+
+  const host = Constants.expoConfig?.hostUri?.split(':')[0];
+  if (host && host !== 'localhost' && host !== '127.0.0.1') return `http://${host}:${port}`;
+
+  return configured ?? `http://localhost:${port}`;
+}
+
+export const API_URL: string = resolveApiUrl();
 
 /** Thrown for anything the server refused. The message is already the one to show. */
 export class ApiError extends Error {
