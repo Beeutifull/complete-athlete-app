@@ -36,6 +36,7 @@ import {
   X,
   Zap,
 } from 'lucide-react-native';
+import type { ColorValue } from 'react-native';
 import type { SvgProps } from 'react-native-svg';
 
 /**
@@ -98,12 +99,13 @@ export type IconName = keyof typeof ICONS;
 export interface IconProps extends Omit<SvgProps, 'color'> {
   name: IconName;
   size?: number;
-  color?: string;
+  /** React Navigation hands its tint through as a `ColorValue`, so accept that too. */
+  color?: ColorValue;
   /** Stroke width; 2 is Lucide's default and what the kit's line icons read like. */
   strokeWidth?: number;
 }
 
 export function Icon({ name, size = 20, color = '#81858D', strokeWidth = 2, ...rest }: IconProps) {
   const Glyph = ICONS[name];
-  return <Glyph size={size} color={color} strokeWidth={strokeWidth} {...rest} />;
+  return <Glyph size={size} color={String(color)} strokeWidth={strokeWidth} {...rest} />;
 }
