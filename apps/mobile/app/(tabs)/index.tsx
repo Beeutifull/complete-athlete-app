@@ -34,7 +34,7 @@ export default function TodayScreen() {
         </View>
 
         <View className="mt-8">
-          <Button label={t('today.startWorkout')} icon="arrow-right" />
+          <Button label={t('today.startWorkout')} icon="forward" />
         </View>
       </ScrollView>
     </View>

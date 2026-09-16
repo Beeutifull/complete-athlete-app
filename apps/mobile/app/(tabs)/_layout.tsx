@@ -1,4 +1,4 @@
-import { Feather } from '@expo/vector-icons';
+import { Icon } from '@complete-athlete/ui';
 import { Tabs } from 'expo-router';
 import { useColorScheme } from 'nativewind';
 import { useTranslation } from 'react-i18next';
@@ -41,21 +41,21 @@ export default function TabsLayout() {
         name="index"
         options={{
           title: t('nav.today'),
-          tabBarIcon: ({ color, size }) => <Feather name="target" size={size} color={color} />,
+          tabBarIcon: ({ color, size }) => <Icon name="today" size={size} color={color} />,
         }}
       />
       <Tabs.Screen
         name="progress"
         options={{
           title: t('nav.progress'),
-          tabBarIcon: ({ color, size }) => <Feather name="trending-up" size={size} color={color} />,
+          tabBarIcon: ({ color, size }) => <Icon name="progress" size={size} color={color} />,
         }}
       />
       <Tabs.Screen
         name="me"
         options={{
           title: t('nav.me'),
-          tabBarIcon: ({ color, size }) => <Feather name="user" size={size} color={color} />,
+          tabBarIcon: ({ color, size }) => <Icon name="me" size={size} color={color} />,
         }}
       />
     </Tabs>
