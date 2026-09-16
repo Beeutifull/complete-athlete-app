@@ -26,6 +26,9 @@
     "newArchEnabled": true,
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "apiUrl": "http://localhost:3100"
     }
   }
 }

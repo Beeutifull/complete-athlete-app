@@ -1,0 +1,154 @@
+import Constants from 'expo-constants';
+import createClient, { type Middleware } from 'openapi-fetch';
+import type { paths } from './schema';
+import { clearTokens, readTokens, type TokenPair, writeTokens } from './tokens';
+
+/**
+ * Where the backend is. An address baked into the code is the kind of thing that ships to a phone
+ * and then cannot be changed, so it comes from the build's config with a local default.
+ */
+export const API_URL: string =
+  (Constants.expoConfig?.extra?.apiUrl as string | undefined) ?? 'http://localhost:3000';
+
+/** Thrown for anything the server refused. The message is already the one to show. */
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: string,
+    message: string,
+    /** The backend's request id, for matching a screen against a server log. */
+    readonly requestId?: string,
+  ) {
+    super(message);
+    this.name = 'ApiError';
+  }
+}
+
+/** Called when the session is gone for good, so the app can send the athlete to sign in. */
+let onSignedOut: (() => void) | undefined;
+export function setSignedOutHandler(fn: () => void): void {
+  onSignedOut = fn;
+}
+
+let tokens: TokenPair | null = null;
+let loaded = false;
+
+/** Read once at startup; every later change goes through `setTokens`. */
+export async function loadTokens(): Promise<TokenPair | null> {
+  if (!loaded) {
+    tokens = await readTokens();
+    loaded = true;
+  }
+  return tokens;
+}
+
+export async function setTokens(pair: TokenPair | null): Promise<void> {
+  tokens = pair;
+  loaded = true;
+  if (pair) await writeTokens(pair);
+  else await clearTokens();
+}
+
+/**
+ * One refresh at a time. Three requests can find an expired token in the same instant, and three
+ * refreshes would mean two of them present a token that the first one has already rotated away —
+ * which the backend treats as a stolen token and answers by killing the whole session family.
+ */
+let refreshing: Promise<TokenPair | null> | null = null;
+
+async function refresh(): Promise<TokenPair | null> {
+  if (refreshing) return refreshing;
+
+  refreshing = (async () => {
+    const current = tokens?.refreshToken;
+    if (!current) return null;
+    try {
+      const res = await fetch(`${API_URL}/auth/refresh`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ refreshToken: current }),
+      });
+      if (!res.ok) return null;
+      const pair = (await res.json()) as TokenPair;
+      await setTokens(pair);
+      return pair;
+    } catch {
+      // A network failure is not a dead session: keep what we have and let the caller retry.
+      return tokens;
+    } finally {
+      refreshing = null;
+    }
+  })();
+
+  return refreshing;
+}
+
+const auth: Middleware = {
+  async onRequest({ request }) {
+    const pair = await loadTokens();
+    if (pair) request.headers.set('authorization', `Bearer ${pair.accessToken}`);
+    return request;
+  },
+
+  async onResponse({ request, response }) {
+    if (response.status !== 401) return response;
+    // `/auth/*` answering 401 means the credentials are wrong, not that the token is stale.
+    if (new URL(request.url).pathname.startsWith('/auth/')) return response;
+
+    const pair = await refresh();
+    if (!pair) {
+      await setTokens(null);
+      onSignedOut?.();
+      return response;
+    }
+
+    const retry = new Request(request, {
+      headers: new Headers(request.headers),
+    });
+    retry.headers.set('authorization', `Bearer ${pair.accessToken}`);
+    return fetch(retry);
+  },
+};
+
+export const api = createClient<paths>({ baseUrl: API_URL });
+api.use(auth);
+
+/**
+ * Turns whatever a call returned into data or a throw, so screens read one shape. TanStack Query
+ * wants a rejected promise for a failure; `openapi-fetch` hands back both halves instead.
+ *
+ * The type is inferred from the call rather than declared: the generated document already knows
+ * what each route answers, and restating it here would be a second source of truth that can lie.
+ */
+export async function unwrap<R extends { data?: unknown; error?: unknown; response: Response }>(
+  result: Promise<R>,
+): Promise<NonNullable<R['data']>> {
+  const { data, error, response } = await result;
+  if (data !== undefined) return data as NonNullable<R['data']>;
+
+  const body = error as { code?: string; message?: string; requestId?: string } | undefined;
+  throw new ApiError(
+    response.status,
+    body?.code ?? 'UNKNOWN',
+    body?.message ?? messageFor(response.status),
+    body?.requestId,
+  );
+}
+
+/** A last resort: the backend names its errors, and this only covers a server that said nothing. */
+function messageFor(status: number): string {
+  switch (status) {
+    case 401:
+      return 'Sesija je istekla. Prijavi se ponovo.';
+    case 403:
+      return 'Nemaš pristup ovim podacima.';
+    case 404:
+      return 'Nema toga.';
+    case 409:
+      return 'Stanje se promenilo u međuvremenu. Pokušaj ponovo.';
+    case 429:
+      return 'Previše pokušaja. Sačekaj malo pa probaj opet.';
+    default:
+      return status >= 500 ? 'Server trenutno ne odgovara.' : 'Zahtev nije prošao.';
+  }
+}

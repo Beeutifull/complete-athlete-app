@@ -9,7 +9,8 @@
     "android": "expo start --android",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "api:types": "openapi-typescript http://localhost:3000/docs/json -o src/api/schema.d.ts"
+    "api:types": "pnpm api:contract && openapi-typescript src/api/openapi.json -o src/api/schema.d.ts",
+    "api:contract": "cp \"${API_REPO:-../../../complete-athlete-api}/schema/openapi.json\" src/api/openapi.json"
   },
   "dependencies": {
     "@complete-athlete/ui": "workspace:*",
@@ -28,6 +29,7 @@
     "i18next": "^26.4.2",
     "lucide-react-native": "^1.46.0",
     "nativewind": "^4.2.7",
+    "openapi-fetch": "^0.17.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-i18next": "^17.0.14",
