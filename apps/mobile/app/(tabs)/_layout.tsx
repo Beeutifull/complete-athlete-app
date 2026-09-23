@@ -2,7 +2,7 @@ import { Icon } from '@complete-athlete/ui';
 import { Tabs } from 'expo-router';
 import { useColorScheme } from 'nativewind';
 import { useTranslation } from 'react-i18next';
-import { Platform } from 'react-native';
+import { TabBar } from '../../src/navigation/tab-bar';
 
 /**
  * Three tabs, because the app is opened for one thing. The kit this design comes from navigates
@@ -19,22 +19,11 @@ export default function TabsLayout() {
 
   return (
     <Tabs
+      tabBar={(props) => <TabBar {...props} />}
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: '#F97316', // orange 50
         tabBarInactiveTintColor: dark ? '#81858D' : '#9EA0A5', // gray 50 / 40
-        tabBarStyle: {
-          backgroundColor: dark ? '#24262B' : '#FFFFFF', // gray 90 / white
-          borderTopColor: dark ? '#393C43' : '#D7D8D9', // gray 80 / 20
-          borderTopWidth: 1,
-          height: Platform.OS === 'ios' ? 88 : 64,
-          paddingTop: 8,
-        },
-        tabBarLabelStyle: {
-          fontFamily: 'WorkSans_500Medium',
-          fontSize: 11,
-          letterSpacing: 0.3,
-        },
       }}
     >
       <Tabs.Screen
