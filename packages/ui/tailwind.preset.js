@@ -139,35 +139,42 @@ module.exports = {
         display: ['WorkSans_800ExtraBold'],
       },
 
-      /** Kit scale: Display lg → Heading 2xl/xl/lg/md, then text. Line heights on the 2 px grid. */
+      /**
+       * Kit scale, measured off the kit's own layers (not its docs): every size carries a negative
+       * letter-spacing — −1 at 30 pt down to −0.15 at 12 — which is most of what makes the kit's
+       * type read tight and expensive. Screen titles are 30 Bold and centred; body is 16, not 17;
+       * field labels are 14 Bold. Line heights on the 2 px grid.
+       */
       fontSize: {
-        display: ['40px', { lineHeight: '44px', letterSpacing: '-0.5px' }],
-        '2xl': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px' }],
-        xl: ['28px', { lineHeight: '34px', letterSpacing: '-0.3px' }],
-        lg: ['24px', { lineHeight: '30px' }],
-        md: ['20px', { lineHeight: '26px' }],
-        base: ['17px', { lineHeight: '26px' }],
-        sm: ['15px', { lineHeight: '22px' }],
-        label: ['13px', { lineHeight: '18px' }],
-        caption: ['11px', { lineHeight: '16px', letterSpacing: '0.3px' }],
-        /** Weights, reps, minutes: the number is the screen. */
-        readout: ['64px', { lineHeight: '64px', letterSpacing: '-1.5px' }],
+        display: ['60px', { lineHeight: '68px', letterSpacing: '-1.8px' }],
+        '2xl': ['30px', { lineHeight: '38px', letterSpacing: '-1px' }],
+        xl: ['24px', { lineHeight: '30px', letterSpacing: '-0.8px' }],
+        lg: ['20px', { lineHeight: '26px', letterSpacing: '-0.5px' }],
+        md: ['20px', { lineHeight: '26px', letterSpacing: '-0.5px' }],
+        base: ['16px', { lineHeight: '26px', letterSpacing: '-0.3px' }],
+        sm: ['14px', { lineHeight: '22px', letterSpacing: '-0.2px' }],
+        label: ['14px', { lineHeight: '18px', letterSpacing: '-0.2px' }],
+        caption: ['12px', { lineHeight: '16px', letterSpacing: '-0.15px' }],
+        /** Weights, reps, minutes: the number is the screen. Kit Display sm. */
+        readout: ['96px', { lineHeight: '96px', letterSpacing: '-2px' }],
       },
 
       /** Kit spacing: 2 · 4 · 6 · 8 · 16 · 32 · 64 · 128, which Tailwind's default scale carries. */
       /**
-       * Measured off the kit's own screens, not guessed: a button, an input and an option row are
-       * all 56 pt tall with a 14 pt corner. They are rounded rectangles, not pills — a pill on a
-       * 56 pt control would need 28, and the screens do not do that.
+       * Measured off the kit's own layers: the corner is a third of the height. A 56 pt control
+       * carries 19, a 48 pt row 16, a 32 pt tag 11, a card 24, a sheet 40. The first pass here read
+       * 14 off a screenshot — the kit's layers say 19, and the difference is visible on every button.
        */
       borderRadius: {
         xs: '6px',
-        sm: '10px',
-        DEFAULT: '14px',
-        control: '14px',
-        lg: '14px',
-        xl: '20px',
+        sm: '11px',
+        DEFAULT: '19px',
+        control: '19px',
+        row: '16px',
+        lg: '19px',
+        xl: '24px',
         '2xl': '28px',
+        sheet: '40px',
         pill: '9999px',
       },
 

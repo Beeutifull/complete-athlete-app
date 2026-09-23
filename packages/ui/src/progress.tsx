@@ -1,5 +1,8 @@
+import { useEffect } from 'react';
 import { View } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { useLabels } from './labels';
+import { toMedium } from './motion';
 import { Text } from './text';
 
 /**
@@ -16,13 +19,19 @@ export interface ProgressBarProps {
 
 export function ProgressBar({ value, count, label }: ProgressBarProps) {
   const pct = Math.max(0, Math.min(1, value)) * 100;
+  // The fill moves to its new width instead of jumping: a set logged is seen, not just counted.
+  const width = useSharedValue(pct);
+  useEffect(() => {
+    width.value = toMedium(pct);
+  }, [pct, width]);
+  const fill = useAnimatedStyle(() => ({ width: `${width.value}%` }));
   return (
     <View className="gap-2">
       {label || count ? (
         <View className="flex-row items-baseline justify-between">
           {label ? <Text variant="caption">{label}</Text> : <View />}
           {count ? (
-            <Text variant="caption" tabular className="normal-case">
+            <Text variant="caption" tabular>
               {`${count.done} / ${count.total}`}
             </Text>
           ) : null}
@@ -33,7 +42,7 @@ export function ProgressBar({ value, count, label }: ProgressBarProps) {
         accessibilityValue={{ now: Math.round(pct), min: 0, max: 100 }}
         className="h-2 w-full overflow-hidden rounded-pill bg-surface"
       >
-        <View className="h-full rounded-pill bg-accent" style={{ width: `${pct}%` }} />
+        <Animated.View className="h-full rounded-pill bg-accent" style={fill} />
       </View>
     </View>
   );

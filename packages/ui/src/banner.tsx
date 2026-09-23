@@ -47,7 +47,7 @@ export function Banner({ tone = 'neutral', title, detail, action, onDismiss }: B
           onPress={action.onPress}
           className="rounded-pill bg-ink px-3 py-1.5 active:opacity-80"
         >
-          <Text variant="caption" className="text-bg normal-case">
+          <Text variant="caption" className="text-bg">
             {action.label}
           </Text>
         </Pressable>

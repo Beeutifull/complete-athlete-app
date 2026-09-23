@@ -63,11 +63,7 @@ export function PainFlagCard({ joint, status, since, count, covers, ceiling }: P
         </View>
       ) : null}
 
-      {ceiling ? (
-        <Text variant="caption" className="normal-case">
-          {ceiling}
-        </Text>
-      ) : null}
+      {ceiling ? <Text variant="caption">{ceiling}</Text> : null}
     </View>
   );
 }
@@ -114,9 +110,7 @@ export function RedFlagCard({ joint, since, answers, blocks }: RedFlagCardProps)
         ))}
       </View>
 
-      <Text variant="caption" className="normal-case">
-        {L.clearedByClinicianOnly}
-      </Text>
+      <Text variant="caption">{L.clearedByClinicianOnly}</Text>
     </View>
   );
 }

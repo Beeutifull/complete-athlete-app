@@ -44,6 +44,13 @@ export interface UiLabels {
   redFlag: string;
   skip: string;
   of: string;
+  previous: string;
+  next: string;
+  restOver: string;
+  /** `{{time}}` is replaced by the app. */
+  restLeft: string;
+  decreaseBy: string;
+  increaseBy: string;
 }
 
 const SR: UiLabels = {
@@ -81,6 +88,12 @@ const SR: UiLabels = {
   redFlag: 'Crvena zastavica',
   skip: 'Preskoči',
   of: 'od',
+  previous: 'Prethodna vežba',
+  next: 'Sledeća vežba',
+  restOver: 'Odmor je istekao',
+  restLeft: 'Odmor, preostalo {{time}}',
+  decreaseBy: 'Smanji za {{kg}} kilograma',
+  increaseBy: 'Povećaj za {{kg}} kilograma',
 };
 
 const LabelsContext = createContext<UiLabels>(SR);

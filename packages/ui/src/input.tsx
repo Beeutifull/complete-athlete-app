@@ -6,8 +6,13 @@ import { Text } from './text';
 
 /**
  * The kit's field: a label above, a 56 pt box with a leading icon, and a border that appears only
- * when the field is focused or wrong. Resting fields have no outline at all — the surface is what
- * separates them from the page, which is why a form of six fields still reads as one block.
+ * when the field is focused or wrong.
+ *
+ * The fill is `raised`, one step lighter than `surface`, and that is load-bearing rather than
+ * decorative. Forms are put on a `surface` card, so a field filled with `surface` is the same
+ * colour as the thing behind it and disappears completely until you focus it — which is exactly
+ * what happened here: a login screen where only the field you were typing in looked like a field.
+ * A resting field still has no outline; the step in fill is what draws it.
  */
 export interface InputProps extends Omit<TextInputProps, 'className' | 'style'> {
   label?: string;
@@ -42,14 +47,19 @@ export function Input({
       {label ? <Text variant="label">{label}</Text> : null}
 
       <View
-        className={`h-control flex-row items-center gap-3 rounded-control border bg-surface px-4 ${border} ${
+        className={`h-control flex-row items-center gap-3 rounded-control border bg-raised px-4 ${border} ${
           editable ? '' : 'opacity-40'
         }`}
       >
         {icon ? <Icon name={icon} size={20} color="#81858D" /> : null}
 
         <TextInput
-          className="flex-1 font-sans text-base text-ink"
+          // `text-base` would set lineHeight as well as fontSize, and a TextInput on iOS clips its
+          // text to the line box rather than growing it: the tail of a „j" or „g" is cut off and
+          // the word reads as something else. Size comes from style, line height is left alone, and
+          // the vertical padding is zeroed so the 56 pt box does the centring.
+          className="flex-1 font-sans text-ink"
+          style={{ fontSize: 16, paddingVertical: 0, height: '100%' }}
           placeholderTextColor="#81858D"
           secureTextEntry={hidden}
           editable={editable}
