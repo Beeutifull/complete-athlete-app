@@ -30,7 +30,7 @@
     "startWorkout": "Počni trening",
     "continueWorkout": "Nastavi trening",
     "restDay": "Danas nema treninga",
-    "nextSession": "Sledeća sesija: {{day}}",
+    "nextSession": "Sledeća sesija u {{day}} · {{session}}",
     "week": "Nedelja {{index}}",
     "painHurts": "Boli me",
     "sets": "{{count}} serija",
@@ -45,7 +45,41 @@
     "aerobic": "Aerobno ove nedelje",
     "zone2Goal": "Zone 2 cilj",
     "repeated": "ponavlja se",
-    "setsLabel": "serija"
+    "setsLabel": "serija",
+    "summary": "{{exercises}} vežbi · {{sets}} serija",
+    "dateLine": "{{day}} · {{date}}",
+    "duration": "Trajanje",
+    "exercises": "Vežbi",
+    "answer": "Odgovori",
+    "acceptDeload": "Prihvati lakšu nedelju",
+    "lastKnown": "poslednji poznati dan",
+    "offlineDetail": "Prikazan je poslednji povučeni dan. Upis serija bez mreže još ne postoji — sačekaj vezu.",
+    "startOffline": "Počni trening bez mreže",
+    "noPlan": "Još nema plana",
+    "noPlanTitle": "Prvo procena, pa plan",
+    "noPlanDetail": "Jedan put napred, bez ćorsokaka: devet koraka kroz dva dana, pa izbor plana.",
+    "startAssessment": "Počni procenu",
+    "noPlanChoose": "Procena je tu, plan još nije",
+    "noPlanChooseDetail": "Brojevi iz procene čekaju šablon. Izaberi plan i dan kad kreće.",
+    "choosePlan": "Izaberi plan",
+    "weekDone": "Nedelja {{index}} · završena",
+    "since": "od {{from}}",
+    "e1rmTile": "{{name}} e1RM",
+    "minPerWeek": "min/ned.",
+    "fromStart": "od {{n}} na početku",
+    "reassess": "Ponovna procena",
+    "reassessNote": "Nova procena ne traži dvostruki unos — stare vrednosti stoje pored novih.",
+    "thisWeek": "Ove nedelje",
+    "zone2Of": "Zone 2 od {{planned}}",
+    "strengthGap": "A → B razmak",
+    "restTitle": "Do sledeće sesije: hodanje, san, voda.",
+    "weekPhase": "Nedelja {{index}} · {{phase}}",
+    "mainExercise": "glavna vežba dana",
+    "zone2Line": "Zone 2 · {{done}} od {{planned}} min",
+    "upcoming": "Plan još nije počeo",
+    "upcomingTitle": "Plan kreće u {{date}}",
+    "upcomingDetail": "Do tada: hodanje, san, voda. Prva sesija traži ceo odmor pre sebe.",
+    "weekOverview": "Nedelja {{index}} · raspored"
   },
   "session": {
     "logSet": "Upiši seriju",
@@ -86,7 +120,7 @@
     "reps": "ponavljanja",
     "perSide": "po nozi",
     "logSet": "Upiši seriju",
-    "rest": "odmor",
+    "rest": "Odmor",
     "step": "korak",
     "perHand": "po ruci",
     "plan": "plan",
@@ -97,7 +131,955 @@
     "hidePassword": "Sakrij lozinku",
     "close": "Zatvori",
     "back": "Nazad",
+    "noSubstitute": "Nema zamene za ovu vežbu",
+    "noSubstituteDetail": "Plan ne nudi nijednu alternativu koja ne opterećuje isti zglob. Preskoči vežbu; ostatak sesije ide normalno.",
+    "substituteForPain": "Zamena zbog bola",
+    "substituteForEquipment": "Zamena jer sprave nema",
+    "suggested": "predlog",
+    "gradeFull": "Puna zamena",
+    "gradePartial": "Delimična",
+    "gradeFallback": "Rezerva",
+    "costPartial": "Gubi se rad na veštini; nedelja se ne računa za izlaz.",
+    "costFallback": "Drži obrazac, ali ne nosi opterećenje kao original.",
+    "answeredYes": "Odgovoreno sa „da\"",
+    "clearedByClinicianOnly": "Skida je samo stručnjak — ne vreme i ne nov plan. Aplikacija ne procenjuje uzrok bola.",
+    "covers": "Pokriva",
+    "redFlag": "Crvena zastavica",
+    "skip": "Preskoči",
     "of": "od",
-    "skip": "Preskoči"
+    "previous": "Prethodna vežba",
+    "next": "Sledeća vežba",
+    "restOver": "Odmor je istekao",
+    "restLeft": "Odmor, preostalo {{time}}",
+    "decreaseBy": "Smanji za {{kg}} kilograma",
+    "increaseBy": "Povećaj za {{kg}} kilograma"
+  },
+  "pain": {
+    "title": "Boli me",
+    "where": "Gde i kako?",
+    "intro": "Deset sekundi. Šta boli, kako i koliko — plan se prilagođava odmah.",
+    "joint": "Zglob",
+    "kind": "Vrsta",
+    "severity": "Jačina · 0–10",
+    "severityMin": "0 · bez bola",
+    "severityMax": "10 · najgori",
+    "send": "Pošalji",
+    "sendFailed": "Prijava nije stigla do servera",
+    "joints": {
+      "knee_left": "Koleno levo",
+      "knee_right": "Koleno desno",
+      "hip": "Kuk",
+      "low_back": "Donja leđa",
+      "shoulder": "Rame",
+      "other": "Drugo"
+    },
+    "classes": {
+      "NORMALAN_NAPOR": "Normalan napor",
+      "DOMS": "Upala mišića (DOMS)",
+      "NELAGODNOST": "Nelagodnost",
+      "BOL_U_ZGLOBU": "Bol u zglobu",
+      "OSTAR_ILI_NEOBICAN": "Oštar ili neobičan osećaj"
+    },
+    "actions": {
+      "CONTINUE": "Nastavljaš kako jeste.",
+      "REDUCE": "Skraćujemo opseg i spuštamo težinu.",
+      "SUBSTITUTE": "Menjamo vežbu.",
+      "STOP_EXERCISE": "Ova vežba danas staje.",
+      "STOP_JOINT": "Danas prekid svega što opterećuje zglob.",
+      "REDUCE_VOLUME": "Danas manje serija."
+    },
+    "step": "Korak {{step}} lestvice",
+    "substitute": "Zamena",
+    "kneeFollows": "Koleno → sledi {{count}} pitanja",
+    "kneeAlways": "Ma koje vrste bol bio, uz koleno uvek idu pitanja o crvenim zastavicama.",
+    "accept": "Prihvatam",
+    "acceptKg": "Prihvatam · {{kg}} kg",
+    "toQuestions": "Dalje · {{count}} pitanja",
+    "keep": "Nastavljam kako jeste",
+    "questionsTitle": "Crvene zastavice",
+    "questionsHeading": "Pet pitanja o kolenu",
+    "questionsIntro": "Označi sve što važi. Ako ništa ne važi, samo pošalji.",
+    "noneApply": "Ništa od ovoga",
+    "sendAnswers": "Pošalji odgovore",
+    "raised": "Danas nema vežbi za noge.",
+    "notRaised": "Nema crvene zastavice.",
+    "clearedByClinician": "Skida je samo stručnjak — ne vreme i ne nov plan. Aplikacija ne procenjuje uzrok bola.",
+    "backToSession": "Nazad u sesiju",
+    "raisedDetail": "Gornji deo i bicikl mogu ako su bez bola. Preporučujemo pregled kod fizioterapeuta ili ortopeda.",
+    "export": "Izvod za fizioterapeuta",
+    "exportTitle": "Complete Athlete · izvod",
+    "continueUpper": "Nastavi sa gornjim delom",
+    "flagStatus": {
+      "PENDING": "Prijavljeno jednom",
+      "ACTIVE": "Aktivna oznaka",
+      "REVIEW": "Na proveri",
+      "CLEARED": "Oznaka ugašena"
+    }
+  },
+  "profile": {
+    "title": "Profil atlete",
+    "heading": "Podaci koji štite telo.",
+    "intro": "Ograničenja i saglasnosti čita svaka sesija, svaki dan. Radi se jednom.",
+    "basics": "Osnovno",
+    "name": "Ime",
+    "namePlaceholder": "Ime",
+    "nameRequired": "Ime je obavezno",
+    "birthDate": "Datum rođenja",
+    "birthDateInvalid": "Upiši kao 14. 3. 1991.",
+    "height": "Visina",
+    "heightInvalid": "Ceo broj između 100 i 250",
+    "timezone": "Vremenska zona",
+    "fromDevice": "sa uređaja",
+    "restrictions": "Ograničenja",
+    "restrictionsIntro": "Menja plan od prvog dana. ACL levo isključuje skokove i pivot do saglasnosti.",
+    "restriction": {
+      "acl_left": "ACL levo",
+      "acl_right": "ACL desno",
+      "shoulder": "Rame",
+      "low_back": "Donja leđa",
+      "none": "Ništa"
+    },
+    "equipment": "Oprema u sali",
+    "equipmentIntro": "Vežbe koje traže spravu koje nema ne ulaze u sesiju.",
+    "gear": {
+      "barbell": "Šipka",
+      "rack": "Stalak",
+      "bench": "Klupa",
+      "dumbbell": "Bučice",
+      "cable": "Kabl",
+      "machine": "Leg press",
+      "pull_up_bar": "Šipka za zgib",
+      "dip_station": "Dip stanica",
+      "band": "Traka",
+      "kettlebell": "Girja",
+      "box": "Kutija",
+      "bike": "Bicikl",
+      "treadmill": "Traka za trčanje",
+      "elliptical": "Eliptik",
+      "rower": "Veslo",
+      "bodyweight": "Sopstvena težina",
+      "landmine": "Landmine",
+      "trap_bar": "Trap šipka",
+      "sled": "Sanke",
+      "medicine_ball": "Medicinka",
+      "rings": "Krugovi"
+    },
+    "clearance": "Saglasnosti stručnjaka",
+    "clearanceIntro": "Ako ih imaš. Upisuju se kao samopotvrda i tako i pišu uz kapiju.",
+    "cleared": {
+      "running": "Fizioterapeut · trčanje",
+      "jumping": "Fizioterapeut · skok",
+      "none": "Nemam još",
+      "strength": "Fizioterapeut · snaga"
+    },
+    "saveFailed": "Profil nije sačuvan",
+    "saveAndAssess": "Sačuvaj i idi na procenu",
+    "rowMeta": "Ograničenja · oprema · saglasnosti"
+  },
+  "assessment": {
+    "stages": {
+      "questionnaire": "Upitnik",
+      "body": "Telo i pokret",
+      "ramps": "Rampe A · B",
+      "aerobic": "Aerobno"
+    },
+    "intro": {
+      "title": "Devet koraka. Dva dana.",
+      "meta": "Bez ocena — samo brojevi od kojih plan kreće.",
+      "today": "Danas",
+      "pause": "Pauza",
+      "dayB": "Dan B",
+      "draftTitle": "Nacrt čeka na telefonu",
+      "draftMeta": "izađi kad hoćeš, vraćaš se gde si stao",
+      "painTitle": "Bol zaustavlja rampu",
+      "painMeta": "korak se beleži kao prekinut, ne kao nula",
+      "pauseTitle": "Pauza između dana je obavezna",
+      "pauseMeta": "dan B se otključava posle 48 h",
+      "start": "Počni procenu",
+      "later": "Kasnije — podseti me sutra"
+    },
+    "title": "Procena",
+    "why": "Zašto",
+    "optional": "Ako ne znaš, preskoči.",
+    "range": "Broj između {{min}} i {{max}}",
+    "kg": "Težina",
+    "reps": "Ponavljanja",
+    "finishStep": "Dalje na telo",
+    "saveAndExit": "Sačuvaj i izađi",
+    "q": {
+      "history.yearsTraining": {
+        "title": "Koliko dugo treniraš sa tegovima?",
+        "why": "povratnik i početnik dobijaju različit prvi blok.",
+        "options": {
+          "0": "Nikad",
+          "<1": "< 1 godina",
+          "1-3": "1–3 godine",
+          "3-5": "3–5 godina",
+          "5+": "> 5 godina"
+        }
+      },
+      "history.sessionsPerWeekLast12": {
+        "title": "Koliko treninga nedeljno u poslednja tri meseca?",
+        "why": "navika određuje koliko sesija plan sme da traži od prve nedelje.",
+        "options": {
+          "0": "Nijedan",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6 i više"
+        }
+      },
+      "history.breakWeeks": {
+        "title": "Koliko je trajala poslednja pauza?",
+        "why": "pauza duža od tri meseca spušta start na 70 % umesto 80 %.",
+        "options": {
+          "0": "Nije bilo",
+          "2": "< 1 mesec",
+          "8": "1–3 meseca",
+          "19": "3–6 meseci",
+          "30": "> 6 meseci"
+        }
+      },
+      "load.back_squat": {
+        "title": "Radna težina za zadnji čučanj pre pauze?",
+        "why": "stara težina daje gornju granicu rampi, da ne skače preko nje."
+      },
+      "load.romanian_deadlift": {
+        "title": "Radna težina za rumunsko mrtvo pre pauze?",
+        "why": "isto pravilo — rampa staje pre stare radne težine."
+      },
+      "load.bench_press": {
+        "title": "Radna težina za bench press pre pauze?",
+        "why": "gornji deo tela nema ACL ograničenje, ali ima istu rampu."
+      },
+      "checkIn.pain": {
+        "title": "Da li te nešto boli danas?",
+        "why": "bol pre početka menja koje testove pokreta radimo.",
+        "options": {
+          "false": "Ne",
+          "true": "Da"
+        }
+      },
+      "checkIn.sleep": {
+        "title": "Kako si spavao ove noći?",
+        "why": "san ispod 3 spušta današnju rampu za jedan korak.",
+        "options": {
+          "1": "Loše",
+          "2": "Slabo",
+          "3": "Osrednje",
+          "4": "Dobro",
+          "5": "Odlično"
+        }
+      },
+      "checkIn.energy": {
+        "title": "Koliko energije imaš danas?",
+        "why": "procena se radi na dobar dan; loš dan je razlog da sačekaš.",
+        "options": {
+          "1": "Nimalo",
+          "2": "Malo",
+          "3": "Osrednje",
+          "4": "Dosta",
+          "5": "Puno"
+        }
+      },
+      "checkIn.soreness": {
+        "title": "Koliko su ti mišići upaljeni?",
+        "why": "upala od prethodnog treninga kvari brojeve rampe.",
+        "options": {
+          "1": "Nimalo",
+          "2": "Malo",
+          "3": "Osrednje",
+          "4": "Dosta",
+          "5": "Jako"
+        }
+      },
+      "checkIn.stress": {
+        "title": "Koliki ti je stres ovih dana?",
+        "why": "stres ulazi u ček-in koji plan čita pre svake sesije.",
+        "options": {
+          "1": "Nikakav",
+          "2": "Mali",
+          "3": "Osrednji",
+          "4": "Veliki",
+          "5": "Ogroman"
+        }
+      },
+      "checkIn.motivation": {
+        "title": "Koliko ti se trenira?",
+        "why": "motivacija ispod 2 na dan procene pomera rampu za sutra.",
+        "options": {
+          "1": "Nimalo",
+          "2": "Malo",
+          "3": "Osrednje",
+          "4": "Dosta",
+          "5": "Jako"
+        }
+      },
+      "body.restingHr": {
+        "title": "Puls u miru, ujutru?",
+        "why": "puls u miru daje donju granicu Zone 2 preko Karvonena."
+      },
+      "body.observedMaxHr": {
+        "title": "Najviši puls koji je sat zabeležio?",
+        "why": "izmeren maksimum je tačniji od formule po godinama."
+      },
+      "aerobic.hrSource": {
+        "title": "Kako ćeš meriti puls na testu?",
+        "why": "bez pulsmetra Zone 2 ide po RPE i testu pričanja.",
+        "options": {
+          "wearable": "Sat",
+          "chest_strap": "Pojas",
+          "manual": "Ručno",
+          "none": "Nemam"
+        }
+      },
+      "aerobic.modality": {
+        "title": "Na čemu ćeš raditi aerobni test?",
+        "why": "ista sprava se koristi za svaki sledeći Zone 2 dan.",
+        "options": {
+          "bike": "Bicikl",
+          "rower": "Veslo",
+          "incline_walk": "Hodanje uzbrdo",
+          "elliptical": "Eliptik"
+        }
+      },
+      "history.dayB": {
+        "title": "Kad ti odgovara dan B?",
+        "why": "između dve rampe mora 48 do 72 sata.",
+        "options": {
+          "thu": "Četvrtak",
+          "fri": "Petak",
+          "sat": "Subota"
+        }
+      }
+    },
+    "movementTitle": "Procena · Pokret",
+    "body": {
+      "title": "Težina i struk, ujutru.",
+      "intro": "Pre doručka, posle toaleta. Prosek od sedam jutara je broj koji aplikacija koristi — ne današnji.",
+      "weight": "Težina",
+      "waist": "Struk",
+      "weightHint": "korak 0,1 kg · struk se meri jednom nedeljno, isti dan",
+      "waistHint": "korak 0,5 cm · meri se u visini pupka, opušteno",
+      "next": "Dalje na pokret"
+    },
+    "side": {
+      "left": "Levo",
+      "right": "Desno"
+    },
+    "outcome": {
+      "PASS": {
+        "label": "Pozitivno",
+        "detail": "Pun opseg, koleno stabilno"
+      },
+      "LIMITED": {
+        "label": "Ograničeno",
+        "detail": "Skraćen opseg ili kompenzacija"
+      },
+      "PAIN": {
+        "label": "Bol",
+        "detail": "Prekid — ne guramo dalje"
+      }
+    },
+    "movement": {
+      "noGrade": "Bez ocene — samo šta se desilo.",
+      "next": "Sledeći pokret",
+      "toRamp": "Dalje na rampu",
+      "deep_squat": {
+        "title": "Duboki čučanj"
+      },
+      "knee_to_wall": {
+        "title": "Knee-to-wall",
+        "intro": "Koliko cm od zida dok peta ostaje na podu.",
+        "hint": "pomeri stopalo dok koleno dodiruje zid",
+        "compare": "{{side}} {{cm}} cm · razlika {{diff}} cm {{verdict}}",
+        "normal": "je unutar normale",
+        "asymmetric": "— asimetrija, plan pamti"
+      },
+      "step_down_left": {
+        "title": "Jednonožni čučanj · levo"
+      },
+      "step_down_right": {
+        "title": "Jednonožni čučanj · desno"
+      },
+      "shoulder_left": {
+        "title": "Fleksija ramena · levo"
+      },
+      "shoulder_right": {
+        "title": "Fleksija ramena · desno"
+      },
+      "hip_hinge": {
+        "title": "Pretklon iz kuka"
+      }
+    },
+    "exercise": {
+      "back_squat": "Zadnji čučanj",
+      "romanian_deadlift": "Rumunsko mrtvo",
+      "bench_press": "Bench press"
+    },
+    "ramp": {
+      "title": "{{name}} · rampa",
+      "intro": "Serije od 6. Aplikacija predlaže skok; ti kažeš koliko je bilo teško. Stani na RPE 7,5–8.",
+      "set": "Serija {{n}}",
+      "openFirst": "Serija {{n}} · prva težina",
+      "openSuggest": "Serija {{n}} · predlog +{{jump}} kg",
+      "hintStart": "lagano · korak šipke {{step}}",
+      "hintJump": "predlog +{{jump}} · korak šipke {{step}}",
+      "howHard": "Koliko je bilo teško",
+      "logSet": "Upiši seriju",
+      "pain": "Bol — rampa staje",
+      "why": "rampa ne traži maksimum. Poslednja teška serija daje e1RM iz RTS tabele. Bol → rampa staje, korak se beleži kao prekinut.",
+      "whyE1rm": "RPE {{rpe}} na {{kg}} × {{reps}} daje e1RM {{e1rm}} kg bez ijednog maksimalnog pokušaja. Bol → rampa staje, korak se beleži kao prekinut.",
+      "finish": "Završi rampu za {{name}}",
+      "saveAndExit": "Sačuvaj i izađi — nacrt čeka na telefonu"
+    },
+    "pause": {
+      "title": "Dan A je gotov. Dan B čeka.",
+      "titleOpen": "Dan B je otvoren.",
+      "dayB": "Dan B",
+      "card": "Dan B se otvara u {{date}}",
+      "cardOpen": "Prošlo je 48 sati — noge su se odmorile.",
+      "cardBody": "Između dve rampe ide 48 do 72 sata. Pre toga je korak zaključan — čučanj i RDL moraju da se odmore pre bencha i zgiba.",
+      "logged": "Šta je upisano",
+      "interrupted": "prekinuto zbog bola",
+      "missing": "nije upisano",
+      "note": "Nacrt je na telefonu. Danas te čeka traka „Nastavi procenu\" i u {{weekday}} se vraća ovde.",
+      "remind": "Podseti me u {{weekday}}",
+      "reminderSet": "Podsetnik je upisan",
+      "toToday": "Na Danas",
+      "startDayB": "Počni dan B"
+    },
+    "relative": {
+      "title": "Koliko sa sopstvenom težinom.",
+      "intro": "Četiri testa, jedan po jedan. Zgib do otkaza, sklek do otkaza, vis dok drži hvat, tuck L-sit dok drži forma.",
+      "pullUps": "Zgib · pronirani hvat",
+      "pushUps": "Sklek · pune ruke",
+      "deadHangSeconds": "Vis · aktivna ramena",
+      "tuckLSitSeconds": "Tuck L-sit",
+      "pullUpsHint": "zgib · brada preko šipke, bez zamaha",
+      "pushUpsHint": "sklek · grudi do pesnice, kukovi u liniji",
+      "deadHangSecondsHint": "vis · stani kad hvat popusti",
+      "tuckLSitSecondsHint": "tuck L-sit · stani kad kukovi padnu ispod paralelnih",
+      "why": "ovi brojevi biraju nivo lestvice — zgib nivo 2 znači 4–8 ponavljanja.",
+      "log": "Upiši i dalje",
+      "finish": "Dalje na aerobno"
+    },
+    "aerobic": {
+      "title": "Dvadeset minuta, ravno.",
+      "startTimer": "Dodirni za start",
+      "intro": "Bicikl ili veslo, tempo koji možeš da držiš. Aplikacija beleži puls prve i druge polovine — razlika je drift.",
+      "power": "Snaga",
+      "hr1": "Puls · 1. pol.",
+      "hr2": "Puls · 2. pol.",
+      "avgPower": "Prosečna snaga",
+      "targetHr": "Ciljni puls",
+      "hrFirst": "Puls 1. polovina",
+      "hrSecond": "Puls 2. polovina",
+      "drift": "drift {{drift}} %",
+      "effort": "Napor na kraju",
+      "noMonitor": "Nemaš pulsmetar?",
+      "noMonitorDetail": "RPE i test pričanja umesto pulsa — Zone 2 je tempo na kom možeš da izgovoriš rečenicu.",
+      "withoutHr": "Bez pulsa",
+      "why": "drift ispod 5 % sledeće nedelje dodaje 10 min Zone 2; iznad 8 % ih oduzima.",
+      "finish": "Završi test"
+    },
+    "result": {
+      "title": "Rezultat procene",
+      "missing": "Procena nije potpuna",
+      "step": {
+        "telo": "telo",
+        "pokret": "pokret",
+        "upitnik": "upitnik",
+        "relativna": "relativna snaga"
+      },
+      "sendFailed": "Procena nije stigla do servera",
+      "draftKept": "Nacrt je i dalje na telefonu. Pokušaj ponovo.",
+      "status": {
+        "RETURNING_AFTER_BREAK": "Povratnik",
+        "BEGINNER": "Početnik",
+        "CONSISTENT": "Dosledan",
+        "ADVANCED": "Napredni",
+        "REHAB_TRANSITION": "Prelaz iz rehabilitacije"
+      },
+      "statusDetail": {
+        "RETURNING_AFTER_BREAK": "Pauza duža od tri meseca. Prvi blok kreće na 70 % e1RM, ne na 80 %. Uz svaki broj stoji odakle je.",
+        "BEGINNER": "Manje od godine sa tegovima. Prvi blok uči obrasce, težine rastu sporo. Uz svaki broj stoji odakle je.",
+        "CONSISTENT": "Bez duže pauze. Prvi blok kreće na 80 % e1RM. Uz svaki broj stoji odakle je.",
+        "ADVANCED": "Više od tri godine bez pauze. Progresija po RPE od prve nedelje. Uz svaki broj stoji odakle je.",
+        "REHAB_TRANSITION": "Iz rehabilitacije u trening. Skok i pivot čekaju saglasnost; ostalo kreće lagano. Uz svaki broj stoji odakle je."
+      },
+      "rampNote": "rampa · {{kg}} × {{reps}} · RPE {{rpe}}",
+      "fromRamp": "iz rampe",
+      "level": "nivo",
+      "ladderNote": "lestvica · od {{max}} nivoa",
+      "zone2": "Zone 2 · {{floor}}–{{ceiling}} otkucaja",
+      "zone2Note": "20 min test · {{hr1}} → {{hr2}} · drift {{drift}} %",
+      "zone2NoHr": "bez pulsa · Zone 2 po RPE i testu pričanja",
+      "fromMovement": "Iz testova pokreta",
+      "finding": {
+        "LIMITED": "ograničeno — vežbe za taj obrazac kreću lakše",
+        "PAIN": "bol — obrazac pod opterećenjem ne ulazi u plan"
+      },
+      "restrictionNote": "ograničenje — skok i pivot čekaju saglasnost",
+      "ladders": "Nivoi lestvica",
+      "levelOf": "nivo {{level}} od {{max}}",
+      "choosePlan": "Izaberi plan"
+    },
+    "skill": {
+      "pull_up": "Zgib",
+      "dip": "Dip",
+      "dead_hang": "Vis",
+      "l_sit": "L-sit",
+      "push_up": "Sklek",
+      "hang": "Vis"
+    }
+  },
+  "plan": {
+    "listTitle": "Planovi",
+    "listHeading": "Danas jedan. Sutra deset.",
+    "stage": {
+      "profile": "Profil",
+      "assessment": "Procena",
+      "plan": "Plan",
+      "start": "Početak"
+    },
+    "cardTitle": "{{name}} · {{weeks}} nedelja",
+    "missingGear": "traži {{gear}} koji nemaš",
+    "view": "Pogledaj plan",
+    "detailHeading": "Šta plan traži i kada.",
+    "detailIntro": "Pre nego što ga prihvatiš na {{weeks}} nedelja.",
+    "blocks": "Blokovi",
+    "block": "Blok {{n}} · nedelje {{from}}–{{to}}",
+    "assessmentWeek": "Nedelja {{week}} · ponovna procena",
+    "rpeCap": "RPE ≤ {{cap}}",
+    "sessions": "Sesije u nedelji",
+    "minutes": "≈ {{min}} min",
+    "gates": "Kapije",
+    "gateLine": "{{name}} se otvara iz istorije, ne pre {{week}}. nedelje.",
+    "gatesClinician": "Skok i trčanje traže saglasnost fizioterapeuta — bez nje ostaju zatvoreni, ma koliko nedelja prošlo.",
+    "start": "Počni ovaj plan",
+    "startTitle": "Početak plana",
+    "startHeading": "Kad krećeš.",
+    "startIntro": "Plan počinje u {{day}} — ostali dani su zatamnjeni jer prva sesija traži ceo odmor pre sebe.",
+    "weekdayLetters": "PUSČPSN",
+    "legendStart": "{{day}} — može da počne",
+    "legendToday": "danas",
+    "legendPast": "prošlo",
+    "schedule": "Raspored · dodir pomera dan",
+    "lockedUntilGate": "{{day}} · zaključana do kapije",
+    "conflictChip": "{{a}} → {{b}} razmak {{hours}} h",
+    "conflictText": "Dve sesije snage traže bar {{hours}} h razmaka. Pomeri jednu od njih.",
+    "okChip": "Razmak snage u redu",
+    "okText": "Snaga i veština smeju uzastopno; razmak ispod 48 h važi samo između dve sesije snage.",
+    "startFailed": "Plan nije dodeljen",
+    "startOn": "Počni {{date}}",
+    "readyTitle": "Plan je spreman.",
+    "readyMeta": "{{weeks}} nedelja, {{perWeek}} sesija nedeljno.",
+    "statWeeks": "Nedelja",
+    "statPerWeek": "{{n}} / ned.",
+    "statSessions": "Sesija",
+    "statStart": "Start e1RM",
+    "readyWhy": {
+      "RETURNING_AFTER_BREAK": "Povratnik: prvi blok kreće na {{pct}} % umesto 80 %. Skok i trčanje čekaju saglasnost fizioterapeuta — to nije kazna, to je kapija.",
+      "REHAB_TRANSITION": "Prelaz iz rehabilitacije: prvi blok kreće na {{pct}} %. Skok i pivot čekaju saglasnost — to nije kazna, to je kapija.",
+      "BEGINNER": "Početnik: prvi blok uči obrasce, težine rastu sporo.",
+      "CONSISTENT": "Dosledan: prvi blok kreće na {{pct}} % e1RM.",
+      "ADVANCED": "Napredni: progresija po RPE od prve nedelje."
+    },
+    "viewPlan": "Pogledaj plan",
+    "resultFirst": "Prvo rezultat procene"
+  },
+  "phase": {
+    "CALIBRATION": "kalibracija",
+    "PROGRESSION": "progresija",
+    "CONSOLIDATION": "konsolidacija",
+    "DELOAD": "lakša nedelja",
+    "ASSESSMENT": "procena"
+  },
+  "checkin": {
+    "title": "Pre treninga",
+    "heading": "Kako si danas?",
+    "intro": "Pet pitanja, jedno da/ne. Ispod 13 — danas lakše.",
+    "sleep": "San",
+    "energy": "Energija",
+    "soreness": "Bolovi u mišićima",
+    "stress": "Stres",
+    "motivation": "Motivacija",
+    "sleepScale": {
+      "1": "< 5 h",
+      "2": "5–6 h",
+      "3": "6–7 h",
+      "4": "7–8 h",
+      "5": "> 8 h"
+    },
+    "energyScale": {
+      "1": "nikakva",
+      "2": "slaba",
+      "3": "srednje",
+      "4": "dobra",
+      "5": "puna"
+    },
+    "sorenessScale": {
+      "1": "jaki",
+      "2": "osetni",
+      "3": "umereni",
+      "4": "malo",
+      "5": "nema"
+    },
+    "stressScale": {
+      "1": "ogroman",
+      "2": "veliki",
+      "3": "umeren",
+      "4": "mali",
+      "5": "nikakav"
+    },
+    "motivationScale": {
+      "1": "nikakva",
+      "2": "slaba",
+      "3": "srednja",
+      "4": "dobra",
+      "5": "jaka"
+    },
+    "painToday": "Bol danas?",
+    "sum": "Zbir {{sum}} od 25",
+    "full": "Puna sesija. Ispod 13 bi pisalo „Danas lakše\" i šta to znači.",
+    "lighter": "Danas lakše: manje serija i bez skoka težine. Zbir ispod 13.",
+    "start": "Počni",
+    "skip": "Preskoči — engine radi bez check-ina"
+  },
+  "sessionEnd": {
+    "done": "{{name}} · gotovo",
+    "intro": "Šta ide gore, šta ostaje — jezikom pravila. Drugi put završena sesija vraća iste odluke.",
+    "tonnage": "Tonaža",
+    "goesTo": "{{name}} ide na {{kg}} kg",
+    "action": {
+      "INCREASE": "gore",
+      "HOLD": "ostaje",
+      "DECREASE": "dole",
+      "CALIBRATE": "kalibracija",
+      "DELOAD": "lakše",
+      "PAIN_FLOW": "bol",
+      "DEFER": "čeka",
+      "PROGRESS_LEVEL": "nivo gore",
+      "REGRESS_LEVEL": "nivo dole"
+    },
+    "note": "Beleška uz sesiju",
+    "notePlaceholder": "npr. spavao 5 h, koleno mirno",
+    "toToday": "Na Danas"
+  },
+  "session2": {
+    "abandonTitle": "Prekinuti sesiju?",
+    "abandonBody": "{{count}} upisanih serija ostaje. Ostatak se ne računa kao propust — ali engine danas ne donosi odluke, jer pola sesije nije dokaz.",
+    "continue": "Nastavi trening",
+    "abandon": "Prekini — morao sam da odem",
+    "abandoned": "Prekinuta · {{count}} upisanih serija ostaje",
+    "abandonedDetail": "Dalje se ne upisuje. Engine danas ne donosi odluke — pola sesije nije dokaz.",
+    "deloadTitle": "Laka nedelja · −10 % · manje serija",
+    "deloadDetail": "Izlaz: tri check-ina ≥ 18 zaredom. Ova nedelja se ne broji kao dokaz snage.",
+    "assessTitle": "Nedelja procene · rampa umesto radne težine",
+    "assessDetail": "Serije od 6, predlog skoka, stani na RPE 7,5–8. Novi e1RM ide u sledeći blok.",
+    "readinessReduced": "Danas lakše · check-in {{score}}",
+    "readinessNoIncrease": "Bez skoka danas · check-in {{score}}",
+    "next": "Sledeće",
+    "setsLeft": "{{n}} serija",
+    "toToday": "Na Danas",
+    "easyWeek": "laka nedelja",
+    "assessment": "procena",
+    "abandonedShort": "prekinuta",
+    "swap": "Zameni",
+    "logAerobic": "Upiši aerobno"
+  },
+  "week": {
+    "sessions": "Sesije",
+    "done": "odrađeno",
+    "today": "danas",
+    "inProgress": "u toku",
+    "abandoned": "prekinuto",
+    "missed": "propušteno",
+    "planned": "planirano",
+    "lockedByGate": "zaključana kapijom",
+    "gapOk": "A → B razmak {{hours}} h",
+    "gapDetail": "Snaga na snagu traži {{hours}} h — ovde je u redu.",
+    "zone2Done": "Zone 2 · urađeno",
+    "ofPlanned": "od {{planned}} traženih",
+    "sessionsDone": "Sesije · nedelja",
+    "sessionsNote": "{{done}} od {{total}} odrađeno"
+  },
+  "swap": {
+    "noEquipment": "Nemam ovo danas",
+    "intro": "Alternative dolaze iz plana, ne iz pretrage. Istorija ostaje vezana za: {{name}}.",
+    "alternatives": "Alternative",
+    "none": "Plan nema alternativu za ovu vežbu. Preskoči je danas; ostatak sesije ide normalno.",
+    "partialTitle": "Delimična zamena: nedelja se ne računa za izlaz iz faze",
+    "partialDetail": "Gubi se rad na veštini: {{name}}. Ostalo ide normalno.",
+    "fallbackTitle": "Rezerva: drži obrazac, ne nosi opterećenje",
+    "fallbackDetail": "Nedelja se ne računa za izlaz iz faze.",
+    "swapWith": "Zameni sa: {{name}}",
+    "choose": "Izaberi alternativu",
+    "skipToday": "Preskoči vežbu danas"
+  },
+  "aerobic": {
+    "title": "Aerobno",
+    "targetHr": "Ciljni puls",
+    "fromAssessment": "Zone 2 iz procene",
+    "weekMinutes": "Minuti nedelje",
+    "weekNote": "od {{planned}} · ostalo {{left}}",
+    "entry": "Unos",
+    "minutes": "Minuti",
+    "avgHr": "Prosečan puls",
+    "hrFirst": "Puls · prva polovina",
+    "hrSecond": "Puls · druga polovina",
+    "effort": "Napor",
+    "driftTitle": "Drift {{drift}} %",
+    "driftEmpty": "Drift",
+    "driftBody": "Druga polovina {{hr2}} prema prvoj {{hr1}}. Ispod 5 % sledeće nedelje dodaje 10 minuta; iznad 8 % bi ih oduzelo.",
+    "driftHint": "Upiši puls obe polovine i ovde stoji drift. Bez pulsmetra ovde stoji test pričanja.",
+    "intervalsTitle": "Intervali · nema ih dok se ne otvori VO₂ kapija",
+    "intervalsBody": "Kreću kad se otvori kapija: 4 × 4 min rada iznad Zone 2, 3 min oporavka u Zone 1. Check-in ispod 18 ih vraća na Zone 2.",
+    "save": "Upiši aerobno"
+  },
+  "painAnswer": {
+    "heading": "Jedan dodir i nestane.",
+    "afterTwo": "Posle 48 h",
+    "afterSeven": "Posle 7 dana · aktivna oznaka",
+    "followUpRule": "„Prošao\" ili „slabiji\" → oznaka se gasi. „Isti\" ili „gori\" → to je druga pojava: zamena 7 dana, revizija posle.",
+    "reviewRule": "„Da\" gasi oznaku i vraća vežbu postepeno. „Ne\" produžava zamenu još sedam dana.",
+    "nothingOpen": "Trenutno nema otvorenog pitanja o bolu.",
+    "afterAnswer": "Posle odgovora",
+    "returnsAt": "Vežba se vraća na {{pct}} %",
+    "professional": "Treći put u istom zglobu → poruka za fizioterapeuta."
+  },
+  "fatigue": {
+    "title": "Umor · nivo {{level}}",
+    "heading": "Predlažemo laku nedelju.",
+    "activeHeading": "Laka nedelja je u toku.",
+    "intro": "Aplikacija predlaže, ti odlučuješ. Snaga se ne gubi za sedam dana.",
+    "signals": "Signali koji su ga digli",
+    "score": "Skor umora",
+    "scoreNote": "nivo 2 = laka nedelja · nivo 3 bi bio odmor 2–3 dana",
+    "whatTitle": "Šta laka nedelja znači",
+    "whatBody": "−10 % težine, manje serija, bicikl lagano. Izlaz: tri check-ina ≥ 18 zaredom. Laka nedelja se ne broji kao dokaz snage.",
+    "accept": "Prihvatam",
+    "defer": "Odloži do 3 dana",
+    "end": "Završi ranije",
+    "none": "Trenutno nema predloga lake nedelje.",
+    "level3Title": "Nivo 3 nije predlog nego odmor",
+    "level3Detail": "Dva do tri dana mobilnosti, povratak kroz laku nedelju — nikad pravo na pun plan."
+  },
+  "progress": {
+    "weekLine": "Nedelja {{week}} · {{phase}}",
+    "e1rm": "e1RM {{name}}",
+    "sinceAssessment": "{{pct}} % od procene",
+    "relative": "Relativna snaga",
+    "timesMass": "× masa",
+    "relativeNote": "e1RM / masa iz procene",
+    "zone2Week": "Zone 2 · nedelja",
+    "ofPlanned": "od {{planned}}",
+    "ladder": "{{name}} · lestvica",
+    "sessionsOnLevel": "{{count}} sesija na nivou",
+    "e1rmOverTime": "e1RM kroz vreme · tačka po sesiji",
+    "zone2PerWeek": "Zone 2 · minuti po planskoj nedelji",
+    "ladders": "Nivoi lestvica",
+    "diary": "Dnevnik",
+    "diaryMeta": "svaka sesija, zamena i prijava bola",
+    "readiness": "Spremnost",
+    "readinessMeta": "oznake, kapije, saglasnosti",
+    "physio": "Za fizioterapeuta",
+    "physioMeta": "brojevi bez tumačenja"
+  },
+  "diary": {
+    "title": "Dnevnik",
+    "emptyTitle": "Još nema treninga",
+    "firstOn": "Prva sesija je {{date}}",
+    "noPlanYet": "Prvo plan, pa dnevnik",
+    "emptyDetail": "Posle nje ovde stoji svaka serija, zamena i prijava bola — prekinute i propuštene takođe, ne sakrivene.",
+    "all": "Sve",
+    "thisMonth": "Ovaj mesec",
+    "thisWeek": "Ova nedelja",
+    "earlier": "Ranije",
+    "doneOf": "{{done}} od {{total}}",
+    "count": "{{n}}",
+    "noneForFilter": "Nema treninga za ovaj filter.",
+    "footnote": "Prekinute i propuštene su vidljive, ne sakrivene.",
+    "status": {
+      "COMPLETED": "završena",
+      "ABANDONED": "prekinuta",
+      "IN_PROGRESS": "u toku",
+      "PLANNED": "planirana",
+      "MISSED": "propuštena"
+    },
+    "sets": "{{n}} serija",
+    "checkInNote": "san {{sleep}} · energija {{energy}}",
+    "noCheckIn": "bez check-ina",
+    "decisions": "Odluke",
+    "decisionCount": "{{n}} odluke",
+    "decisionNote": "{{up}} gore · {{frozen}} zamrznuto",
+    "swapped": "zamena",
+    "noRpe": "bez RPE",
+    "notLogged": "nije upisana",
+    "risesTo": "raste → {{kg}} kg",
+    "fixTitle": "Ispravka",
+    "fixBody": "Težina upisana pogrešno može da se popravi dodirom na seriju. Odluka se preračuna ako je ova sesija i dalje poslednja reč za tu vežbu."
+  },
+  "history": {
+    "lastTime": "Prošli put",
+    "none": "još nema upisa",
+    "e1rmNow": "e1RM sada",
+    "e1rmThen": "e1RM pre 8 nedelja",
+    "fromDate": "iz sesije · {{date}}",
+    "lastTen": "Poslednjih deset",
+    "newestFirst": "najnovije prvo",
+    "swapped": "zamena · {{name}}"
+  },
+  "readiness": {
+    "eyebrow": "JA · KOLENO I KAPIJE",
+    "title": "Spremnost",
+    "knee": "Koleno",
+    "noRestriction": "bez ograničenja",
+    "awaitingAnswer": "čeka odgovor",
+    "noFlags": "nema oznaka koje stoje",
+    "redFlags": "Crvene zastavice",
+    "none": "nema",
+    "redFlagsNote": "Nijedna ne stoji. Pet pitanja se otvara uz svaku prijavu bola na kolenu.",
+    "noPlan": "bez plana",
+    "closed": "zatvorena",
+    "recorded": "{{n}} upisana",
+    "clearedOn": "upisano {{date}} · {{source}}",
+    "self": "samopotvrda",
+    "clinician": "stručnjak"
+  },
+  "physio": {
+    "title": "Za fizioterapeuta",
+    "intro": "Brojevi, bez tumačenja. Pokazuje se na pregledu.",
+    "kneeMeasures": "Koleno · merenja",
+    "kneeToWall": "Knee-to-wall",
+    "leftRight": "levo / desno",
+    "asymmetry": "Razlika",
+    "asymmetryNote": "do 2 cm je unutar normale",
+    "clinicalNote": "LSI i KOS upisuje stručnjak; dok ih nema, ovde ne stoji ništa.",
+    "strength": "Snaga",
+    "fromRamps": "e1RM iz rampi",
+    "aerobic": "Aerobno",
+    "lastWeeks": "poslednje 4 nedelje",
+    "zone2Weekly": "Zone 2 nedeljno",
+    "gateTitle": "Šta kapija za skok traži",
+    "gateBody": "LSI ≥ 90 % oba, KOS ≥ 85, bez PENDING/ACTIVE oznaka 4 nedelje, saglasnost stručnjaka za pliometriju. Upisuje se kao samopotvrda i tako i piše.",
+    "share": "Podeli izvod"
+  },
+  "me": {
+    "weekOf": "nedelja {{week}} od {{total}}",
+    "readinessPending": "Spremnost · pitanje o kolenu čeka",
+    "readinessCalm": "Spremnost · mirno",
+    "readinessBody": "{{open}} od {{total}} kapije otvoreno.",
+    "readinessNoPlan": "Kapije se otvaraju kad plan krene.",
+    "painWaiting": "Pitanje o kolenu čeka na Danas.",
+    "noRedFlags": "Nijedna crvena zastavica.",
+    "kneeAndPlan": "Koleno i plan",
+    "readinessMeta": "koleno, kapije, saglasnosti",
+    "activePlan": "Aktivan plan",
+    "noActivePlan": "još nema plana",
+    "profile": "Profil i ograničenja",
+    "gear": "oprema",
+    "clearances": "saglasnosti",
+    "account": "Nalog",
+    "settings": "Podešavanja",
+    "settingsMeta": "zona, tema, podsetnici",
+    "password": "Lozinka",
+    "exportDelete": "Izvoz i brisanje",
+    "exportMeta": "tvoji podaci su tvoji"
+  },
+  "activePlan": {
+    "start": "Početak",
+    "now": "Sada",
+    "notStarted": "nije počeo",
+    "movable": "svaki dan može da se pomeri",
+    "afterAssessment": "Posle nove procene",
+    "whatWouldChange": "šta bi se promenilo",
+    "noNewAssessment": "Nema novije procene od plana — ništa se ne menja.",
+    "nothingToChange": "Nova procena ne menja nijedan parametar.",
+    "frozen": "Parametri su zamrznuti namerno; ništa se ne menja tiho.",
+    "apply": "Primeni nove parametre",
+    "keep": "Zadrži stare"
+  },
+  "settings": {
+    "timeAndLook": "Vreme i izgled",
+    "timezoneMeta": "menja šta znači „danas\"",
+    "deviceDiffers": "uređaj je u {{zone}} — dodirni da preuzmeš",
+    "theme": "Tema",
+    "system": "Sistem",
+    "light": "Svetla",
+    "dark": "Tamna",
+    "themeNote": "Sesija je uvek tamna, ma šta ovde stajalo — u sali se telefon drži između serija.",
+    "reminders": "Podsetnici",
+    "remindersMeta": "lokalne notifikacije",
+    "morningWeight": "Jutarnja težina",
+    "morningWeightDetail": "svaki dan u 7:00",
+    "waist": "Struk",
+    "waistDetail": "nedeljom",
+    "trainingDay": "Dan treninga",
+    "trainingDayDetail": "sat pre sesije",
+    "painQuestion": "Pitanje o bolu",
+    "painQuestionDetail": "kad stigne — ne može da se isključi",
+    "remindersNote": "Izbor se pamti na uređaju. Same notifikacije stižu u sledećoj verziji.",
+    "sessions": "Sesije",
+    "logout": "Odjava sa ovog uređaja",
+    "logoutAll": "Odjava svuda"
+  },
+  "password": {
+    "heading": "Stara, pa nova.",
+    "intro": "Posle uspeha ostali uređaji se odjavljuju; ovaj ostaje prijavljen.",
+    "current": "Trenutna lozinka",
+    "new": "Nova lozinka",
+    "repeat": "Ponovi novu lozinku",
+    "repeatPlaceholder": "Ista lozinka još jednom",
+    "min": "Najmanje 12 znakova.",
+    "mismatch": "Lozinke se ne poklapaju.",
+    "wrongCurrent": "Trenutna lozinka nije tačna.",
+    "failed": "Lozinka nije promenjena.",
+    "change": "Promeni lozinku",
+    "changed": "Lozinka je promenjena.",
+    "othersOut": "Ostali uređaji su odjavljeni; ovaj ostaje prijavljen."
+  },
+  "export": {
+    "title": "Izvoz — ceo dosije kao jedan JSON",
+    "body": "Profil, procene, planovi, treninzi, serije, kardio, bol, merenja. Bez tokena i lozinki.",
+    "download": "Preuzmi izvoz",
+    "failed": "Izvoz nije uspeo.",
+    "deleteTitle": "Brisanje naloga",
+    "permanent": "trajno",
+    "deleteBanner": "Nestaje sve, odmah, bez povratka",
+    "deleteDetail": "Nalog, atleta, treninzi, procene, istorija bola. Piše pre, ne posle.",
+    "deleteSoon": "Brisanje još nema rutu na serveru; dugme dolazi sa njom, ne pre."
+  },
+  "welcome": {
+    "title": "Plan koji se menja prema tome kako treniraš.",
+    "subtitle": "Koleno prvo. Bez ocena i skorova.",
+    "createAccount": "Napravi nalog",
+    "haveAccount": "Imam nalog — prijavi se",
+    "disclaimer": "Aplikacija ne procenjuje uzrok bola i ne zamenjuje lekara."
+  },
+  "forgot": {
+    "title": "Pošaljemo ti link.",
+    "intro": "Upiši email sa kojim si napravio nalog. Link važi 30 minuta.",
+    "email": "Email adresa",
+    "send": "Pošalji link",
+    "sentTitle": "Ako nalog postoji, link je poslat.",
+    "valid": "Važi 30 minuta",
+    "sameAnswer": "Isti odgovor dobija svako, postojao nalog ili ne — tako niko ne može da proveri tuđi email.",
+    "backToSignIn": "Nazad na prijavu"
+  },
+  "reset": {
+    "title": "Postavi novu lozinku.",
+    "intro": "Najmanje 12 znakova. Kad je postaviš, sve druge sesije se odjavljuju.",
+    "repeat": "Ponovi lozinku",
+    "set": "Postavi lozinku",
+    "doneTitle": "Lozinka je postavljena.",
+    "doneBody": "Sve druge sesije su odjavljene. Prijavi se novom lozinkom.",
+    "expiredTitle": "Ovaj link više ne važi.",
+    "expiredLabel": "Istekao ili već iskorišćen",
+    "expiredBody": "Ista poruka u oba slučaja. Zatraži nov link — stiže na isti email.",
+    "requestNew": "Zatraži nov link"
   }
 }

@@ -39,6 +39,13 @@ export class ApiError extends Error {
 }
 
 /** Called when the session is gone for good, so the app can send the athlete to sign in. */
+/** A short in-memory log of what the client did with tokens, read by the dev keychain screen. */
+export const authLog: string[] = [];
+function log(line: string): void {
+  authLog.push(`${new Date().toISOString().slice(11, 19)} ${line}`);
+  if (authLog.length > 40) authLog.shift();
+}
+
 let onSignedOut: (() => void) | undefined;
 export function setSignedOutHandler(fn: () => void): void {
   onSignedOut = fn;
@@ -52,6 +59,7 @@ export async function loadTokens(): Promise<TokenPair | null> {
   if (!loaded) {
     tokens = await readTokens();
     loaded = true;
+    log(`keychain: ${tokens ? `učitan ${tokens.refreshToken.slice(0, 6)}…` : 'prazan'}`);
   }
   return tokens;
 }
@@ -87,18 +95,27 @@ async function refresh(): Promise<TokenPair | null> {
 
   refreshing = (async () => {
     const current = tokens?.refreshToken;
-    if (!current) return null;
+    if (!current) {
+      log('refresh: nema refresh tokena');
+      return null;
+    }
     try {
+      log(`refresh: šaljem ${current.slice(0, 6)}…`);
       const res = await fetch(`${API_URL}/auth/refresh`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ refreshToken: current }),
       });
-      if (!res.ok) return null;
+      if (!res.ok) {
+        log(`refresh: ${res.status} ${(await res.text()).slice(0, 80)}`);
+        return null;
+      }
       const pair = (await res.json()) as TokenPair;
       await setTokens(pair);
+      log(`refresh: ok → ${pair.refreshToken.slice(0, 6)}…`);
       return pair;
-    } catch {
+    } catch (e) {
+      log(`refresh: mreža ${e instanceof Error ? e.message : String(e)}`);
       // A network failure is not a dead session: keep what we have and let the caller retry.
       return tokens;
     } finally {
@@ -123,6 +140,7 @@ const auth: Middleware = {
    */
   async onResponse({ request, response }) {
     if (response.status !== 401) return undefined;
+    log(`401 ${new URL(request.url).pathname}`);
     // `/auth/*` answering 401 means the credentials are wrong, not that the token is stale.
     if (new URL(request.url).pathname.startsWith('/auth/')) return undefined;
 
