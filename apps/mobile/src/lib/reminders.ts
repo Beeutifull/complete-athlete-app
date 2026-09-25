@@ -1,6 +1,8 @@
 import Constants, { ExecutionEnvironment } from 'expo-constants';
-import * as Notifications from 'expo-notifications';
 import type { Settings } from '../settings';
+
+/** Loaded only where it can work: importing the module inside Expo Go logs an error on its own. */
+const notifications = () => import('expo-notifications');
 
 /**
  * Local reminders, scheduled on the device from the switches in Podešavanja (E3). Nothing here
@@ -28,9 +30,10 @@ export const remindersSupported =
   Constants.executionEnvironment !== ExecutionEnvironment.StoreClient;
 
 let handlerSet = false;
-function ensureHandler(): void {
+async function ensureHandler(): Promise<void> {
   if (handlerSet) return;
   handlerSet = true;
+  const Notifications = await notifications();
   Notifications.setNotificationHandler({
     handleNotification: async () => ({
       shouldShowBanner: true,
@@ -42,6 +45,7 @@ function ensureHandler(): void {
 }
 
 export async function askPermission(): Promise<boolean> {
+  const Notifications = await notifications();
   const current = await Notifications.getPermissionsAsync();
   if (current.granted) return true;
   const asked = await Notifications.requestPermissionsAsync();
@@ -50,6 +54,7 @@ export async function askPermission(): Promise<boolean> {
 
 /** Cancels what this module scheduled before, by its own identifiers, and leaves anything else alone. */
 async function clearOurs(): Promise<void> {
+  const Notifications = await notifications();
   const all = await Notifications.getAllScheduledNotificationsAsync();
   await Promise.all(
     all
@@ -78,7 +83,8 @@ export async function syncReminders(
   texts: ReminderTexts,
 ): Promise<void> {
   if (!remindersSupported) return;
-  ensureHandler();
+  await ensureHandler();
+  const Notifications = await notifications();
   await clearOurs();
   const wanted =
     reminders.weight || reminders.waist || (reminders.session && sessionDays.length > 0);

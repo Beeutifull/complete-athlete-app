@@ -55,7 +55,16 @@ let tokens: TokenPair | null = null;
 let loaded = false;
 
 /** Read once at startup; every later change goes through `setTokens`. */
+let loading: Promise<TokenPair | null> | null = null;
+
 export async function loadTokens(): Promise<TokenPair | null> {
+  if (loaded) return tokens;
+  // Five requests fired together must not read the keychain five times; one read, shared.
+  if (!loading) loading = readOnce().finally(() => (loading = null));
+  return loading;
+}
+
+async function readOnce(): Promise<TokenPair | null> {
   if (!loaded) {
     // The keychain can refuse once (device just unlocked, store busy); one retry before believing it.
     for (let attempt = 0; attempt < 2; attempt++) {

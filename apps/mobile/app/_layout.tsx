@@ -19,6 +19,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import '../src/i18n';
 import { AssessmentDraftProvider } from '../src/assessment/draft';
 import { SessionProvider, useSession } from '../src/auth/session';
+import { captureConsole } from '../src/lib/devlog';
 import { SettingsProvider } from '../src/settings';
 
 /**
@@ -76,6 +77,7 @@ function Labelled({ children }: { children: React.ReactNode }) {
 // appearance change even after a manual `set` — the app went light when the Mac did at sunrise.
 Appearance.setColorScheme('dark');
 colorScheme.set('dark');
+captureConsole();
 
 export default function RootLayout() {
   const { colorScheme: active } = useColorScheme();

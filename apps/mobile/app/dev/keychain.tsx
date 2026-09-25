@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { authLog, loadTokens, tokenStorageError } from '../../src/api/client';
 import { readTokens } from '../../src/api/tokens';
+import { devErrors } from '../../src/lib/devlog';
 
 /** Dev: šta drži keychain naspram memorije — za lov na odjavu posle reload-a. */
 export default function DevKeychain() {
@@ -21,11 +22,12 @@ export default function DevKeychain() {
           `memorija refresh: ${mem ? `${mem.refreshToken.slice(0, 8)}… (${mem.refreshToken.length})` : 'prazno'}`,
         );
         out.push(`isti: ${stored && mem ? String(stored.refreshToken === mem.refreshToken) : '—'}`);
-        out.push('— dnevnik —', ...authLog);
+        out.push('— dnevnik —', ...authLog, '— greške —', ...devErrors);
       } catch (e) {
         out.push(`greška: ${e instanceof Error ? e.message : String(e)}`);
       }
-      setLines(out);
+      // Lines repeat (the same log entry twice), so the key carries its position in the list.
+      setLines(out.map((l, i) => `${String(i + 1).padStart(2, '0')} ${l}`));
     })();
   }, []);
   return (
