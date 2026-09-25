@@ -1027,10 +1027,11 @@
     "trainingDayDetail": "sat pre sesije",
     "painQuestion": "Pitanje o bolu",
     "painQuestionDetail": "kad stigne — ne može da se isključi",
-    "remindersNote": "Izbor se pamti na uređaju. Same notifikacije stižu u sledećoj verziji.",
+    "remindersNote": "Podsetnici su lokalne notifikacije na ovom uređaju. Dan treninga zvoni u 17:00 na dane iz rasporeda.",
     "sessions": "Sesije",
     "logout": "Odjava sa ovog uređaja",
-    "logoutAll": "Odjava svuda"
+    "logoutAll": "Odjava svuda",
+    "remindersExpoGo": "Izbor se pamti. Notifikacije stižu u pravom buildu aplikacije; Expo Go ih ne može zakazati."
   },
   "password": {
     "heading": "Stara, pa nova.",
@@ -1118,5 +1119,13 @@
     "failed": "Unos nije sačuvan.",
     "log": "Upiši",
     "footnote": "Ispod četiri unosa piše „nedovoljno podataka”. Nijedan pojedinačan dan ne dobija komentar."
+  },
+  "reminders": {
+    "weightTitle": "Jutarnja težina",
+    "weightBody": "Pre doručka, posle toaleta. Jedan broj, deset sekundi.",
+    "waistTitle": "Struk",
+    "waistBody": "Nedeljno merenje, isti dan. U visini pupka, opušteno.",
+    "sessionTitle": "Danas je trening",
+    "sessionBody": "Sesija čeka na Danas. Sat vremena da pojedeš i stigneš."
   }
 }

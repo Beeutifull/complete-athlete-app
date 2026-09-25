@@ -1027,10 +1027,11 @@
     "trainingDayDetail": "an hour before the session",
     "painQuestion": "Pain question",
     "painQuestionDetail": "when it arrives — cannot be turned off",
-    "remindersNote": "The choice is kept on the device. The notifications themselves come in the next version.",
+    "remindersNote": "Reminders are local notifications on this device. Training day rings at 17:00 on the days in the schedule.",
     "sessions": "Sessions",
     "logout": "Sign out on this device",
-    "logoutAll": "Sign out everywhere"
+    "logoutAll": "Sign out everywhere",
+    "remindersExpoGo": "The choice is kept. Notifications arrive in a real build of the app; Expo Go cannot schedule them."
   },
   "password": {
     "heading": "Old, then new.",
@@ -1118,5 +1119,13 @@
     "failed": "The entry was not saved.",
     "log": "Log",
     "footnote": "Under four entries it says “not enough data”. No single day gets a comment."
+  },
+  "reminders": {
+    "weightTitle": "Morning weight",
+    "weightBody": "Before breakfast, after the bathroom. One number, ten seconds.",
+    "waistTitle": "Waist",
+    "waistBody": "Weekly measurement, same day. At navel height, relaxed.",
+    "sessionTitle": "Training day",
+    "sessionBody": "The session waits on Today. An hour to eat and get there."
   }
 }

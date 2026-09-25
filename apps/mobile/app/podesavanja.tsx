@@ -12,10 +12,11 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { athletes, auth } from '../src/api/endpoints';
+import { assignments, athletes, auth } from '../src/api/endpoints';
 import { keys } from '../src/api/queries';
 import { useSession } from '../src/auth/session';
 import { deviceTimezone } from '../src/lib/dates';
+import { remindersSupported, syncReminders } from '../src/lib/reminders';
 import { type Theme, useSettings } from '../src/settings';
 
 /**
@@ -37,6 +38,23 @@ export default function SettingsRoute() {
     queryFn: () => athletes.get(id),
     enabled: !!athleteId,
   });
+  const active = useQuery({
+    queryKey: keys.assignment(id),
+    queryFn: () => assignments.active(id),
+    enabled: !!athleteId,
+    retry: false,
+  });
+  const sessionDays = Object.values(active.data?.dayMapping ?? {});
+  // Every switch re-syncs the device schedule, so what rings always equals what is shown.
+  const setReminder = (change: Partial<typeof settings.reminders>) => {
+    const reminders = { ...settings.reminders, ...change };
+    update({ reminders });
+    void syncReminders(reminders, sessionDays, {
+      weight: { title: t('reminders.weightTitle'), body: t('reminders.weightBody') },
+      waist: { title: t('reminders.waistTitle'), body: t('reminders.waistBody') },
+      session: { title: t('reminders.sessionTitle'), body: t('reminders.sessionBody') },
+    });
+  };
   const device = deviceTimezone();
   const current = athlete.data?.timezone;
   const differs = !!current && current !== device;
@@ -84,19 +102,19 @@ export default function SettingsRoute() {
           label={t('settings.morningWeight')}
           detail={t('settings.morningWeightDetail')}
           value={settings.reminders.weight}
-          onChange={(v) => update({ reminders: { ...settings.reminders, weight: v } })}
+          onChange={(v) => setReminder({ weight: v })}
         />
         <Toggle
           label={t('settings.waist')}
           detail={t('settings.waistDetail')}
           value={settings.reminders.waist}
-          onChange={(v) => update({ reminders: { ...settings.reminders, waist: v } })}
+          onChange={(v) => setReminder({ waist: v })}
         />
         <Toggle
           label={t('settings.trainingDay')}
           detail={t('settings.trainingDayDetail')}
           value={settings.reminders.session}
-          onChange={(v) => update({ reminders: { ...settings.reminders, session: v } })}
+          onChange={(v) => setReminder({ session: v })}
         />
         <Toggle
           label={t('settings.painQuestion')}
@@ -105,7 +123,9 @@ export default function SettingsRoute() {
           disabled
           onChange={() => undefined}
         />
-        <Text variant="caption">{t('settings.remindersNote')}</Text>
+        <Text variant="caption">
+          {remindersSupported ? t('settings.remindersNote') : t('settings.remindersExpoGo')}
+        </Text>
 
         <SectionHeader title={t('settings.sessions')} />
         <Button label={t('settings.logout')} variant="secondary" onPress={() => void signOut()} />
