@@ -107,6 +107,7 @@ export interface TodayScreenProps {
   onDeload?: (action: 'ACCEPT' | 'DEFER') => void;
   onOpenGates?: () => void;
   onOpenWeek?: () => void;
+  onOpenBody?: () => void;
   onRetry?: () => void;
   onStartAssessment?: () => void;
   onChoosePlan?: () => void;
@@ -134,6 +135,7 @@ export function TodayScreen({
   onDeload,
   onOpenGates,
   onOpenWeek,
+  onOpenBody,
   onRetry,
   onStartAssessment,
   onChoosePlan,
@@ -411,6 +413,13 @@ export function TodayScreen({
                 ]}
               />
               <Banner tone="info" title={t('today.restTitle')} detail={t('today.restDayDetail')} />
+              <ListRow
+                title={t('today.morningWeight')}
+                meta={t('today.morningWeightMeta')}
+                value={t('today.logIt')}
+                trailing="chevron"
+                {...(onOpenBody ? { onPress: onOpenBody } : {})}
+              />
             </>
           ) : null}
 

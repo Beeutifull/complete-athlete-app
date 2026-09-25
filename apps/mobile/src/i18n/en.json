@@ -79,7 +79,10 @@
     "upcoming": "The plan has not started",
     "upcomingTitle": "The plan starts on {{date}}",
     "upcomingDetail": "Until then: walking, sleep, water. The first session needs a full rest before it.",
-    "weekOverview": "Week {{index}} · schedule"
+    "weekOverview": "Week {{index}} · schedule",
+    "morningWeight": "Morning weight",
+    "morningWeightMeta": "not logged today yet",
+    "logIt": "+ log"
   },
   "session": {
     "logSet": "Log set",
@@ -988,7 +991,9 @@
     "settingsMeta": "zone, theme, reminders",
     "password": "Password",
     "exportDelete": "Export and deletion",
-    "exportMeta": "your data is yours"
+    "exportMeta": "your data is yours",
+    "body": "Body",
+    "bodyMeta": "morning weight and waist"
   },
   "activePlan": {
     "start": "Start",
@@ -1051,7 +1056,13 @@
     "permanent": "permanent",
     "deleteBanner": "Everything goes, at once, no way back",
     "deleteDetail": "Account, athlete, workouts, assessments, pain history. Said before, not after.",
-    "deleteSoon": "Deletion has no route on the server yet; the button comes with it, not before."
+    "confirmPassword": "Confirm with your password",
+    "deleteButton": "Delete the account",
+    "deleteFailed": "The account was not deleted.",
+    "confirmTitle": "Delete the account?",
+    "confirmBody": "Account, athlete, workouts, assessments and pain history go at once, with no way back.",
+    "keepAccount": "Keep the account",
+    "deleteForever": "Delete forever"
   },
   "welcome": {
     "title": "A plan that changes with how you train.",
@@ -1081,5 +1092,31 @@
     "expiredLabel": "Expired or already used",
     "expiredBody": "The same message in both cases. Ask for a new link — it goes to the same email.",
     "requestNew": "Request a new link"
+  },
+  "body": {
+    "title": "Body",
+    "sevenDay": "SEVEN-DAY AVERAGE",
+    "ofMornings": "kg · {{n}} of 7 mornings",
+    "noEntries": "kg · no entries yet",
+    "trend14": "14-day trend",
+    "trend28": "28-day trend",
+    "notEnough": "not enough data",
+    "direction": {
+      "STABLE": "no conclusion",
+      "UP_SLIGHT": "slightly up",
+      "DOWN_SLIGHT": "slightly down",
+      "UP_CLEAR": "clearly up",
+      "DOWN_CLEAR": "clearly down"
+    },
+    "waist4w": "Waist · 4 weeks",
+    "waistNote": "measured once a week, same day",
+    "entry": "Entry",
+    "morning": "morning",
+    "loggedToday": "Logged today: {{kg}} kg",
+    "weightToday": "Weight · today",
+    "waistWeekly": "Waist · weekly",
+    "failed": "The entry was not saved.",
+    "log": "Log",
+    "footnote": "Under four entries it says “not enough data”. No single day gets a comment."
   }
 }

@@ -35,6 +35,9 @@ export const auth = {
 
   /** Revokes every refresh token of the account; this device signs out too. */
   logoutAll: () => unwrap(api.POST('/auth/logout-all')),
+
+  /** Deletes the account and everything it owns; the password is asked for again. */
+  deleteAccount: (password: string) => unwrap(api.DELETE('/auth/me', { body: { password } })),
 };
 
 // ---------------------------------------------------------------------------------- atleta
@@ -62,6 +65,25 @@ export const assessments = {
 
   latest: (athleteId: string) =>
     unwrap(api.GET('/athletes/{id}/assessments/latest', { params: { path: { id: athleteId } } })),
+};
+
+// ------------------------------------------------------------------------------------ telo
+
+export const body = {
+  /** One morning: weight, waist, or both. */
+  log: (athleteId: string, payload: Body<paths['/athletes/{athleteId}/body-logs'], 'post'>) =>
+    unwrap(
+      api.POST('/athletes/{athleteId}/body-logs', {
+        params: { path: { athleteId } },
+        body: payload,
+      }),
+    ),
+
+  /** Entries in a range plus the seven-day average and the trends the server computes. */
+  history: (athleteId: string, range: { from?: string; to?: string }) =>
+    unwrap(
+      api.GET('/athletes/{athleteId}/body-logs', { params: { path: { athleteId }, query: range } }),
+    ),
 };
 
 // ------------------------------------------------------------------------------------ plan

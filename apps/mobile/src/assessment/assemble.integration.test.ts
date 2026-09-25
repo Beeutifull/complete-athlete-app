@@ -102,5 +102,39 @@ describe('procena protiv lokalnog API-ja', async () => {
       body: JSON.stringify({ templateId: program.id, startDate: nextDate(monday, 'TUE') }),
     });
     expect([400, 409]).toContain(bad.status);
+
+    // D5: jutarnja težina — upis pa pregled sa prosekom koji server računa.
+    const logged = await fetch(`${API}/athletes/${id}/body-logs`, {
+      method: 'POST',
+      headers: auth,
+      body: JSON.stringify({ weightKg: 82.4, waistCm: 86 }),
+    });
+    expect(logged.status).toBe(201);
+    const hist = (await (
+      await fetch(`${API}/athletes/${id}/body-logs`, { headers: auth })
+    ).json()) as {
+      entries: { weightKg: number | null }[];
+      summary: { weight: { average: number | null; entries: number } };
+    };
+    expect(hist.entries).toHaveLength(1);
+    expect(hist.summary.weight.entries).toBe(1);
+
+    // E5: brisanje naloga traži lozinku i briše sve; posle toga token više ne važi.
+    const wrong = await fetch(`${API}/auth/me`, {
+      method: 'DELETE',
+      headers: auth,
+      body: JSON.stringify({ password: 'pogresna-lozinka-123' }),
+    });
+    expect(wrong.status).toBe(401);
+    const gone = await fetch(`${API}/auth/me`, {
+      method: 'DELETE',
+      headers: auth,
+      body: JSON.stringify({ password }),
+    });
+    expect(gone.status).toBe(204);
+    // Pristupni token je bez stanja i važi do isteka; atlete više nema (API beleška: 200 + []).
+    const after = await fetch(`${API}/athletes`, { headers: auth });
+    expect([200, 401]).toContain(after.status);
+    if (after.status === 200) expect(await after.json()).toEqual([]);
   });
 });

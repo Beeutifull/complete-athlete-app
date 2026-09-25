@@ -158,6 +158,7 @@ export default function TodayRoute() {
       onRetry={() => void today.refetch()}
       onOpenGates={() => router.push('/spremnost')}
       onOpenWeek={() => router.push('/nedelja')}
+      onOpenBody={() => router.push('/telo')}
       onStartAssessment={() => router.push('/podesavanje/procena')}
       onChoosePlan={() =>
         router.push(

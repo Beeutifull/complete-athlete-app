@@ -57,9 +57,25 @@ let loaded = false;
 /** Read once at startup; every later change goes through `setTokens`. */
 export async function loadTokens(): Promise<TokenPair | null> {
   if (!loaded) {
-    tokens = await readTokens();
-    loaded = true;
-    log(`keychain: ${tokens ? `učitan ${tokens.refreshToken.slice(0, 6)}…` : 'prazan'}`);
+    // The keychain can refuse once (device just unlocked, store busy); one retry before believing it.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        tokens = await readTokens();
+        loaded = true;
+        log(`keychain: ${tokens ? `učitan ${tokens.refreshToken.slice(0, 6)}…` : 'prazan'}`);
+        break;
+      } catch (e) {
+        log(
+          `keychain: greška ${e instanceof Error ? e.message : String(e)} (pokušaj ${attempt + 1})`,
+        );
+        if (attempt === 1) {
+          tokens = null;
+          loaded = true;
+        } else {
+          await new Promise((r) => setTimeout(r, 300));
+        }
+      }
+    }
   }
   return tokens;
 }

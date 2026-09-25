@@ -79,7 +79,10 @@
     "upcoming": "Plan još nije počeo",
     "upcomingTitle": "Plan kreće u {{date}}",
     "upcomingDetail": "Do tada: hodanje, san, voda. Prva sesija traži ceo odmor pre sebe.",
-    "weekOverview": "Nedelja {{index}} · raspored"
+    "weekOverview": "Nedelja {{index}} · raspored",
+    "morningWeight": "Jutarnja težina",
+    "morningWeightMeta": "još nije upisana danas",
+    "logIt": "+ upiši"
   },
   "session": {
     "logSet": "Upiši seriju",
@@ -988,7 +991,9 @@
     "settingsMeta": "zona, tema, podsetnici",
     "password": "Lozinka",
     "exportDelete": "Izvoz i brisanje",
-    "exportMeta": "tvoji podaci su tvoji"
+    "exportMeta": "tvoji podaci su tvoji",
+    "body": "Telo",
+    "bodyMeta": "jutarnja težina i struk"
   },
   "activePlan": {
     "start": "Početak",
@@ -1051,7 +1056,13 @@
     "permanent": "trajno",
     "deleteBanner": "Nestaje sve, odmah, bez povratka",
     "deleteDetail": "Nalog, atleta, treninzi, procene, istorija bola. Piše pre, ne posle.",
-    "deleteSoon": "Brisanje još nema rutu na serveru; dugme dolazi sa njom, ne pre."
+    "confirmPassword": "Potvrdi lozinkom",
+    "deleteButton": "Obriši nalog",
+    "deleteFailed": "Nalog nije obrisan.",
+    "confirmTitle": "Obrisati nalog?",
+    "confirmBody": "Nalog, atleta, treninzi, procene i istorija bola nestaju odmah i bez povratka.",
+    "keepAccount": "Zadrži nalog",
+    "deleteForever": "Obriši zauvek"
   },
   "welcome": {
     "title": "Plan koji se menja prema tome kako treniraš.",
@@ -1081,5 +1092,31 @@
     "expiredLabel": "Istekao ili već iskorišćen",
     "expiredBody": "Ista poruka u oba slučaja. Zatraži nov link — stiže na isti email.",
     "requestNew": "Zatraži nov link"
+  },
+  "body": {
+    "title": "Telo",
+    "sevenDay": "SEDMODNEVNI PROSEK",
+    "ofMornings": "kg · {{n}} od 7 jutara",
+    "noEntries": "kg · još nema unosa",
+    "trend14": "Trend 14 dana",
+    "trend28": "Trend 28 dana",
+    "notEnough": "nedovoljno podataka",
+    "direction": {
+      "STABLE": "bez zaključka",
+      "UP_SLIGHT": "blago gore",
+      "DOWN_SLIGHT": "blago dole",
+      "UP_CLEAR": "jasno gore",
+      "DOWN_CLEAR": "jasno dole"
+    },
+    "waist4w": "Struk · 4 nedelje",
+    "waistNote": "meri se jednom nedeljno, isti dan",
+    "entry": "Unos",
+    "morning": "ujutru",
+    "loggedToday": "Danas upisano: {{kg}} kg",
+    "weightToday": "Težina · danas",
+    "waistWeekly": "Struk · nedeljno",
+    "failed": "Unos nije sačuvan.",
+    "log": "Upiši",
+    "footnote": "Ispod četiri unosa piše „nedovoljno podataka”. Nijedan pojedinačan dan ne dobija komentar."
   }
 }
