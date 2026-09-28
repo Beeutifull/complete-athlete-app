@@ -13,11 +13,12 @@ import {
 } from '@complete-athlete/ui';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { workouts } from '../../../src/api/endpoints';
+import { flushOutbox, logSetOrQueue, useOutboxCount } from '../../../src/api/outbox';
 import { keys, staleness } from '../../../src/api/queries';
 import { useSession } from '../../../src/auth/session';
 import { exerciseNames } from '../../../src/content/exercises';
@@ -75,20 +76,53 @@ export default function SessionRoute() {
 
   const log = useMutation({
     mutationFn: (input: { setId: string; values: SetValues }) =>
-      workouts.logSet(id, input.setId, {
+      logSetOrQueue(id, input.setId, {
         ...(input.values.kg !== undefined ? { actualKg: input.values.kg } : {}),
         ...(input.values.reps !== undefined ? { actualReps: input.values.reps } : {}),
         ...(input.values.rpe !== undefined ? { rpe: input.values.rpe } : {}),
         completed: true,
       }),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: keys.workout(id) });
+    onSuccess: (res, input) => {
+      if (res.queued) {
+        // No server yet: the row turns done on the phone, and the outbox carries it later.
+        queryClient.setQueryData(keys.workout(id), (old: { sets?: Row[] } | undefined) =>
+          old
+            ? {
+                ...old,
+                sets: (old.sets ?? []).map((r) =>
+                  r.id === input.setId
+                    ? {
+                        ...r,
+                        completed: true,
+                        actualKg: input.values.kg ?? r.actualKg,
+                        actualReps: input.values.reps ?? r.actualReps,
+                        rpe: input.values.rpe ?? r.rpe,
+                      }
+                    : r,
+                ),
+              }
+            : old,
+        );
+      } else {
+        void queryClient.invalidateQueries({ queryKey: keys.workout(id) });
+        void flushOutbox().then((left) => {
+          if (left === 0) void queryClient.invalidateQueries({ queryKey: keys.workout(id) });
+        });
+      }
+
       setOpen(null);
       setRestFrom(new Date());
       void haptic.logged();
     },
   });
 
+  const pending = useOutboxCount(id);
+  // Whatever waited for the network is retried on arrival and every half minute after.
+  useEffect(() => {
+    void flushOutbox();
+    const t = setInterval(() => void flushOutbox(), 30_000);
+    return () => clearInterval(t);
+  }, []);
   const rows = ((started.data as { sets?: Row[] } | undefined)?.sets ?? []) as Row[];
   const readiness = (started.data as { readiness?: { score: number; signal: string } } | undefined)
     ?.readiness;
@@ -229,6 +263,22 @@ export default function SessionRoute() {
           />
         ) : null}
 
+        {pending > 0 ? (
+          <Banner
+            tone="neutral"
+            title={t('session2.pending', { count: pending })}
+            detail={t('session2.pendingDetail')}
+            action={{
+              label: t('today.retry'),
+              onPress: () => {
+                void flushOutbox().then((left) => {
+                  if (left === 0)
+                    void queryClient.invalidateQueries({ queryKey: keys.workout(id) });
+                });
+              },
+            }}
+          />
+        ) : null}
         {restFrom && !abandoned ? (
           <RestTimer
             startedAt={restFrom}

@@ -53,7 +53,7 @@
     "answer": "Odgovori",
     "acceptDeload": "Prihvati lakšu nedelju",
     "lastKnown": "poslednji poznati dan",
-    "offlineDetail": "Prikazan je poslednji povučeni dan. Upis serija bez mreže još ne postoji — sačekaj vezu.",
+    "offlineDetail": "Prikazan je poslednji povučeni dan. Serije koje upišeš u sesiji koja je već počela čekaju na telefonu i šalju se kad se mreža vrati.",
     "startOffline": "Počni trening bez mreže",
     "noPlan": "Još nema plana",
     "noPlanTitle": "Prvo procena, pa plan",
@@ -792,7 +792,9 @@
     "assessment": "procena",
     "abandonedShort": "prekinuta",
     "swap": "Zameni",
-    "logAerobic": "Upiši aerobno"
+    "logAerobic": "Upiši aerobno",
+    "pending": "{{count}} serija čeka mrežu",
+    "pendingDetail": "Upisane su na telefonu i šalju se čim se veza vrati. Kraj sesije traži mrežu."
   },
   "week": {
     "sessions": "Sesije",

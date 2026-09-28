@@ -53,7 +53,7 @@
     "answer": "Answer",
     "acceptDeload": "Accept the easier week",
     "lastKnown": "last known day",
-    "offlineDetail": "The last fetched day is shown. Logging sets offline does not exist yet — wait for the connection.",
+    "offlineDetail": "The last fetched day is shown. Sets you log in a session that already started wait on the phone and are sent when the network is back.",
     "startOffline": "Start the workout offline",
     "noPlan": "No plan yet",
     "noPlanTitle": "Assessment first, then a plan",
@@ -792,7 +792,9 @@
     "assessment": "assessment",
     "abandonedShort": "stopped",
     "swap": "Swap",
-    "logAerobic": "Log aerobic"
+    "logAerobic": "Log aerobic",
+    "pending": "{{count}} sets waiting for the network",
+    "pendingDetail": "Logged on the phone and sent as soon as the connection is back. Finishing the session needs the network."
   },
   "week": {
     "sessions": "Sessions",
