@@ -1,5 +1,6 @@
 import Constants from 'expo-constants';
 import createClient, { type Middleware } from 'openapi-fetch';
+import { asGlobalResponse } from './response';
 import type { paths } from './schema';
 import { clearTokens, readTokens, type TokenPair, writeTokens } from './tokens';
 
@@ -178,9 +179,18 @@ const auth: Middleware = {
 
     const retry = new Request(request, { headers: new Headers(request.headers) });
     retry.headers.set('authorization', `Bearer ${pair.accessToken}`);
-    return fetch(retry);
+    const res = await fetch(retry);
+    log(`retry ${new URL(request.url).pathname} → ${res.status}`);
+    return asGlobalResponse(res);
   },
 };
+
+/** Dev only: forgets the access token in memory so the next request walks the 401 → refresh path. */
+export async function expireAccessTokenForDev(): Promise<void> {
+  const pair = await loadTokens();
+  if (pair) tokens = { ...pair, accessToken: 'expired-by-dev' };
+  log(pair ? 'dev: pristupni token namerno pokvaren' : 'dev: nema tokena za kvarenje');
+}
 
 export const api = createClient<paths>({ baseUrl: API_URL });
 api.use(auth);

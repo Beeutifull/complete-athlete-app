@@ -1129,5 +1129,8 @@
     "waistBody": "Nedeljno merenje, isti dan. U visini pupka, opušteno.",
     "sessionTitle": "Danas je trening",
     "sessionBody": "Sesija čeka na Danas. Sat vremena da pojedeš i stigneš."
+  },
+  "error": {
+    "detail": "Prijava stoji, ali prvi poziv nije prošao. Proveri mrežu ili server, pa pokušaj ponovo."
   }
 }

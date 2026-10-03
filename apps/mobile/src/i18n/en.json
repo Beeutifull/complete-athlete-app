@@ -1129,5 +1129,8 @@
     "waistBody": "Weekly measurement, same day. At navel height, relaxed.",
     "sessionTitle": "Training day",
     "sessionBody": "The session waits on Today. An hour to eat and get there."
+  },
+  "error": {
+    "detail": "You are still signed in, but the first call did not go through. Check the network or the server, then try again."
   }
 }

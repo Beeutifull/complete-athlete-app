@@ -43,6 +43,7 @@ function Gate() {
     // `dev/` holds contact sheets reached only by deep link; they need no session.
     const inDev = segments[0] === 'dev';
     if (status === 'signedOut' && !inEntry && !inDev) router.replace('/ulaz');
+    if (status === 'error' && segments[0] !== 'greska' && !inDev) router.replace('/greska');
     if (status === 'signedIn' && inEntry) router.replace('/');
     // Signed in but no athlete yet: the profile (B1) comes before anything else can be shown.
     const inSetup = segments[0] === 'podesavanje';
