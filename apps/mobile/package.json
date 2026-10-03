@@ -10,7 +10,8 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "api:types": "pnpm api:contract && openapi-typescript src/api/openapi.json -o src/api/schema.d.ts",
-    "api:contract": "cp \"${API_REPO:-../../../complete-athlete-api}/schema/openapi.json\" src/api/openapi.json"
+    "api:contract": "cp \"${API_REPO:-../../../complete-athlete-api}/schema/openapi.json\" src/api/openapi.json",
+    "images:gen": "node scripts/gen-images.mjs"
   },
   "dependencies": {
     "@complete-athlete/ui": "workspace:*",

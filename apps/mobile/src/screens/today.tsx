@@ -261,7 +261,13 @@ export function TodayScreen({
             ) : null}
           </ImageHero>
         ) : (
-          <View className="px-gutter pb-12" style={{ paddingTop: insets.top + 24 }}>
+          <View
+            className="px-gutter pb-12"
+            style={{
+              paddingTop: insets.top + 24,
+              minHeight: face === 'session' ? HERO_SHORT + insets.top : undefined,
+            }}
+          >
             <Text variant="caption" className="text-center">
               {hero.eyebrow}
             </Text>
@@ -272,6 +278,21 @@ export function TodayScreen({
               <Text variant="bodySm" className="text-center">
                 {t('today.lastKnown')}
               </Text>
+            ) : null}
+            {/* Until the photograph of the main exercise exists, the three numbers still open the day. */}
+            {face === 'session' && data ? (
+              <View className="pt-6">
+                <StatTrio
+                  items={[
+                    {
+                      value: extras.sessionMinutes ? `≈ ${extras.sessionMinutes} min` : '—',
+                      label: t('today.duration'),
+                    },
+                    { value: String(slots.length), label: t('today.exercises') },
+                    { value: String(data.plannedSets), label: t('today.setsLabel') },
+                  ]}
+                />
+              </View>
             ) : null}
           </View>
         )}
