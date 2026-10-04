@@ -794,7 +794,16 @@
     "swap": "Zameni",
     "logAerobic": "Upiši aerobno",
     "pending": "{{count}} serija čeka mrežu",
-    "pendingDetail": "Upisane su na telefonu i šalju se čim se veza vrati. Kraj sesije traži mrežu."
+    "pendingDetail": "Upisane su na telefonu i šalju se čim se veza vrati. Kraj sesije traži mrežu.",
+    "start": "Kreni",
+    "resume": "Nastavi",
+    "listIntro": "Pogledaj šta te čeka i zameni vežbu ako treba — unos kreće na „Kreni“.",
+    "exercisesAndSets": "{{exercises}} vežbe · {{sets}} serija",
+    "exerciseOf": "vežba {{n}} od {{total}}",
+    "setsOf": "{{done}} od {{total}}",
+    "restOf": "Odmor · od {{time}}",
+    "allDone": "Sve serije upisane",
+    "lastExercise": "Poslednja vežba"
   },
   "week": {
     "sessions": "Sesije",

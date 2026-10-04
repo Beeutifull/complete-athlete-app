@@ -794,7 +794,16 @@
     "swap": "Swap",
     "logAerobic": "Log aerobic",
     "pending": "{{count}} sets waiting for the network",
-    "pendingDetail": "Logged on the phone and sent as soon as the connection is back. Finishing the session needs the network."
+    "pendingDetail": "Logged on the phone and sent as soon as the connection is back. Finishing the session needs the network.",
+    "start": "Start",
+    "resume": "Resume",
+    "listIntro": "See what is ahead and swap an exercise if needed — logging starts on “Start”.",
+    "exercisesAndSets": "{{exercises}} exercises · {{sets}} sets",
+    "exerciseOf": "exercise {{n}} of {{total}}",
+    "setsOf": "{{done}} of {{total}}",
+    "restOf": "Rest · of {{time}}",
+    "allDone": "All sets logged",
+    "lastExercise": "Last exercise"
   },
   "week": {
     "sessions": "Sessions",
