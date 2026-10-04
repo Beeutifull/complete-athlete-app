@@ -8,11 +8,14 @@ import {
   useMemo,
   useState,
 } from 'react';
-import { loadTokens, setSignedOutHandler, setTokens } from '../api/client';
+import { ApiError, loadTokens, setSignedOutHandler, setTokens } from '../api/client';
 import { athletes as athletesApi, auth as authApi } from '../api/endpoints';
 
 interface Session {
-  status: 'loading' | 'signedOut' | 'signedIn';
+  /** `error`: the token is fine but the first call failed (server down, no network) — retry, never sign out. */
+  status: 'loading' | 'signedOut' | 'signedIn' | 'error';
+  lastError: string | null;
+  retry: () => Promise<void>;
   /** The athlete this session works on. One user, one athlete for now (ADR 0007). */
   athleteId: string | null;
   timezone: string;
@@ -33,6 +36,7 @@ const SessionContext = createContext<Session | null>(null);
  */
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<Session['status']>('loading');
+  const [lastError, setLastError] = useState<string | null>(null);
   const [athleteId, setAthleteId] = useState<string | null>(null);
   const [timezone, setTimezone] = useState('Europe/Belgrade');
   const queryClient = useQueryClient();
@@ -55,10 +59,16 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       try {
         await loadAthlete();
         setStatus('signedIn');
-      } catch {
-        // The token did not hold; start clean rather than leave the app half signed in.
-        await setTokens(null);
-        setStatus('signedOut');
+      } catch (e) {
+        // Only a refused token is a dead session. A server that is down or a network that is
+        // not there must not sign the athlete out — that was the sign-out nobody could explain.
+        if (e instanceof ApiError && e.status === 401) {
+          await setTokens(null);
+          setStatus('signedOut');
+        } else {
+          setLastError(e instanceof Error ? e.message : String(e));
+          setStatus('error');
+        }
       }
     })();
   }, [loadAthlete]);
@@ -96,8 +106,19 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         queryClient.clear();
       },
       refreshAthlete: loadAthlete,
+      lastError,
+      retry: async () => {
+        setStatus('loading');
+        try {
+          await loadAthlete();
+          setStatus('signedIn');
+        } catch (e) {
+          setLastError(e instanceof Error ? e.message : String(e));
+          setStatus('error');
+        }
+      },
     }),
-    [status, athleteId, timezone, loadAthlete, queryClient],
+    [status, lastError, athleteId, timezone, loadAthlete, queryClient],
   );
 
   return <SessionContext value={value}>{children}</SessionContext>;

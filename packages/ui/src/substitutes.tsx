@@ -97,7 +97,7 @@ export function SubstituteList({ reason, options, selected, onSelect }: Substitu
               </View>
 
               <View className={`rounded-sm px-2.5 py-1 ${g.box}`}>
-                <Text variant="caption" className="normal-case" style={{ color: g.tint }}>
+                <Text variant="caption" style={{ color: g.tint }}>
                   {gt.label}
                 </Text>
               </View>

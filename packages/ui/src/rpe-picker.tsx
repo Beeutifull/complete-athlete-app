@@ -81,7 +81,7 @@ export function RpePicker({ value, onChange, target, disabled }: RpePickerProps)
       </View>
 
       {target?.min !== undefined || target?.max !== undefined ? (
-        <Text variant="caption" className="normal-case">
+        <Text variant="caption">
           {`${L.rpeTarget}: RPE ${target.min !== undefined ? formatRpe(target.min) : ''}${
             target.min !== undefined && target.max !== undefined ? '–' : ''
           }${target.max !== undefined ? formatRpe(target.max) : ''}`}

@@ -22,26 +22,21 @@ export const Dnevnik: Story = {
         title="Snaga A"
         meta="16. sep · 18 serija · 4 850 kg"
         icon="strength"
-        tileClassName="bg-accent"
+        tone="accent"
         trailing="check"
       />
-      <ListRow
-        title="Zone 2 bicikl"
-        meta="15. sep · 40 min · puls 132"
-        icon="cardio"
-        tileClassName="bg-info"
-      />
+      <ListRow title="Zone 2 bicikl" meta="15. sep · 40 min · puls 132" icon="cardio" tone="blue" />
       <ListRow
         title="Snaga B"
         meta="12. sep · prekinuto posle 6 serija"
         icon="blocked"
-        tileClassName="bg-raised"
+        tone="neutral"
       />
       <ListRow
         title="Snaga C"
         meta="10. sep · propušteno"
         icon="close"
-        tileClassName="bg-raised"
+        tone="neutral"
         trailing="none"
       />
     </View>
@@ -56,7 +51,7 @@ export const Podesavanja: Story = {
       <ListRow title="Jezik" value="Srpski" icon="language" />
       <ListRow title="Aktivan plan" meta="Hybrid Return — nedelja 4 od 12" icon="calendar" />
       <ListRow title="Izvoz podataka" icon="export" />
-      <ListRow title="Brisanje naloga" icon="delete" tileClassName="bg-danger" />
+      <ListRow title="Brisanje naloga" icon="delete" tone="red" />
     </View>
   ),
 };

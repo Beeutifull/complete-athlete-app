@@ -1,5 +1,6 @@
-import { ActivityIndicator, Pressable, type PressableProps, View } from 'react-native';
+import { ActivityIndicator, type PressableProps, View } from 'react-native';
 import { Icon, type IconName } from './icon';
+import { Press } from './press';
 import { Text } from './text';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
@@ -53,7 +54,7 @@ export function Button({
   const off = disabled || loading;
 
   return (
-    <Pressable
+    <Press
       accessibilityRole="button"
       accessibilityState={{ disabled: !!off, busy: !!loading }}
       disabled={off}
@@ -80,6 +81,6 @@ export function Button({
           ) : null}
         </View>
       )}
-    </Pressable>
+    </Press>
   );
 }

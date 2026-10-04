@@ -1,5 +1,6 @@
 import Constants from 'expo-constants';
 import createClient, { type Middleware } from 'openapi-fetch';
+import { asGlobalResponse } from './response';
 import type { paths } from './schema';
 import { clearTokens, readTokens, type TokenPair, writeTokens } from './tokens';
 
@@ -39,6 +40,13 @@ export class ApiError extends Error {
 }
 
 /** Called when the session is gone for good, so the app can send the athlete to sign in. */
+/** A short in-memory log of what the client did with tokens, read by the dev keychain screen. */
+export const authLog: string[] = [];
+function log(line: string): void {
+  authLog.push(`${new Date().toISOString().slice(11, 19)} ${line}`);
+  if (authLog.length > 40) authLog.shift();
+}
+
 let onSignedOut: (() => void) | undefined;
 export function setSignedOutHandler(fn: () => void): void {
   onSignedOut = fn;
@@ -48,10 +56,36 @@ let tokens: TokenPair | null = null;
 let loaded = false;
 
 /** Read once at startup; every later change goes through `setTokens`. */
+let loading: Promise<TokenPair | null> | null = null;
+
 export async function loadTokens(): Promise<TokenPair | null> {
+  if (loaded) return tokens;
+  // Five requests fired together must not read the keychain five times; one read, shared.
+  if (!loading) loading = readOnce().finally(() => (loading = null));
+  return loading;
+}
+
+async function readOnce(): Promise<TokenPair | null> {
   if (!loaded) {
-    tokens = await readTokens();
-    loaded = true;
+    // The keychain can refuse once (device just unlocked, store busy); one retry before believing it.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        tokens = await readTokens();
+        loaded = true;
+        log(`keychain: ${tokens ? `učitan ${tokens.refreshToken.slice(0, 6)}…` : 'prazan'}`);
+        break;
+      } catch (e) {
+        log(
+          `keychain: greška ${e instanceof Error ? e.message : String(e)} (pokušaj ${attempt + 1})`,
+        );
+        if (attempt === 1) {
+          tokens = null;
+          loaded = true;
+        } else {
+          await new Promise((r) => setTimeout(r, 300));
+        }
+      }
+    }
   }
   return tokens;
 }
@@ -87,18 +121,27 @@ async function refresh(): Promise<TokenPair | null> {
 
   refreshing = (async () => {
     const current = tokens?.refreshToken;
-    if (!current) return null;
+    if (!current) {
+      log('refresh: nema refresh tokena');
+      return null;
+    }
     try {
+      log(`refresh: šaljem ${current.slice(0, 6)}…`);
       const res = await fetch(`${API_URL}/auth/refresh`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ refreshToken: current }),
       });
-      if (!res.ok) return null;
+      if (!res.ok) {
+        log(`refresh: ${res.status} ${(await res.text()).slice(0, 80)}`);
+        return null;
+      }
       const pair = (await res.json()) as TokenPair;
       await setTokens(pair);
+      log(`refresh: ok → ${pair.refreshToken.slice(0, 6)}…`);
       return pair;
-    } catch {
+    } catch (e) {
+      log(`refresh: mreža ${e instanceof Error ? e.message : String(e)}`);
       // A network failure is not a dead session: keep what we have and let the caller retry.
       return tokens;
     } finally {
@@ -123,6 +166,7 @@ const auth: Middleware = {
    */
   async onResponse({ request, response }) {
     if (response.status !== 401) return undefined;
+    log(`401 ${new URL(request.url).pathname}`);
     // `/auth/*` answering 401 means the credentials are wrong, not that the token is stale.
     if (new URL(request.url).pathname.startsWith('/auth/')) return undefined;
 
@@ -135,9 +179,18 @@ const auth: Middleware = {
 
     const retry = new Request(request, { headers: new Headers(request.headers) });
     retry.headers.set('authorization', `Bearer ${pair.accessToken}`);
-    return fetch(retry);
+    const res = await fetch(retry);
+    log(`retry ${new URL(request.url).pathname} → ${res.status}`);
+    return asGlobalResponse(res);
   },
 };
+
+/** Dev only: forgets the access token in memory so the next request walks the 401 → refresh path. */
+export async function expireAccessTokenForDev(): Promise<void> {
+  const pair = await loadTokens();
+  if (pair) tokens = { ...pair, accessToken: 'expired-by-dev' };
+  log(pair ? 'dev: pristupni token namerno pokvaren' : 'dev: nema tokena za kvarenje');
+}
 
 export const api = createClient<paths>({ baseUrl: API_URL });
 api.use(auth);

@@ -30,7 +30,7 @@
     "startWorkout": "Start workout",
     "continueWorkout": "Continue workout",
     "restDay": "No training today",
-    "nextSession": "Next session: {{day}}",
+    "nextSession": "Next session on {{day}} · {{session}}",
     "week": "Week {{index}}",
     "painHurts": "It hurts",
     "sets": "{{count}} sets",
@@ -45,7 +45,44 @@
     "aerobic": "Aerobic this week",
     "zone2Goal": "Zone 2 target",
     "repeated": "repeats",
-    "setsLabel": "sets"
+    "setsLabel": "sets",
+    "summary": "{{exercises}} exercises · {{sets}} sets",
+    "dateLine": "{{day}} · {{date}}",
+    "duration": "Duration",
+    "exercises": "Exercises",
+    "answer": "Answer",
+    "acceptDeload": "Accept the easier week",
+    "lastKnown": "last known day",
+    "offlineDetail": "The last fetched day is shown. Sets you log in a session that already started wait on the phone and are sent when the network is back.",
+    "startOffline": "Start the workout offline",
+    "noPlan": "No plan yet",
+    "noPlanTitle": "Assessment first, then a plan",
+    "noPlanDetail": "One road ahead, no dead ends: nine steps over two days, then the choice of a plan.",
+    "startAssessment": "Start the assessment",
+    "noPlanChoose": "The assessment is in, the plan is not",
+    "noPlanChooseDetail": "The numbers from the assessment wait for a template. Choose a plan and the day it starts.",
+    "choosePlan": "Choose a plan",
+    "weekDone": "Week {{index}} · finished",
+    "since": "since {{from}}",
+    "e1rmTile": "{{name}} e1RM",
+    "minPerWeek": "min/wk",
+    "fromStart": "from {{n}} at the start",
+    "reassess": "Reassess",
+    "reassessNote": "A new assessment asks nothing twice — the old values stand next to the new.",
+    "thisWeek": "This week",
+    "zone2Of": "Zone 2 of {{planned}}",
+    "strengthGap": "A → B gap",
+    "restTitle": "Until the next session: walking, sleep, water.",
+    "weekPhase": "Week {{index}} · {{phase}}",
+    "mainExercise": "main exercise of the day",
+    "zone2Line": "Zone 2 · {{done}} of {{planned}} min",
+    "upcoming": "The plan has not started",
+    "upcomingTitle": "The plan starts on {{date}}",
+    "upcomingDetail": "Until then: walking, sleep, water. The first session needs a full rest before it.",
+    "weekOverview": "Week {{index}} · schedule",
+    "morningWeight": "Morning weight",
+    "morningWeightMeta": "not logged today yet",
+    "logIt": "+ log"
   },
   "session": {
     "logSet": "Log set",
@@ -81,12 +118,12 @@
     "COOLDOWN": "Cooldown"
   },
   "ui": {
-    "painButton": "It hurts",
+    "painButton": "Pain",
     "set": "Set",
     "reps": "reps",
-    "perSide": "per leg",
-    "logSet": "Log set",
-    "rest": "rest",
+    "perSide": "per side",
+    "logSet": "Log the set",
+    "rest": "Rest",
     "step": "step",
     "perHand": "per hand",
     "plan": "plan",
@@ -97,7 +134,1012 @@
     "hidePassword": "Hide password",
     "close": "Close",
     "back": "Back",
+    "noSubstitute": "No substitute for this exercise",
+    "noSubstituteDetail": "The plan offers no alternative that spares the same joint. Skip the exercise; the rest of the session goes on.",
+    "substituteForPain": "Substitution for pain",
+    "substituteForEquipment": "Substitution — equipment missing",
+    "suggested": "suggested",
+    "gradeFull": "Full substitute",
+    "gradePartial": "Partial",
+    "gradeFallback": "Fallback",
+    "costPartial": "Skill work is lost; the week does not count towards leaving the phase.",
+    "costFallback": "Keeps the pattern, but does not carry the load of the original.",
+    "answeredYes": "Answered “yes”",
+    "clearedByClinicianOnly": "Only a clinician clears it — not time, not a new plan. The app does not diagnose pain.",
+    "covers": "Covers",
+    "redFlag": "Red flag",
+    "skip": "Skip",
     "of": "of",
-    "skip": "Skip"
+    "previous": "Previous exercise",
+    "next": "Next exercise",
+    "restOver": "Rest is over",
+    "restLeft": "Rest, {{time}} left",
+    "decreaseBy": "Decrease by {{kg}} kilograms",
+    "increaseBy": "Increase by {{kg}} kilograms"
+  },
+  "pain": {
+    "title": "Pain",
+    "where": "Where and how?",
+    "intro": "Ten seconds. What hurts, how and how much — the plan adapts right away.",
+    "joint": "Joint",
+    "kind": "Kind",
+    "severity": "Severity · 0–10",
+    "severityMin": "0 · no pain",
+    "severityMax": "10 · worst",
+    "send": "Send",
+    "sendFailed": "The report did not reach the server",
+    "joints": {
+      "knee_left": "Left knee",
+      "knee_right": "Right knee",
+      "hip": "Hip",
+      "low_back": "Lower back",
+      "shoulder": "Shoulder",
+      "other": "Other"
+    },
+    "classes": {
+      "NORMALAN_NAPOR": "Normal effort",
+      "DOMS": "Muscle soreness (DOMS)",
+      "NELAGODNOST": "Discomfort",
+      "BOL_U_ZGLOBU": "Joint pain",
+      "OSTAR_ILI_NEOBICAN": "Sharp or unusual"
+    },
+    "actions": {
+      "CONTINUE": "Carry on as planned.",
+      "REDUCE": "Shorter range, lighter load.",
+      "SUBSTITUTE": "Swapping the exercise.",
+      "STOP_EXERCISE": "This exercise stops for today.",
+      "STOP_JOINT": "Everything loading this joint stops today.",
+      "REDUCE_VOLUME": "Fewer sets today."
+    },
+    "step": "Ladder step {{step}}",
+    "substitute": "Substitute",
+    "kneeFollows": "Knee → {{count}} questions follow",
+    "kneeAlways": "Whatever the kind of pain, a knee always comes with the red-flag questions.",
+    "accept": "Accept",
+    "acceptKg": "Accept · {{kg}} kg",
+    "toQuestions": "Next · {{count}} questions",
+    "keep": "Keep it as it is",
+    "questionsTitle": "Red flags",
+    "questionsHeading": "Five knee questions",
+    "questionsIntro": "Tick everything that applies. If nothing does, just send.",
+    "noneApply": "None of these",
+    "sendAnswers": "Send answers",
+    "raised": "No leg exercises today.",
+    "notRaised": "No red flag.",
+    "clearedByClinician": "Only a clinician clears it — not time, not a new plan. The app does not diagnose pain.",
+    "backToSession": "Back to the session",
+    "raisedDetail": "Upper body and the bike are fine if pain-free. We recommend a physiotherapist or orthopaedic review.",
+    "export": "Summary for the physiotherapist",
+    "exportTitle": "Complete Athlete · export",
+    "continueUpper": "Continue with the upper body",
+    "flagStatus": {
+      "PENDING": "Reported once",
+      "ACTIVE": "Active flag",
+      "REVIEW": "Under review",
+      "CLEARED": "Flag cleared"
+    }
+  },
+  "profile": {
+    "title": "Athlete profile",
+    "heading": "The facts that protect the body.",
+    "intro": "Restrictions and clearances are read by every session, every day. Done once.",
+    "basics": "Basics",
+    "name": "Name",
+    "namePlaceholder": "Name",
+    "nameRequired": "Name is required",
+    "birthDate": "Date of birth",
+    "birthDateInvalid": "Write it as 14. 3. 1991.",
+    "height": "Height",
+    "heightInvalid": "Whole number between 100 and 250",
+    "timezone": "Time zone",
+    "fromDevice": "from the device",
+    "restrictions": "Restrictions",
+    "restrictionsIntro": "Changes the plan from day one. Left ACL excludes jumps and pivots until cleared.",
+    "restriction": {
+      "acl_left": "Left ACL",
+      "acl_right": "Right ACL",
+      "shoulder": "Shoulder",
+      "low_back": "Lower back",
+      "none": "None"
+    },
+    "equipment": "Gym equipment",
+    "equipmentIntro": "Exercises that need a machine you lack never enter a session.",
+    "gear": {
+      "barbell": "Barbell",
+      "rack": "Rack",
+      "bench": "Bench",
+      "dumbbell": "Dumbbells",
+      "cable": "Cable",
+      "machine": "Leg press",
+      "pull_up_bar": "Pull-up bar",
+      "dip_station": "Dip station",
+      "band": "Band",
+      "kettlebell": "Kettlebell",
+      "box": "Box",
+      "bike": "Bike",
+      "treadmill": "Treadmill",
+      "elliptical": "Elliptical",
+      "rower": "Rower",
+      "bodyweight": "Bodyweight",
+      "landmine": "Landmine",
+      "trap_bar": "Trap bar",
+      "sled": "Sled",
+      "medicine_ball": "Medicine ball",
+      "rings": "Rings"
+    },
+    "clearance": "Clinician clearance",
+    "clearanceIntro": "If you have any. Recorded as self-attested, and shown that way next to the gate.",
+    "cleared": {
+      "running": "Physio · running",
+      "jumping": "Physio · jumping",
+      "none": "Not yet",
+      "strength": "Physio · strength"
+    },
+    "saveFailed": "Profile not saved",
+    "saveAndAssess": "Save and go to assessment",
+    "rowMeta": "Restrictions · equipment · clearance"
+  },
+  "assessment": {
+    "title": "Assessment",
+    "why": "Why",
+    "optional": "Skip if you don't know.",
+    "range": "A number between {{min}} and {{max}}",
+    "kg": "Weight",
+    "reps": "Reps",
+    "finishStep": "On to the body",
+    "saveAndExit": "Save and exit",
+    "stages": {
+      "questionnaire": "Questions",
+      "body": "Body and movement",
+      "ramps": "Ramps A · B",
+      "aerobic": "Aerobic"
+    },
+    "intro": {
+      "title": "Nine steps. Two days.",
+      "meta": "No grades — just the numbers the plan starts from.",
+      "today": "Today",
+      "pause": "Pause",
+      "dayB": "Day B",
+      "draftTitle": "The draft waits on the phone",
+      "draftMeta": "leave whenever, come back where you stopped",
+      "painTitle": "Pain stops a ramp",
+      "painMeta": "the step is recorded as interrupted, not as zero",
+      "pauseTitle": "The pause between days is mandatory",
+      "pauseMeta": "day B unlocks after 48 h",
+      "start": "Start the assessment",
+      "later": "Later — remind me tomorrow"
+    },
+    "q": {
+      "history.yearsTraining": {
+        "title": "How long have you trained with weights?",
+        "why": "a returner and a beginner get different first blocks.",
+        "options": {
+          "0": "Never",
+          "<1": "< 1 year",
+          "1-3": "1–3 years",
+          "3-5": "3–5 years",
+          "5+": "> 5 years"
+        }
+      },
+      "history.sessionsPerWeekLast12": {
+        "title": "Sessions a week over the last three months?",
+        "why": "habit decides how many sessions the plan may ask for from week one.",
+        "options": {
+          "0": "None",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6 or more"
+        }
+      },
+      "history.breakWeeks": {
+        "title": "How long was your last break?",
+        "why": "a break over three months lowers the start to 70 % instead of 80 %.",
+        "options": {
+          "0": "No break",
+          "2": "< 1 month",
+          "8": "1–3 months",
+          "19": "3–6 months",
+          "30": "> 6 months"
+        }
+      },
+      "load.back_squat": {
+        "title": "Working weight for the back squat before the break?",
+        "why": "the old weight caps the ramp so it never jumps past it."
+      },
+      "load.romanian_deadlift": {
+        "title": "Working weight for the Romanian deadlift before the break?",
+        "why": "same rule — the ramp stops before the old working weight."
+      },
+      "load.bench_press": {
+        "title": "Working weight for the bench press before the break?",
+        "why": "the upper body has no ACL restriction, but the same ramp."
+      },
+      "checkIn.pain": {
+        "title": "Does anything hurt today?",
+        "why": "pain before the start changes which movement tests we do.",
+        "options": {
+          "false": "No",
+          "true": "Yes"
+        }
+      },
+      "checkIn.sleep": {
+        "title": "How did you sleep last night?",
+        "why": "sleep under 3 lowers today's ramp by one step.",
+        "options": {
+          "1": "Badly",
+          "2": "Poorly",
+          "3": "So-so",
+          "4": "Well",
+          "5": "Great"
+        }
+      },
+      "checkIn.energy": {
+        "title": "How much energy do you have today?",
+        "why": "the assessment is done on a good day; a bad one is a reason to wait.",
+        "options": {
+          "1": "None",
+          "2": "Little",
+          "3": "Some",
+          "4": "Plenty",
+          "5": "Lots"
+        }
+      },
+      "checkIn.soreness": {
+        "title": "How sore are your muscles?",
+        "why": "soreness from the last workout spoils the ramp numbers.",
+        "options": {
+          "1": "Not at all",
+          "2": "A little",
+          "3": "Somewhat",
+          "4": "Quite",
+          "5": "Very"
+        }
+      },
+      "checkIn.stress": {
+        "title": "How stressed are you these days?",
+        "why": "stress goes into the check-in the plan reads before every session.",
+        "options": {
+          "1": "None",
+          "2": "Low",
+          "3": "Medium",
+          "4": "High",
+          "5": "Extreme"
+        }
+      },
+      "checkIn.motivation": {
+        "title": "How much do you feel like training?",
+        "why": "motivation under 2 on assessment day moves the ramp to tomorrow.",
+        "options": {
+          "1": "Not at all",
+          "2": "A little",
+          "3": "Somewhat",
+          "4": "Quite",
+          "5": "Very"
+        }
+      },
+      "body.restingHr": {
+        "title": "Resting heart rate, in the morning?",
+        "why": "resting HR sets the Zone 2 floor via Karvonen."
+      },
+      "body.observedMaxHr": {
+        "title": "Highest heart rate your watch has recorded?",
+        "why": "a measured maximum beats the age formula."
+      },
+      "aerobic.hrSource": {
+        "title": "How will you measure heart rate on the test?",
+        "why": "without a monitor, Zone 2 runs on RPE and the talk test.",
+        "options": {
+          "wearable": "Watch",
+          "chest_strap": "Chest strap",
+          "manual": "Manually",
+          "none": "None"
+        }
+      },
+      "aerobic.modality": {
+        "title": "What will you do the aerobic test on?",
+        "why": "the same machine is used for every Zone 2 day after.",
+        "options": {
+          "bike": "Bike",
+          "rower": "Rower",
+          "incline_walk": "Incline walk",
+          "elliptical": "Elliptical"
+        }
+      },
+      "history.dayB": {
+        "title": "When does day B suit you?",
+        "why": "48 to 72 hours must pass between the two ramps.",
+        "options": {
+          "thu": "Thursday",
+          "fri": "Friday",
+          "sat": "Saturday"
+        }
+      }
+    },
+    "movementTitle": "Assessment · Movement",
+    "body": {
+      "title": "Weight and waist, in the morning.",
+      "intro": "Before breakfast, after the bathroom. The app uses the seven-morning average — not today's number.",
+      "weight": "Weight",
+      "waist": "Waist",
+      "weightHint": "step 0.1 kg · waist is measured once a week, same day",
+      "waistHint": "step 0.5 cm · at navel height, relaxed",
+      "next": "On to movement"
+    },
+    "side": {
+      "left": "Left",
+      "right": "Right"
+    },
+    "outcome": {
+      "PASS": {
+        "label": "Pass",
+        "detail": "Full range, knee stable"
+      },
+      "LIMITED": {
+        "label": "Limited",
+        "detail": "Shortened range or compensation"
+      },
+      "PAIN": {
+        "label": "Pain",
+        "detail": "Stop — we do not push on"
+      }
+    },
+    "movement": {
+      "noGrade": "No grade — just what happened.",
+      "next": "Next movement",
+      "toRamp": "On to the ramp",
+      "deep_squat": {
+        "title": "Deep squat"
+      },
+      "knee_to_wall": {
+        "title": "Knee-to-wall",
+        "intro": "How many cm from the wall with the heel on the floor.",
+        "hint": "move the foot back while the knee still touches the wall",
+        "compare": "{{side}} {{cm}} cm · difference {{diff}} cm {{verdict}}",
+        "normal": "is within normal",
+        "asymmetric": "— asymmetry, the plan remembers"
+      },
+      "step_down_left": {
+        "title": "Single-leg squat · left"
+      },
+      "step_down_right": {
+        "title": "Single-leg squat · right"
+      },
+      "shoulder_left": {
+        "title": "Shoulder flexion · left"
+      },
+      "shoulder_right": {
+        "title": "Shoulder flexion · right"
+      },
+      "hip_hinge": {
+        "title": "Hip hinge"
+      }
+    },
+    "exercise": {
+      "back_squat": "Back squat",
+      "romanian_deadlift": "Romanian deadlift",
+      "bench_press": "Bench press"
+    },
+    "ramp": {
+      "title": "{{name}} · ramp",
+      "intro": "Sets of 6. The app suggests the jump; you say how hard it was. Stop at RPE 7.5–8.",
+      "set": "Set {{n}}",
+      "openFirst": "Set {{n}} · opening weight",
+      "openSuggest": "Set {{n}} · suggested +{{jump}} kg",
+      "hintStart": "easy · bar step {{step}}",
+      "hintJump": "suggested +{{jump}} · bar step {{step}}",
+      "howHard": "How hard was it",
+      "logSet": "Log the set",
+      "pain": "Pain — the ramp stops",
+      "why": "the ramp asks for no maximum. The last hard set gives the e1RM from the RTS table. Pain → the ramp stops, the step is recorded as interrupted.",
+      "whyE1rm": "RPE {{rpe}} at {{kg}} × {{reps}} gives an e1RM of {{e1rm}} kg without a single maximal attempt. Pain → the ramp stops, the step is recorded as interrupted.",
+      "finish": "Finish the {{name}} ramp",
+      "saveAndExit": "Save and exit — the draft waits on the phone"
+    },
+    "pause": {
+      "title": "Day A is done. Day B waits.",
+      "titleOpen": "Day B is open.",
+      "dayB": "Day B",
+      "card": "Day B opens on {{date}}",
+      "cardOpen": "48 hours have passed — the legs have rested.",
+      "cardBody": "Between the two ramps go 48 to 72 hours. Until then the step is locked — squat and RDL must rest before bench and pull-ups.",
+      "logged": "What is recorded",
+      "interrupted": "stopped by pain",
+      "missing": "not recorded",
+      "note": "The draft is on the phone. Today shows a “Continue the assessment” strip, and on {{weekday}} it brings you back here.",
+      "remind": "Remind me on {{weekday}}",
+      "reminderSet": "Reminder saved",
+      "toToday": "To Today",
+      "startDayB": "Start day B"
+    },
+    "relative": {
+      "title": "How much with your own weight.",
+      "intro": "Four tests, one at a time. Pull-ups to failure, push-ups to failure, hang while the grip holds, tuck L-sit while the form holds.",
+      "pullUps": "Pull-ups · pronated grip",
+      "pushUps": "Push-ups · full range",
+      "deadHangSeconds": "Dead hang · active shoulders",
+      "tuckLSitSeconds": "Tuck L-sit",
+      "pullUpsHint": "pull-up · chin over the bar, no kip",
+      "pushUpsHint": "push-up · chest to a fist, hips in line",
+      "deadHangSecondsHint": "hang · stop when the grip goes",
+      "tuckLSitSecondsHint": "tuck L-sit · stop when the hips drop below parallel",
+      "why": "these numbers pick the ladder level — pull-up level 2 means 4–8 reps.",
+      "log": "Log and next",
+      "finish": "On to aerobic"
+    },
+    "aerobic": {
+      "title": "Twenty minutes, flat.",
+      "startTimer": "Tap to start",
+      "intro": "Bike or rower, a pace you can hold. The app records the heart rate of each half — the difference is drift.",
+      "power": "Power",
+      "hr1": "HR · 1st half",
+      "hr2": "HR · 2nd half",
+      "avgPower": "Average power",
+      "targetHr": "Target HR",
+      "hrFirst": "HR 1st half",
+      "hrSecond": "HR 2nd half",
+      "drift": "drift {{drift}} %",
+      "effort": "Effort at the end",
+      "noMonitor": "No heart-rate monitor?",
+      "noMonitorDetail": "RPE and the talk test instead of pulse — Zone 2 is the pace at which you can say a sentence.",
+      "withoutHr": "Without HR",
+      "why": "drift under 5 % adds 10 min of Zone 2 next week; over 8 % takes them away.",
+      "finish": "Finish the test"
+    },
+    "result": {
+      "title": "Assessment result",
+      "missing": "The assessment is not complete",
+      "step": {
+        "telo": "body",
+        "pokret": "movement",
+        "upitnik": "questions",
+        "relativna": "relative strength"
+      },
+      "sendFailed": "The assessment did not reach the server",
+      "draftKept": "The draft is still on the phone. Try again.",
+      "status": {
+        "RETURNING_AFTER_BREAK": "Returning",
+        "BEGINNER": "Beginner",
+        "CONSISTENT": "Consistent",
+        "ADVANCED": "Advanced",
+        "REHAB_TRANSITION": "Rehab transition"
+      },
+      "statusDetail": {
+        "RETURNING_AFTER_BREAK": "A break longer than three months. The first block starts at 70 % e1RM, not 80 %. Every number says where it came from.",
+        "BEGINNER": "Less than a year with weights. The first block teaches the patterns; loads rise slowly. Every number says where it came from.",
+        "CONSISTENT": "No long break. The first block starts at 80 % e1RM. Every number says where it came from.",
+        "ADVANCED": "Over three years without a break. RPE progression from week one. Every number says where it came from.",
+        "REHAB_TRANSITION": "From rehab into training. Jumps and pivots wait for clearance; the rest starts light. Every number says where it came from."
+      },
+      "rampNote": "ramp · {{kg}} × {{reps}} · RPE {{rpe}}",
+      "fromRamp": "from the ramp",
+      "level": "level",
+      "ladderNote": "ladder · of {{max}} levels",
+      "zone2": "Zone 2 · {{floor}}–{{ceiling}} bpm",
+      "zone2Note": "20 min test · {{hr1}} → {{hr2}} · drift {{drift}} %",
+      "zone2NoHr": "no HR · Zone 2 by RPE and the talk test",
+      "fromMovement": "From the movement tests",
+      "finding": {
+        "LIMITED": "limited — exercises for that pattern start lighter",
+        "PAIN": "pain — the loaded pattern stays out of the plan"
+      },
+      "restrictionNote": "restriction — jumps and pivots wait for clearance",
+      "ladders": "Ladder levels",
+      "levelOf": "level {{level}} of {{max}}",
+      "choosePlan": "Choose a plan"
+    },
+    "skill": {
+      "pull_up": "Pull-up",
+      "dip": "Dip",
+      "dead_hang": "Hang",
+      "l_sit": "L-sit",
+      "push_up": "Push-up",
+      "hang": "Hang"
+    }
+  },
+  "plan": {
+    "listTitle": "Plans",
+    "listHeading": "One today. Ten tomorrow.",
+    "stage": {
+      "profile": "Profile",
+      "assessment": "Assessment",
+      "plan": "Plan",
+      "start": "Start"
+    },
+    "cardTitle": "{{name}} · {{weeks}} weeks",
+    "missingGear": "needs {{gear}} you don't have",
+    "view": "View the plan",
+    "detailHeading": "What the plan asks, and when.",
+    "detailIntro": "Before you commit to {{weeks}} weeks.",
+    "blocks": "Blocks",
+    "block": "Block {{n}} · weeks {{from}}–{{to}}",
+    "assessmentWeek": "Week {{week}} · reassessment",
+    "rpeCap": "RPE ≤ {{cap}}",
+    "sessions": "Sessions in a week",
+    "minutes": "≈ {{min}} min",
+    "gates": "Gates",
+    "gateLine": "{{name}} opens from history, not before week {{week}}.",
+    "gatesClinician": "Jumping and running need a physiotherapist's clearance — without it they stay closed, however many weeks pass.",
+    "start": "Start this plan",
+    "startTitle": "Plan start",
+    "startHeading": "When you start.",
+    "startIntro": "The plan starts on a {{day}} — the other days are dimmed because the first session needs a full rest before it.",
+    "weekdayLetters": "MTWTFSS",
+    "legendStart": "{{day}} — can start",
+    "legendToday": "today",
+    "legendPast": "past",
+    "schedule": "Schedule · tap to move a day",
+    "lockedUntilGate": "{{day}} · locked until the gate",
+    "conflictChip": "{{a}} → {{b}} gap {{hours}} h",
+    "conflictText": "Two strength sessions need at least {{hours}} h apart. Move one of them.",
+    "okChip": "Strength spacing OK",
+    "okText": "Strength and skill may follow each other; the 48 h rule applies only between two strength sessions.",
+    "startFailed": "The plan was not assigned",
+    "startOn": "Start on {{date}}",
+    "readyTitle": "The plan is ready.",
+    "readyMeta": "{{weeks}} weeks, {{perWeek}} sessions a week.",
+    "statWeeks": "Weeks",
+    "statPerWeek": "{{n}} / wk",
+    "statSessions": "Sessions",
+    "statStart": "Start e1RM",
+    "readyWhy": {
+      "RETURNING_AFTER_BREAK": "Returning: the first block starts at {{pct}} % instead of 80 %. Jumping and running wait for clearance — not a punishment, a gate.",
+      "REHAB_TRANSITION": "Rehab transition: the first block starts at {{pct}} %. Jumps and pivots wait for clearance — not a punishment, a gate.",
+      "BEGINNER": "Beginner: the first block teaches the patterns; loads rise slowly.",
+      "CONSISTENT": "Consistent: the first block starts at {{pct}} % e1RM.",
+      "ADVANCED": "Advanced: RPE progression from week one."
+    },
+    "viewPlan": "View the plan",
+    "resultFirst": "Assessment result first"
+  },
+  "phase": {
+    "CALIBRATION": "calibration",
+    "PROGRESSION": "progression",
+    "CONSOLIDATION": "consolidation",
+    "DELOAD": "deload",
+    "ASSESSMENT": "assessment"
+  },
+  "checkin": {
+    "title": "Before training",
+    "heading": "How are you today?",
+    "intro": "Five questions, one yes/no. Under 13 — lighter today.",
+    "sleep": "Sleep",
+    "energy": "Energy",
+    "soreness": "Muscle soreness",
+    "stress": "Stress",
+    "motivation": "Motivation",
+    "sleepScale": {
+      "1": "< 5 h",
+      "2": "5–6 h",
+      "3": "6–7 h",
+      "4": "7–8 h",
+      "5": "> 8 h"
+    },
+    "energyScale": {
+      "1": "none",
+      "2": "low",
+      "3": "medium",
+      "4": "good",
+      "5": "full"
+    },
+    "sorenessScale": {
+      "1": "severe",
+      "2": "noticeable",
+      "3": "moderate",
+      "4": "a little",
+      "5": "none"
+    },
+    "stressScale": {
+      "1": "extreme",
+      "2": "high",
+      "3": "moderate",
+      "4": "low",
+      "5": "none"
+    },
+    "motivationScale": {
+      "1": "none",
+      "2": "low",
+      "3": "medium",
+      "4": "good",
+      "5": "strong"
+    },
+    "painToday": "Pain today?",
+    "sum": "Sum {{sum}} of 25",
+    "full": "Full session. Under 13 it would say “Lighter today” and what that means.",
+    "lighter": "Lighter today: fewer sets and no load increase. Sum under 13.",
+    "start": "Start",
+    "skip": "Skip — the engine runs without a check-in"
+  },
+  "sessionEnd": {
+    "done": "{{name}} · done",
+    "intro": "What goes up, what stays — in the language of the rules. Finishing twice returns the same decisions.",
+    "tonnage": "Tonnage",
+    "goesTo": "{{name}} goes to {{kg}} kg",
+    "action": {
+      "INCREASE": "up",
+      "HOLD": "holds",
+      "DECREASE": "down",
+      "CALIBRATE": "calibration",
+      "DELOAD": "lighter",
+      "PAIN_FLOW": "pain",
+      "DEFER": "deferred",
+      "PROGRESS_LEVEL": "level up",
+      "REGRESS_LEVEL": "level down"
+    },
+    "note": "Session note",
+    "notePlaceholder": "e.g. slept 5 h, knee quiet",
+    "toToday": "To Today"
+  },
+  "session2": {
+    "abandonTitle": "Stop the session?",
+    "abandonBody": "{{count}} logged sets stay. The rest does not count as a miss — but the engine makes no decisions today, because half a session is no evidence.",
+    "continue": "Continue training",
+    "abandon": "Stop — I had to leave",
+    "abandoned": "Stopped · {{count}} logged sets stay",
+    "abandonedDetail": "Nothing more is logged. The engine makes no decisions today — half a session is no evidence.",
+    "deloadTitle": "Easy week · −10 % · fewer sets",
+    "deloadDetail": "Exit: three check-ins ≥ 18 in a row. This week does not count as proof of strength.",
+    "assessTitle": "Assessment week · ramp instead of working weight",
+    "assessDetail": "Sets of 6, suggested jumps, stop at RPE 7.5–8. The new e1RM goes into the next block.",
+    "readinessReduced": "Lighter today · check-in {{score}}",
+    "readinessNoIncrease": "No increase today · check-in {{score}}",
+    "next": "Next",
+    "setsLeft": "{{n}} sets",
+    "toToday": "To Today",
+    "easyWeek": "easy week",
+    "assessment": "assessment",
+    "abandonedShort": "stopped",
+    "swap": "Swap",
+    "logAerobic": "Log aerobic",
+    "pending": "{{count}} sets waiting for the network",
+    "pendingDetail": "Logged on the phone and sent as soon as the connection is back. Finishing the session needs the network.",
+    "start": "Start",
+    "resume": "Resume",
+    "listIntro": "See what is ahead and swap an exercise if needed — logging starts on “Start”.",
+    "exercisesAndSets": "{{exercises}} exercises · {{sets}} sets",
+    "exerciseOf": "exercise {{n}} of {{total}}",
+    "setsOf": "{{done}} of {{total}}",
+    "restOf": "Rest · of {{time}}",
+    "allDone": "All sets logged",
+    "lastExercise": "Last exercise"
+  },
+  "week": {
+    "sessions": "Sessions",
+    "done": "done",
+    "today": "today",
+    "inProgress": "in progress",
+    "abandoned": "stopped",
+    "missed": "missed",
+    "planned": "planned",
+    "lockedByGate": "locked by a gate",
+    "gapOk": "A → B gap {{hours}} h",
+    "gapDetail": "Strength after strength needs {{hours}} h — fine here.",
+    "zone2Done": "Zone 2 · done",
+    "ofPlanned": "of {{planned}} planned",
+    "sessionsDone": "Sessions · week",
+    "sessionsNote": "{{done}} of {{total}} done"
+  },
+  "swap": {
+    "noEquipment": "Not available today",
+    "intro": "Alternatives come from the plan, not a search. History stays tied to: {{name}}.",
+    "alternatives": "Alternatives",
+    "none": "The plan has no alternative for this exercise. Skip it today; the rest of the session goes on.",
+    "partialTitle": "Partial swap: the week does not count towards leaving the phase",
+    "partialDetail": "Skill work is lost on: {{name}}. Everything else goes on.",
+    "fallbackTitle": "Fallback: keeps the pattern, not the load",
+    "fallbackDetail": "The week does not count towards leaving the phase.",
+    "swapWith": "Swap with: {{name}}",
+    "choose": "Choose an alternative",
+    "skipToday": "Skip the exercise today"
+  },
+  "aerobic": {
+    "title": "Aerobic",
+    "targetHr": "Target HR",
+    "fromAssessment": "Zone 2 from the assessment",
+    "weekMinutes": "Week minutes",
+    "weekNote": "of {{planned}} · {{left}} left",
+    "entry": "Entry",
+    "minutes": "Minutes",
+    "avgHr": "Average HR",
+    "hrFirst": "HR · first half",
+    "hrSecond": "HR · second half",
+    "effort": "Effort",
+    "driftTitle": "Drift {{drift}} %",
+    "driftEmpty": "Drift",
+    "driftBody": "Second half {{hr2}} against the first {{hr1}}. Under 5 % adds 10 minutes next week; over 8 % would take them away.",
+    "driftHint": "Enter both halves and the drift appears here. Without a monitor the talk test stands here.",
+    "intervalsTitle": "Intervals · none until the VO₂ gate opens",
+    "intervalsBody": "They start when the gate opens: 4 × 4 min above Zone 2, 3 min recovery in Zone 1. A check-in under 18 sends them back to Zone 2.",
+    "save": "Log aerobic"
+  },
+  "painAnswer": {
+    "heading": "One tap and it is gone.",
+    "afterTwo": "After 48 h",
+    "afterSeven": "After 7 days · active flag",
+    "followUpRule": "“Gone” or “better” → the flag clears. “Same” or “worse” → that is a second occurrence: 7 days of substitution, review after.",
+    "reviewRule": "“Yes” clears the flag and brings the exercise back gradually. “No” extends the substitution another seven days.",
+    "nothingOpen": "No pain question is open right now.",
+    "afterAnswer": "After the answer",
+    "returnsAt": "The exercise returns at {{pct}} %",
+    "professional": "Third time in the same joint → a note for the physiotherapist."
+  },
+  "fatigue": {
+    "title": "Fatigue · level {{level}}",
+    "heading": "We suggest an easy week.",
+    "activeHeading": "The easy week is under way.",
+    "intro": "The app suggests, you decide. Strength is not lost in seven days.",
+    "signals": "Signals that raised it",
+    "score": "Fatigue score",
+    "scoreNote": "level 2 = easy week · level 3 would be 2–3 days of rest",
+    "whatTitle": "What an easy week means",
+    "whatBody": "−10 % load, fewer sets, easy bike. Exit: three check-ins ≥ 18 in a row. The easy week does not count as proof of strength.",
+    "accept": "Accept",
+    "defer": "Defer up to 3 days",
+    "end": "End early",
+    "none": "No easy week is proposed right now.",
+    "level3Title": "Level 3 is not a proposal but rest",
+    "level3Detail": "Two to three days of mobility, return through an easy week — never straight to the full plan."
+  },
+  "progress": {
+    "weekLine": "Week {{week}} · {{phase}}",
+    "e1rm": "e1RM {{name}}",
+    "sinceAssessment": "{{pct}} % since the assessment",
+    "relative": "Relative strength",
+    "timesMass": "× mass",
+    "relativeNote": "e1RM / assessment weight",
+    "zone2Week": "Zone 2 · week",
+    "ofPlanned": "of {{planned}}",
+    "ladder": "{{name}} · ladder",
+    "sessionsOnLevel": "{{count}} sessions on the level",
+    "e1rmOverTime": "e1RM over time · a dot per session",
+    "zone2PerWeek": "Zone 2 · minutes per plan week",
+    "ladders": "Ladder levels",
+    "diary": "Diary",
+    "diaryMeta": "every session, swap and pain report",
+    "readiness": "Readiness",
+    "readinessMeta": "flags, gates, clearances",
+    "physio": "For the physiotherapist",
+    "physioMeta": "numbers without interpretation"
+  },
+  "diary": {
+    "title": "Diary",
+    "emptyTitle": "No workouts yet",
+    "firstOn": "The first session is on {{date}}",
+    "noPlanYet": "Plan first, then the diary",
+    "emptyDetail": "After it, every set, swap and pain report lives here — stopped and missed ones too, not hidden.",
+    "all": "All",
+    "thisMonth": "This month",
+    "thisWeek": "This week",
+    "earlier": "Earlier",
+    "doneOf": "{{done}} of {{total}}",
+    "count": "{{n}}",
+    "noneForFilter": "No workouts for this filter.",
+    "footnote": "Stopped and missed ones are visible, not hidden.",
+    "status": {
+      "COMPLETED": "finished",
+      "ABANDONED": "stopped",
+      "IN_PROGRESS": "in progress",
+      "PLANNED": "planned",
+      "MISSED": "missed"
+    },
+    "sets": "{{n}} sets",
+    "checkInNote": "sleep {{sleep}} · energy {{energy}}",
+    "noCheckIn": "no check-in",
+    "decisions": "Decisions",
+    "decisionCount": "{{n}} decisions",
+    "decisionNote": "{{up}} up · {{frozen}} frozen",
+    "swapped": "swap",
+    "noRpe": "no RPE",
+    "notLogged": "not logged",
+    "risesTo": "rises → {{kg}} kg",
+    "fixTitle": "Correction",
+    "fixBody": "A weight entered wrong can be fixed by tapping the set. The decision is recomputed if this session is still the last word on that exercise."
+  },
+  "history": {
+    "lastTime": "Last time",
+    "none": "nothing logged yet",
+    "e1rmNow": "e1RM now",
+    "e1rmThen": "e1RM 8 weeks ago",
+    "fromDate": "from a session · {{date}}",
+    "lastTen": "Last ten",
+    "newestFirst": "newest first",
+    "swapped": "swap · {{name}}"
+  },
+  "readiness": {
+    "eyebrow": "ME · KNEE AND GATES",
+    "title": "Readiness",
+    "knee": "Knee",
+    "noRestriction": "no restriction",
+    "awaitingAnswer": "awaiting an answer",
+    "noFlags": "no standing flags",
+    "redFlags": "Red flags",
+    "none": "none",
+    "redFlagsNote": "None stands. Five questions open with every knee pain report.",
+    "noPlan": "no plan",
+    "closed": "closed",
+    "recorded": "{{n}} recorded",
+    "clearedOn": "recorded {{date}} · {{source}}",
+    "self": "self-attested",
+    "clinician": "clinician"
+  },
+  "physio": {
+    "title": "For the physiotherapist",
+    "intro": "Numbers, no interpretation. Shown at the appointment.",
+    "kneeMeasures": "Knee · measurements",
+    "kneeToWall": "Knee-to-wall",
+    "leftRight": "left / right",
+    "asymmetry": "Difference",
+    "asymmetryNote": "up to 2 cm is within normal",
+    "clinicalNote": "LSI and KOS are entered by a clinician; until then nothing stands here.",
+    "strength": "Strength",
+    "fromRamps": "e1RM from ramps",
+    "aerobic": "Aerobic",
+    "lastWeeks": "last 4 weeks",
+    "zone2Weekly": "Zone 2 weekly",
+    "gateTitle": "What the jumping gate asks",
+    "gateBody": "LSI ≥ 90 % both, KOS ≥ 85, no PENDING/ACTIVE flags for 4 weeks, clinician clearance for plyometrics. Recorded as self-attested and shown that way.",
+    "share": "Share the export"
+  },
+  "me": {
+    "weekOf": "week {{week}} of {{total}}",
+    "readinessPending": "Readiness · a knee question waits",
+    "readinessCalm": "Readiness · calm",
+    "readinessBody": "{{open}} of {{total}} gates open.",
+    "readinessNoPlan": "Gates open once the plan starts.",
+    "painWaiting": "A knee question waits on Today.",
+    "noRedFlags": "No red flags.",
+    "kneeAndPlan": "Knee and plan",
+    "readinessMeta": "knee, gates, clearances",
+    "activePlan": "Active plan",
+    "noActivePlan": "no plan yet",
+    "profile": "Profile and restrictions",
+    "gear": "equipment",
+    "clearances": "clearances",
+    "account": "Account",
+    "settings": "Settings",
+    "settingsMeta": "zone, theme, reminders",
+    "password": "Password",
+    "exportDelete": "Export and deletion",
+    "exportMeta": "your data is yours",
+    "body": "Body",
+    "bodyMeta": "morning weight and waist"
+  },
+  "activePlan": {
+    "start": "Start",
+    "now": "Now",
+    "notStarted": "not started",
+    "movable": "any day can be moved",
+    "afterAssessment": "After a new assessment",
+    "whatWouldChange": "what would change",
+    "noNewAssessment": "No assessment newer than the plan — nothing changes.",
+    "nothingToChange": "The new assessment changes no parameter.",
+    "frozen": "Parameters are frozen on purpose; nothing changes quietly.",
+    "apply": "Apply the new parameters",
+    "keep": "Keep the old"
+  },
+  "settings": {
+    "timeAndLook": "Time and look",
+    "timezoneMeta": "decides what “today” means",
+    "deviceDiffers": "the device is in {{zone}} — tap to adopt",
+    "theme": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "themeNote": "The session is always dark, whatever is set here — in the gym the phone is read between sets.",
+    "reminders": "Reminders",
+    "remindersMeta": "local notifications",
+    "morningWeight": "Morning weight",
+    "morningWeightDetail": "every day at 7:00",
+    "waist": "Waist",
+    "waistDetail": "on Sundays",
+    "trainingDay": "Training day",
+    "trainingDayDetail": "an hour before the session",
+    "painQuestion": "Pain question",
+    "painQuestionDetail": "when it arrives — cannot be turned off",
+    "remindersNote": "Reminders are local notifications on this device. Training day rings at 17:00 on the days in the schedule.",
+    "sessions": "Sessions",
+    "logout": "Sign out on this device",
+    "logoutAll": "Sign out everywhere",
+    "remindersExpoGo": "The choice is kept. Notifications arrive in a real build of the app; Expo Go cannot schedule them."
+  },
+  "password": {
+    "heading": "Old, then new.",
+    "intro": "On success the other devices sign out; this one stays.",
+    "current": "Current password",
+    "new": "New password",
+    "repeat": "Repeat the new password",
+    "repeatPlaceholder": "The same password once more",
+    "min": "At least 12 characters.",
+    "mismatch": "The passwords do not match.",
+    "wrongCurrent": "The current password is wrong.",
+    "failed": "The password was not changed.",
+    "change": "Change the password",
+    "changed": "The password is changed.",
+    "othersOut": "Other devices are signed out; this one stays."
+  },
+  "export": {
+    "title": "Export — the whole file as one JSON",
+    "body": "Profile, assessments, plans, workouts, sets, cardio, pain, measurements. No tokens or passwords.",
+    "download": "Download the export",
+    "failed": "The export failed.",
+    "deleteTitle": "Account deletion",
+    "permanent": "permanent",
+    "deleteBanner": "Everything goes, at once, no way back",
+    "deleteDetail": "Account, athlete, workouts, assessments, pain history. Said before, not after.",
+    "confirmPassword": "Confirm with your password",
+    "deleteButton": "Delete the account",
+    "deleteFailed": "The account was not deleted.",
+    "confirmTitle": "Delete the account?",
+    "confirmBody": "Account, athlete, workouts, assessments and pain history go at once, with no way back.",
+    "keepAccount": "Keep the account",
+    "deleteForever": "Delete forever"
+  },
+  "welcome": {
+    "title": "A plan that changes with how you train.",
+    "subtitle": "Knee first. No grades, no scores.",
+    "createAccount": "Create an account",
+    "haveAccount": "I have an account — sign in",
+    "disclaimer": "The app does not diagnose pain and does not replace a doctor."
+  },
+  "forgot": {
+    "title": "We'll send you a link.",
+    "intro": "Enter the email you made the account with. The link is valid for 30 minutes.",
+    "email": "Email address",
+    "send": "Send the link",
+    "sentTitle": "If the account exists, the link is sent.",
+    "valid": "Valid for 30 minutes",
+    "sameAnswer": "Everyone gets the same answer, account or not — so nobody can test someone else's email.",
+    "backToSignIn": "Back to sign in"
+  },
+  "reset": {
+    "title": "Set a new password.",
+    "intro": "At least 12 characters. Once set, every other session signs out.",
+    "repeat": "Repeat the password",
+    "set": "Set the password",
+    "doneTitle": "The password is set.",
+    "doneBody": "Every other session is signed out. Sign in with the new password.",
+    "expiredTitle": "This link no longer works.",
+    "expiredLabel": "Expired or already used",
+    "expiredBody": "The same message in both cases. Ask for a new link — it goes to the same email.",
+    "requestNew": "Request a new link"
+  },
+  "body": {
+    "title": "Body",
+    "sevenDay": "SEVEN-DAY AVERAGE",
+    "ofMornings": "kg · {{n}} of 7 mornings",
+    "noEntries": "kg · no entries yet",
+    "trend14": "14-day trend",
+    "trend28": "28-day trend",
+    "notEnough": "not enough data",
+    "direction": {
+      "STABLE": "no conclusion",
+      "UP_SLIGHT": "slightly up",
+      "DOWN_SLIGHT": "slightly down",
+      "UP_CLEAR": "clearly up",
+      "DOWN_CLEAR": "clearly down"
+    },
+    "waist4w": "Waist · 4 weeks",
+    "waistNote": "measured once a week, same day",
+    "entry": "Entry",
+    "morning": "morning",
+    "loggedToday": "Logged today: {{kg}} kg",
+    "weightToday": "Weight · today",
+    "waistWeekly": "Waist · weekly",
+    "failed": "The entry was not saved.",
+    "log": "Log",
+    "footnote": "Under four entries it says “not enough data”. No single day gets a comment."
+  },
+  "reminders": {
+    "weightTitle": "Morning weight",
+    "weightBody": "Before breakfast, after the bathroom. One number, ten seconds.",
+    "waistTitle": "Waist",
+    "waistBody": "Weekly measurement, same day. At navel height, relaxed.",
+    "sessionTitle": "Training day",
+    "sessionBody": "The session waits on Today. An hour to eat and get there."
+  },
+  "error": {
+    "detail": "You are still signed in, but the first call did not go through. Check the network or the server, then try again."
   }
 }

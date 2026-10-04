@@ -45,7 +45,10 @@ export function Segmented<T extends string | number>({
             <Text
               variant={size === 'lg' ? 'body' : 'bodySm'}
               tabular
-              className={on ? 'font-bold text-accent-fg' : 'font-semibold text-muted'}
+              className={on ? 'font-bold' : 'font-semibold text-muted'}
+              // The variant already names a colour; a second colour class is resolved by stylesheet
+              // order, not by ours, and the label vanished into the blue. A style always wins.
+              style={on ? { color: '#FFFFFF' } : undefined}
             >
               {o.label}
             </Text>

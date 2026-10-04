@@ -17,7 +17,7 @@ export interface StatTileProps {
 
 export function StatTile({ value, unit, label, note, className }: StatTileProps) {
   return (
-    <View className={`flex-1 gap-1 rounded-control bg-surface p-4 ${className ?? ''}`}>
+    <View className={`flex-1 gap-1 rounded-xl bg-surface p-4 ${className ?? ''}`}>
       <Text variant="caption">{label}</Text>
       <View className="flex-row items-baseline gap-1">
         <Text variant="title" tabular>

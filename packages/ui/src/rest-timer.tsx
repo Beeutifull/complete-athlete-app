@@ -1,6 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
+import Animated, {
+  cancelAnimation,
+  useAnimatedStyle,
+  useSharedValue,
+  withRepeat,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated';
 import { Icon } from './icon';
+import { useLabels } from './labels';
+import { DURATION } from './motion';
 import { Text } from './text';
 
 /**
@@ -27,6 +37,7 @@ function mmss(total: number): string {
 }
 
 export function RestTimer({ startedAt, targetSec, onSkip, onDone }: RestTimerProps) {
+  const L = useLabels();
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -43,6 +54,23 @@ export function RestTimer({ startedAt, targetSec, onSkip, onDone }: RestTimerPro
     if (startedAt && over) onDone?.();
   }, [startedAt, over, onDone]);
 
+  // The last ten seconds breathe: a pulse the eye catches from the bar without reading digits.
+  const pulse = useSharedValue(1);
+  const closing = !!startedAt && !over && left <= 10;
+  useEffect(() => {
+    if (closing) {
+      pulse.value = withRepeat(
+        withSequence(withTiming(1.08, { duration: 500 }), withTiming(1, { duration: 500 })),
+        -1,
+        false,
+      );
+    } else {
+      cancelAnimation(pulse);
+      pulse.value = withTiming(1, { duration: DURATION.short });
+    }
+  }, [closing, pulse]);
+  const breathing = useAnimatedStyle(() => ({ transform: [{ scale: pulse.value }] }));
+
   if (!startedAt) return null;
 
   const progress = Math.min(1, Math.max(0, elapsed / targetSec));
@@ -50,21 +78,23 @@ export function RestTimer({ startedAt, targetSec, onSkip, onDone }: RestTimerPro
   return (
     <View
       accessibilityRole="timer"
-      accessibilityLabel={over ? 'Odmor je istekao' : `Odmor, preostalo ${mmss(left)}`}
+      accessibilityLabel={over ? L.restOver : L.restLeft.replace('{{time}}', mmss(left))}
       className="gap-2 rounded-control bg-surface px-4 py-3"
     >
       <View className="flex-row items-center gap-3">
         <Icon name="timer" size={18} color={over ? '#84CC16' : '#F97316'} />
         <Text variant="caption" className="flex-1">
-          Odmor
+          {L.rest}
         </Text>
-        <Text variant="subheading" tabular className={over ? 'text-success' : 'text-ink'}>
-          {over ? `+${mmss(-left)}` : mmss(left)}
-        </Text>
+        <Animated.View style={breathing}>
+          <Text variant="subheading" tabular className={over ? 'text-success' : 'text-ink'}>
+            {over ? `+${mmss(-left)}` : mmss(left)}
+          </Text>
+        </Animated.View>
         {onSkip ? (
           <Pressable accessibilityRole="button" onPress={onSkip} hitSlop={8}>
             <Text variant="label" className="text-muted">
-              Preskoči
+              {L.skip}
             </Text>
           </Pressable>
         ) : null}

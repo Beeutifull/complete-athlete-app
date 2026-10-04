@@ -58,7 +58,7 @@ export function WeightStepper({
       <View className="h-control flex-row items-center rounded-control bg-surface">
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Smanji za ${formatKg(step)} kilograma`}
+          accessibilityLabel={L.decreaseBy.replace('{{kg}}', formatKg(step))}
           disabled={disabled || value <= 0}
           onPress={() => nudge(-1)}
           className={`h-full w-14 items-center justify-center ${
@@ -77,7 +77,7 @@ export function WeightStepper({
 
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Povećaj za ${formatKg(step)} kilograma`}
+          accessibilityLabel={L.increaseBy.replace('{{kg}}', formatKg(step))}
           disabled={disabled}
           onPress={() => nudge(1)}
           className={`h-full w-14 items-center justify-center ${
@@ -89,7 +89,7 @@ export function WeightStepper({
       </View>
 
       <View className="flex-row justify-center gap-2">
-        <Text variant="caption" className="normal-case">
+        <Text variant="caption">
           {`${L.step} ${formatKg(step)} kg`}
           {perHand ? ` · ${L.perHand}` : ''}
         </Text>

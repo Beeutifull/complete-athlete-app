@@ -1,6 +1,7 @@
 import { Pressable, View } from 'react-native';
 import { Icon, type IconName } from './icon';
 import { Text } from './text';
+import { Tile, type TileTone } from './tile';
 
 /**
  * The row an assessment step is made of: icon, label, and a mark on the right saying whether it is
@@ -15,8 +16,15 @@ export interface OptionRowProps {
   selected?: boolean;
   mode?: 'single' | 'multi';
   icon?: IconName;
+  /**
+   * Puts the icon in a coloured tile instead of drawing it bare — for outcomes that have a colour
+   * of their own (pass green, limited yellow, pain red), never for a state of the row.
+   */
+  tone?: TileTone;
   /** A second line for what the choice means — kept to one line on purpose. */
   detail?: string;
+  /** A number on the right instead of the mark: the row states a result rather than a choice. */
+  value?: string;
   disabled?: boolean;
   onPress?: () => void;
 }
@@ -26,7 +34,9 @@ export function OptionRow({
   selected = false,
   mode = 'single',
   icon,
+  tone,
   detail,
+  value,
   disabled,
   onPress,
 }: OptionRowProps) {
@@ -37,11 +47,15 @@ export function OptionRow({
       accessibilityLabel={label}
       disabled={disabled}
       onPress={onPress}
-      className={`min-h-control flex-row items-center gap-3 rounded-control border px-4 py-3 ${
+      className={`min-h-control flex-row items-center gap-3 rounded-row border px-4 py-3 ${
         selected ? 'border-accent bg-raised' : 'border-transparent bg-surface'
       } ${disabled ? 'opacity-40' : 'active:opacity-80'}`}
     >
-      {icon ? <Icon name={icon} size={20} color={selected ? '#F97316' : '#81858D'} /> : null}
+      {icon && tone ? (
+        <Tile icon={icon} tone={tone} size="md" />
+      ) : icon ? (
+        <Icon name={icon} size={20} color={selected ? '#F97316' : '#81858D'} />
+      ) : null}
 
       <View className="flex-1">
         <Text variant="body" className="font-semibold">
@@ -50,19 +64,25 @@ export function OptionRow({
         {detail ? <Text variant="bodySm">{detail}</Text> : null}
       </View>
 
-      <View
-        className={`h-6 w-6 items-center justify-center border-2 ${
-          mode === 'single' ? 'rounded-xs' : 'rounded-xs'
-        } ${selected ? 'border-accent bg-accent' : 'border-subtle'}`}
-      >
-        {selected ? (
-          mode === 'single' ? (
-            <View className="h-2 w-2 rounded-pill bg-accent-fg" />
-          ) : (
-            <Icon name="done" size={14} color="#FFFFFF" />
-          )
-        ) : null}
-      </View>
+      {value !== undefined ? (
+        <Text variant="bodySm" tabular>
+          {value}
+        </Text>
+      ) : (
+        <View
+          className={`h-6 w-6 items-center justify-center border-2 ${
+            mode === 'single' ? 'rounded-pill' : 'rounded-xs'
+          } ${selected ? 'border-accent bg-accent' : 'border-subtle'}`}
+        >
+          {selected ? (
+            mode === 'single' ? (
+              <View className="h-2 w-2 rounded-pill bg-accent-fg" />
+            ) : (
+              <Icon name="done" size={14} color="#FFFFFF" />
+            )
+          ) : null}
+        </View>
+      )}
     </Pressable>
   );
 }

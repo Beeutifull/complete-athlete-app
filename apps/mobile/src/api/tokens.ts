@@ -15,16 +15,16 @@ export interface TokenPair {
  * Reads are wrapped because the keychain can refuse — a locked device, a restore onto new hardware
  * — and a throw here would leave the app unable to start rather than merely signed out.
  */
+/**
+ * Reads the pair, or throws when the keychain itself refused. A refusal is not „no session":
+ * treating it as one signs the athlete out over a hiccup, so the caller decides what to do.
+ */
 export async function readTokens(): Promise<TokenPair | null> {
-  try {
-    const [accessToken, refreshToken] = await Promise.all([
-      SecureStore.getItemAsync(ACCESS),
-      SecureStore.getItemAsync(REFRESH),
-    ]);
-    return accessToken && refreshToken ? { accessToken, refreshToken } : null;
-  } catch {
-    return null;
-  }
+  const [accessToken, refreshToken] = await Promise.all([
+    SecureStore.getItemAsync(ACCESS),
+    SecureStore.getItemAsync(REFRESH),
+  ]);
+  return accessToken && refreshToken ? { accessToken, refreshToken } : null;
 }
 
 export async function writeTokens(pair: TokenPair): Promise<void> {

@@ -1,8 +1,11 @@
 import { Pressable, View } from 'react-native';
+import Animated, { FadeIn, LinearTransition } from 'react-native-reanimated';
 import { Button } from './button';
 import { formatKg, formatRpe, type StepMode } from './format';
 import { Icon } from './icon';
 import { useLabels } from './labels';
+import { DURATION } from './motion';
+import { Press } from './press';
 import { RpePicker } from './rpe-picker';
 import { Text } from './text';
 import { WeightStepper } from './weight-stepper';
@@ -78,44 +81,54 @@ export function SetRow({
     const dim = state === 'waiting' || state === 'skipped';
 
     return (
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`${L.set} ${index}`}
-        onPress={onOpen}
-        disabled={!onOpen}
-        className="min-h-[52px] flex-row items-center gap-3 rounded-control px-3 py-2 active:opacity-80"
-      >
-        <Text variant="label" tabular className="w-5 text-subtle">
-          {String(index)}
-        </Text>
+      <Animated.View layout={LinearTransition.duration(DURATION.medium)}>
+        <Press
+          accessibilityRole="button"
+          accessibilityLabel={`${L.set} ${index}`}
+          onPress={onOpen}
+          disabled={!onOpen}
+          className="min-h-[52px] flex-row items-center gap-3 rounded-row px-3 py-2"
+        >
+          <Text variant="label" tabular className="w-5 text-subtle">
+            {String(index)}
+          </Text>
 
-        <View className="flex-1 flex-row items-baseline gap-2">
-          <Text variant="body" tabular className={dim ? 'text-muted' : 'font-semibold'}>
-            {shownKg !== undefined ? `${formatKg(shownKg)} kg` : '—'}
-          </Text>
-          <Text variant="bodySm">×</Text>
-          <Text variant="body" tabular className={dim ? 'text-muted' : 'font-semibold'}>
-            {shownReps !== undefined ? String(shownReps) : '—'}
-          </Text>
-          {perSide ? <Text variant="caption">{L.perSide}</Text> : null}
-          {values?.rpe !== undefined ? (
-            <Text variant="bodySm" tabular>
-              {`RPE ${formatRpe(values.rpe)}`}
+          <View className="flex-1 flex-row items-baseline gap-2">
+            <Text variant="body" tabular className={dim ? 'text-muted' : 'font-semibold'}>
+              {shownKg !== undefined
+                ? `${formatKg(shownKg)} kg`
+                : stepMode === 'none'
+                  ? L.bodyweight
+                  : '—'}
             </Text>
-          ) : null}
-        </View>
+            <Text variant="bodySm">×</Text>
+            <Text variant="body" tabular className={dim ? 'text-muted' : 'font-semibold'}>
+              {shownReps !== undefined ? String(shownReps) : '—'}
+            </Text>
+            {perSide ? <Text variant="caption">{L.perSide}</Text> : null}
+            {values?.rpe !== undefined ? (
+              <Text variant="bodySm" tabular>
+                {`RPE ${formatRpe(values.rpe)}`}
+              </Text>
+            ) : null}
+          </View>
 
-        {state === 'done' ? (
-          <Icon name="done" size={18} color="#84CC16" />
-        ) : (
-          <View className={`h-2 w-2 rounded-pill ${MARK[state].className}`} />
-        )}
-      </Pressable>
+          {state === 'done' ? (
+            <Icon name="done" size={18} color="#84CC16" />
+          ) : (
+            <View className={`h-2 w-2 rounded-pill ${MARK[state].className}`} />
+          )}
+        </Press>
+      </Animated.View>
     );
   }
 
   return (
-    <View className="gap-3 rounded-control border border-accent bg-raised p-3">
+    <Animated.View
+      layout={LinearTransition.duration(DURATION.medium)}
+      entering={FadeIn.duration(DURATION.short)}
+      className="gap-3 rounded-xl border border-accent bg-raised p-3"
+    >
       <View className="flex-row items-center justify-between">
         <Text variant="caption">{`${L.set} ${index}`}</Text>
         {onPain ? (
@@ -174,6 +187,6 @@ export function SetRow({
       />
 
       <Button label={L.logSet} icon="done" onPress={onConfirm} loading={saving} />
-    </View>
+    </Animated.View>
   );
 }

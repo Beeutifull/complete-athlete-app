@@ -64,9 +64,7 @@ export function Gate({ title, open, reason, criteria, unlocks }: GateProps) {
       ) : null}
 
       {unlocks ? (
-        <Text variant="caption" className="normal-case">
-          {open ? `otvara: ${unlocks}` : `otvorilo bi: ${unlocks}`}
-        </Text>
+        <Text variant="caption">{open ? `otvara: ${unlocks}` : `otvorilo bi: ${unlocks}`}</Text>
       ) : null}
     </View>
   );

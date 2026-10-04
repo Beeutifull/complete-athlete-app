@@ -3,26 +3,36 @@ import {
   AlertCircle,
   AlertOctagon,
   AlertTriangle,
+  Armchair,
   ArrowLeft,
   ArrowRight,
   Ban,
+  Bike,
+  Box,
+  Cable,
   Calendar,
   Check,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
   Circle,
+  CircleHelp,
+  CircleOff,
   Clock,
   Crosshair,
   Download,
+  Dumbbell,
   Eye,
   EyeOff,
+  Footprints,
   Globe,
+  Grip,
   Info,
   Lock,
   Mail,
   MessageSquare,
   Minus,
+  Play,
   Plus,
   Repeat,
   Settings,
@@ -32,12 +42,25 @@ import {
   Trash2,
   TrendingUp,
   User,
+  Waves,
+  Weight,
   Wind,
   X,
   Zap,
 } from 'lucide-react-native';
 import type { ColorValue } from 'react-native';
 import type { SvgProps } from 'react-native-svg';
+import {
+  Barbell,
+  Hip,
+  KneeLeft,
+  KneeRight,
+  LegPress,
+  LowBack,
+  PullUpBar,
+  Shoulder,
+  TrapBar,
+} from './glyphs';
 
 /**
  * The icon set is a closed list, not the whole of Lucide. A design system that lets any icon in
@@ -68,6 +91,7 @@ export const ICONS = {
   repeat: Repeat,
   plus: Plus,
   minus: Minus,
+  play: Play,
 
   // stanje i bezbednost
   done: Check,
@@ -82,6 +106,31 @@ export const ICONS = {
   info: Info,
   soreness: Thermometer,
   sharp: Zap,
+
+  // oprema (ključevi = API enum `equipment`, da mapa ide direktno iz odgovora)
+  barbell: Barbell,
+  dumbbell: Dumbbell,
+  kettlebell: Weight,
+  machine: Armchair,
+  cable: Cable,
+  bike: Bike,
+  rower: Waves,
+  treadmill: Footprints,
+  pull_up_bar: PullUpBar,
+  trap_bar: TrapBar,
+  leg_press: LegPress,
+  band: Grip,
+  box: Box,
+
+  // zglobovi (ključevi = API enum `loadedJoints`, plus strana kolena za ograničenja)
+  knee: KneeLeft,
+  knee_left: KneeLeft,
+  knee_right: KneeRight,
+  hip: Hip,
+  shoulder: Shoulder,
+  low_back: LowBack,
+  none: CircleOff,
+  other: CircleHelp,
 
   // nalog i podaci
   mail: Mail,
